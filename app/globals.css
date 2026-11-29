@@ -16,15 +16,9 @@ html {
 
 body {
   margin: 0;
-  background: #fff9ec;
-  color: #17231d;
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+  background: #cbcdc4;
+  color: #151715;
+  font-family: var(--font-grotesque), Arial, sans-serif;
 }
 
 button,
@@ -35,12 +29,18 @@ textarea {
   touch-action: manipulation;
 }
 
+input::placeholder,
+textarea::placeholder {
+  color: #55584f;
+  opacity: 1;
+}
+
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #e06d3d;
+  outline: 3px solid #17508f;
   outline-offset: 3px;
 }
 

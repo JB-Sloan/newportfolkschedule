@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PressShell } from "@/components/PressShell";
 import { createClient } from "@/lib/supabase/server";
 import { ModerateActions } from "./ModerateActions";
 import { ReportActions } from "./ReportActions";
@@ -50,15 +51,15 @@ export default async function ModeratePage() {
 
   if (!user) {
     return (
-      <main className="mx-auto max-w-2xl p-6">
-        <h1 className="text-2xl font-black">Moderation</h1>
-        <p className="mt-2 text-sm opacity-70">
-          <Link href="/login" className="font-bold underline decoration-black/30 hover:decoration-black">
+      <PressShell narrow>
+        <h1>Moderation</h1>
+        <p className="lede mt-4">
+          <Link href="/login" className="font-bold underline">
             Sign in
           </Link>{" "}
           with a moderator account to review submissions.
         </p>
-      </main>
+      </PressShell>
     );
   }
 
@@ -66,10 +67,10 @@ export default async function ModeratePage() {
   const isMod = profile?.role === "moderator" || profile?.role === "admin";
   if (!isMod) {
     return (
-      <main className="mx-auto max-w-2xl p-6">
-        <h1 className="text-2xl font-black">Moderation</h1>
-        <p className="mt-2 text-sm opacity-70">This area is for moderators. Your account doesn’t have access.</p>
-      </main>
+      <PressShell narrow>
+        <h1>Moderation</h1>
+        <p className="lede mt-4">This area is for moderators. Your account doesn’t have access.</p>
+      </PressShell>
     );
   }
 
@@ -123,20 +124,17 @@ export default async function ModeratePage() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl p-6">
-      <Link href="/archive" className="text-xs font-bold uppercase tracking-widest opacity-50 hover:opacity-80">
-        ← The Archive
-      </Link>
-      <h1 className="mt-1 text-3xl font-black">Moderation queue</h1>
-      <p className="mt-1 text-sm opacity-70">
+    <PressShell narrow>
+      <h1>Moderation queue</h1>
+      <p className="lede mt-4">
         {rows.length} {rows.length === 1 ? "claim" : "claims"} awaiting review (pending or disputed guest performances).
       </p>
-      <Link href="/moderate/waves" className="mt-3 inline-block rounded-full bg-black/5 px-3 py-1 text-sm font-bold hover:bg-black/10">
+      <Link href="/moderate/waves" className="btn mt-5">
         Announcement waves
       </Link>
 
       {rows.length === 0 ? (
-        <p className="mt-6 rounded-2xl border border-black/10 p-4 text-sm opacity-70">
+        <p className="mt-6 bg-white p-4 text-sm text-note">
           Nothing to review right now. New sit-in submissions land here until confirmed.
         </p>
       ) : (
@@ -144,41 +142,41 @@ export default async function ModeratePage() {
           {rows.map((r) => {
             const year = r.sets?.events?.editions?.year;
             return (
-              <li key={r.id} className="rounded-2xl border border-black/10 p-3">
+              <li key={r.id} className="bg-white p-4">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="text-xs font-bold uppercase tracking-wide opacity-55">{ROLE_LABEL[r.role] ?? r.role}</span>
+                  <span className=" liner note text-sm">{ROLE_LABEL[r.role] ?? r.role}</span>
                   {r.artists?.slug ? (
-                    <Link href={`/artist/${r.artists.slug}`} className="font-black underline decoration-black/20 hover:decoration-black">
+                    <Link href={`/artist/${r.artists.slug}`} className="font-black underline">
                       {r.artists.name}
                     </Link>
                   ) : (
                     <span className="font-black">{r.artists?.name ?? "Unknown"}</span>
                   )}
-                  {r.instruments?.length ? <span className="text-sm opacity-55">{r.instruments.join(", ")}</span> : null}
+                  {r.instruments?.length ? <span className="text-sm text-note">{r.instruments.join(", ")}</span> : null}
                   <span
                     className={
-                      "rounded-full px-2 py-0.5 text-xs font-bold " +
+                      "px-2 py-0.5 text-sm font-bold " +
                       (r.status === "disputed" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800")
                     }
                   >
                     {r.status}
                   </span>
                   {cited.has(r.id) ? (
-                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">source</span>
+                    <span className="tag tag-ink">source</span>
                   ) : null}
                 </div>
                 <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm opacity-70">
+                  <p className="text-sm text-note">
                     with{" "}
                     {year && r.sets?.slug ? (
-                      <Link href={`/archive/${year}/${r.sets.slug}`} className="font-bold underline decoration-black/20 hover:decoration-black">
+                      <Link href={`/archive/${year}/${r.sets.slug}`} className="font-bold underline">
                         {r.sets?.billed_name}
                       </Link>
                     ) : (
                       <span className="font-bold">{r.sets?.billed_name}</span>
                     )}{" "}
-                    {year ? <span className="opacity-60">· {year}</span> : null}
-                    <span className="opacity-60"> · ✓ {r.confirm_count} ✗ {r.dispute_count}</span>
+                    {year ? <span className="text-note">· {year}</span> : null}
+                    <span className="text-note"> · ✓ {r.confirm_count} ✗ {r.dispute_count}</span>
                   </p>
                   <ModerateActions performanceId={r.id} />
                 </div>
@@ -188,38 +186,38 @@ export default async function ModeratePage() {
         </ul>
       )}
 
-      <h2 className="mt-10 text-2xl font-black">Reports</h2>
-      <p className="mt-1 text-sm opacity-70">
+      <h2 className="mt-12">Reports</h2>
+      <p className="lede mt-4">
         {reports.length} open {reports.length === 1 ? "report" : "reports"} from the community.
       </p>
       {reports.length === 0 ? (
-        <p className="mt-4 rounded-2xl border border-black/10 p-4 text-sm opacity-70">No open reports.</p>
+        <p className="mt-4 bg-white p-4 text-sm text-note">No open reports.</p>
       ) : (
         <ul className="mt-4 space-y-3">
           {reports.map((rep) => {
             const meta = rep.entity_table === "performances" ? perfMeta.get(rep.entity_id) : undefined;
             return (
-              <li key={rep.id} className="rounded-2xl border border-black/10 p-3">
+              <li key={rep.id} className="bg-white p-4">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold capitalize text-red-800">
+                  <span className="tag capitalize">
                     {rep.reason.replace("_", " ")}
                   </span>
                   {meta ? (
                     meta.year && meta.slug ? (
-                      <Link href={`/archive/${meta.year}/${meta.slug}`} className="font-bold underline decoration-black/20 hover:decoration-black">
+                      <Link href={`/archive/${meta.year}/${meta.slug}`} className="font-bold underline">
                         {meta.name}
                       </Link>
                     ) : (
                       <span className="font-bold">{meta.name}</span>
                     )
                   ) : (
-                    <span className="text-sm opacity-60">
+                    <span className="text-sm text-note">
                       {rep.entity_table} · {rep.entity_id.slice(0, 8)}
                     </span>
                   )}
-                  {meta?.year ? <span className="text-sm opacity-55">{meta.year}</span> : null}
+                  {meta?.year ? <span className="text-sm text-note">{meta.year}</span> : null}
                 </div>
-                {rep.details ? <p className="mt-1 text-sm opacity-75">“{rep.details}”</p> : null}
+                {rep.details ? <p className="lede mt-4">“{rep.details}”</p> : null}
                 <div className="mt-2">
                   <ReportActions reportId={rep.id} />
                 </div>
@@ -228,6 +226,6 @@ export default async function ModeratePage() {
           })}
         </ul>
       )}
-    </main>
+    </PressShell>
   );
 }

@@ -12,7 +12,7 @@ import type { Artist, SurpriseGuest } from "@/lib/schemas";
 
 function ScoreChip({ percent, label }: { percent: number; label: string }) {
   const tone =
-    percent >= 55 ? "bg-bay text-white" : percent >= 35 ? "bg-quad text-white" : "bg-ink/10 text-ink/70";
+    percent >= 55 ? "bg-bay text-white" : percent >= 35 ? "bg-quad text-white" : "bg-ink/10 text-note";
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm font-black ${tone}`}>
       <span className="tabular-nums">{percent}%</span>
@@ -25,15 +25,15 @@ function truncate(value: string, max: number) {
   return value.length > max ? `${value.slice(0, max - 1)}…` : value;
 }
 
-const TYPEWRITER = "'Courier New', ui-monospace, monospace";
+const TYPEWRITER = "var(--font-liner), Courier New, monospace";
 const PAPER_STYLES = [
-  { fill: "#efe3c6", edge: "#d7c39a" }, // manila
-  { fill: "#f7f3e8", edge: "#e0d8c4" }, // white
-  { fill: "#f1e7a3", edge: "#ddd085" }, // sticky note
-  { fill: "#e7e1d2", edge: "#cfc7b3" } // newsprint
+  { fill: "#f0f1ec", edge: "#b4b7ac" }, // manila
+  { fill: "#f0f1ec", edge: "#b4b7ac" }, // white
+  { fill: "#f0f1ec", edge: "#b4b7ac" }, // sticky note
+  { fill: "#f0f1ec", edge: "#b4b7ac" } // newsprint
 ];
-const PIN_COLORS = ["#c0392b", "#2a6f97", "#2e8b57", "#b8860b"];
-const CARD_TILT = [-3, 2.4, -2, 3.2, -1.6, 2];
+const PIN_COLORS = ["#151715"];
+const CARD_TILT = [0];
 
 function Pushpin({ x, y, color }: { x: number; y: number; color: string }) {
   return (
@@ -81,8 +81,8 @@ function ConnectionMap({
     >
       <defs>
         <pattern id="pegboard" width="15" height="15" patternUnits="userSpaceOnUse">
-          <circle cx="7.5" cy="7.5" r="1.7" fill="#8a744c" />
-          <circle cx="7.5" cy="8.3" r="1.7" fill="#e6d2a6" opacity="0.35" />
+          <circle cx="7.5" cy="7.5" r="1.7" fill="#cbcdc4" />
+          <circle cx="7.5" cy="8.3" r="1.7" fill="#cbcdc4" opacity="0.35" />
         </pattern>
         <filter id="scrapShadow" x="-20%" y="-20%" width="140%" height="150%">
           <feDropShadow dx="0.8" dy="2.4" stdDeviation="1.6" floodColor="#000" floodOpacity="0.32" />
@@ -90,16 +90,16 @@ function ConnectionMap({
       </defs>
 
       {/* pegboard */}
-      <rect x="0" y="0" width={width} height={height} rx="10" fill="#d3bd90" />
-      <rect x="0" y="0" width={width} height={height} rx="10" fill="url(#pegboard)" />
+      <rect x="0" y="0" width={width} height={height} rx="0" fill="#cbcdc4" />
+      <rect x="0" y="0" width={width} height={height} rx="0" fill="url(#pegboard)" />
       <rect
         x="1"
         y="1"
         width={width - 2}
         height={height - 2}
-        rx="9"
+        rx="0"
         fill="none"
-        stroke="#00000022"
+        stroke="#cbcdc4"
         strokeWidth="2"
       />
 
@@ -113,18 +113,18 @@ function ConnectionMap({
         const w = 1.6 + (node.weight / 100) * 2.2;
         return (
           <g key={`str-${node.artistId ?? "general"}-${items.indexOf(node)}`}>
-            <path d={d} fill="none" stroke="#5c1a12" strokeWidth={w + 1.4} strokeLinecap="round" opacity="0.5" />
+            <path d={d} fill="none" stroke="#cbcdc4" strokeWidth={w + 1.4} strokeLinecap="round" opacity="0.5" />
             <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" />
           </g>
         );
       })}
 
       {/* suspect polaroid */}
-      <g transform={`rotate(-2 56 ${centerY})`} filter="url(#scrapShadow)">
-        <rect x="26" y={centerY - 42} width="60" height="84" rx="1.5" fill="#fcfaf2" />
-        <rect x="31" y={centerY - 37} width="50" height="44" fill="#5f6f7b" />
-        <circle cx="56" cy={centerY - 20} r="9" fill="#8b97a2" />
-        <rect x="45" y={centerY - 12} width="22" height="12" rx="6" fill="#8b97a2" />
+      <g transform={`rotate(0 56 ${centerY})`}>
+        <rect x="26" y={centerY - 42} width="60" height="84" rx="0" fill="#f0f1ec" />
+        <rect x="31" y={centerY - 37} width="50" height="44" fill="#8f928a" />
+        <circle cx="56" cy={centerY - 20} r="9" fill="#dddfd7" />
+        <rect x="45" y={centerY - 12} width="22" height="12" rx="6" fill="#dddfd7" />
         <text
           x="56"
           y={centerY + 20}
@@ -132,16 +132,16 @@ function ConnectionMap({
           fontFamily={TYPEWRITER}
           fontSize="7.5"
           fontWeight="700"
-          fill="#23292f"
+          fill="#151715"
         >
           {truncate(suspect.name.toUpperCase(), 11)}
         </text>
-        <text x="56" y={centerY + 32} textAnchor="middle" fontFamily={TYPEWRITER} fontSize="6" fill="#b23b2e">
+        <text x="56" y={centerY + 32} textAnchor="middle" fontFamily={TYPEWRITER} fontSize="6" fill="#a8220f">
           {suspect.status === "debunked" ? "X RULED OUT X" : "? RUMORED ?"}
         </text>
       </g>
-      <Pushpin x={56} y={centerY - 40} color="#b8860b" />
-      <Pushpin x={originX} y={centerY} color="#c0392b" />
+      <Pushpin x={56} y={centerY - 40} color="#151715" />
+      <Pushpin x={originX} y={centerY} color="#151715" />
 
       {/* artist scrap cards */}
       {items.map((node) => {
@@ -173,13 +173,13 @@ function ConnectionMap({
             }
           >
             <g transform={`rotate(${tilt} ${cardPinX} ${y})`}>
-              <g filter="url(#scrapShadow)">
+              <g>
                 <rect
                   x={cardX}
                   y={y - cardH / 2}
                   width={cardW}
                   height={cardH}
-                  rx="1.5"
+                  rx="0"
                   fill={paper.fill}
                   stroke={paper.edge}
                   strokeWidth="0.75"
@@ -191,7 +191,7 @@ function ConnectionMap({
                 y={y - cardH / 2 - 4}
                 width="26"
                 height="12"
-                fill="#d8cfa8"
+                fill="#cbcdc4"
                 opacity="0.55"
                 transform={`rotate(-8 ${cardX + 15} ${y - cardH / 2})`}
               />
@@ -209,7 +209,7 @@ function ConnectionMap({
                 fontFamily={TYPEWRITER}
                 fontSize="11.5"
                 fontWeight="700"
-                fill="#241a10"
+                fill="#151715"
               >
                 {truncate(artist?.name ?? node.artistId ?? "General signal", 19)}
               </text>
@@ -223,9 +223,9 @@ function ConnectionMap({
       })}
 
       {items.length === 0 ? (
-        <g transform={`rotate(-2 ${cardX + 70} ${centerY})`} filter="url(#scrapShadow)">
-          <rect x={cardX} y={centerY - 16} width="150" height="32" rx="1.5" fill="#f7f3e8" />
-          <text x={cardX + 12} y={centerY + 4} fontFamily={TYPEWRITER} fontSize="9" fill="#241a10">
+        <g transform={`rotate(0 ${cardX + 70} ${centerY})`}>
+          <rect x={cardX} y={centerY - 16} width="150" height="32" rx="0" fill="#f0f1ec" />
+          <text x={cardX + 12} y={centerY + 4} fontFamily={TYPEWRITER} fontSize="9" fill="#151715">
             No billed-artist link yet
           </text>
         </g>
@@ -252,7 +252,7 @@ function SuspectDetail({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h3 className="text-2xl font-black">{suspect.name}</h3>
-            <p className="mt-1 text-sm text-ink/65">{suspect.summary}</p>
+            <p className="mt-1 text-sm text-note">{suspect.summary}</p>
           </div>
           <ScoreChip percent={score.percent} label={score.label} />
         </div>
@@ -260,20 +260,20 @@ function SuspectDetail({
         <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_1.1fr]">
           <ConnectionMap suspect={suspect} artistsById={artistsById} onOpenArtist={onOpenArtist} />
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.14em] text-ink/45">Why this number</p>
+            <p className="font-bold">Why this number</p>
             <div className="mt-2 space-y-2">
               {score.categories.map((category) => {
                 const meta = EVIDENCE_TYPES[category.type];
                 return (
                   <div key={category.type} className="grid grid-cols-[110px_1fr_34px] items-center gap-2 text-sm">
-                    <span className="truncate font-bold text-ink/70">{meta.label}</span>
+                    <span className="truncate font-bold text-note">{meta.label}</span>
                     <span className="h-2 overflow-hidden rounded-full bg-ink/10">
                       <span
                         className="block h-full rounded-full"
                         style={{ width: `${Math.round(category.strength * 100)}%`, background: meta.color }}
                       />
                     </span>
-                    <span className="text-right font-mono text-xs font-bold tabular-nums text-ink/60">
+                    <span className="text-right font-mono text-xs font-bold tabular-nums text-note">
                       {category.type === "schedule-friction"
                         ? `-${Math.round(category.strength * 100)}`
                         : Math.round(category.strength * 100)}
@@ -282,7 +282,7 @@ function SuspectDetail({
                 );
               })}
             </div>
-            <div className="mt-3 rounded-2xl bg-paper p-3 text-xs text-ink/65">
+            <div className="mt-3 rounded-2xl bg-paper p-3 text-xs text-note">
               <p>
                 Starts from a <strong>{Math.round(score.baseRate * 100)}% historical prior</strong>.
                 {!score.availabilityKnown
@@ -306,8 +306,7 @@ function SuspectDetail({
             return (
               <div
                 key={index}
-                className="rounded-2xl bg-paper p-3"
-                style={{ borderLeft: `4px solid ${meta.color}` }}
+                className="bg-paper p-3"
               >
                 <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
                   <span className="rounded-full px-2 py-0.5 text-white" style={{ background: meta.color }}>
@@ -321,11 +320,11 @@ function SuspectDetail({
                       ↳ {artist.name}
                     </button>
                   ) : (
-                    <span className="rounded-full bg-ink/8 px-2 py-0.5 text-ink/60">general signal</span>
+                    <span className="rounded-full bg-ink/8 px-2 py-0.5 text-note">general signal</span>
                   )}
-                  <span className="font-mono text-ink/45">weight {item.weight}</span>
+                  <span className="font-mono text-note">weight {item.weight}</span>
                 </div>
-                <p className="mt-1.5 text-sm text-ink/75">{item.detail}</p>
+                <p className="mt-1.5 text-sm text-note">{item.detail}</p>
                 <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
                   {item.sources.map((source) => (
                     <a
@@ -344,7 +343,7 @@ function SuspectDetail({
           })}
         </div>
         {generalSignals.length === 0 ? (
-          <p className="mt-3 text-xs text-ink/45">
+          <p className="mt-3 text-xs text-note">
             Tour routing, label ties, and public hints for {suspect.name} are still open leads — see the research guide.
           </p>
         ) : null}
@@ -379,7 +378,7 @@ function AftershowCard() {
     <section className="rounded-3xl bg-white p-4 shadow-soft">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-xl font-black">Official aftershows</h3>
-        <span className="text-xs font-bold text-ink/45">Announced &amp; ticketed — not rumors</span>
+        <span className="text-xs font-bold text-note">Announced &amp; ticketed — not rumors</span>
       </div>
       <div className="mt-3 space-y-2">
         {aftershows.map((show) => (
@@ -393,10 +392,10 @@ function AftershowCard() {
                 <span className="rounded-full bg-quad/15 px-2 py-0.5 text-xs font-bold text-quad">Sold out</span>
               ) : null}
             </div>
-            <p className="mt-1 text-sm text-ink/60">
+            <p className="mt-1 text-sm text-note">
               {show.venue} · {show.city}
             </p>
-            {show.note ? <p className="mt-1 text-xs text-ink/50">{show.note}</p> : null}
+            {show.note ? <p className="mt-1 text-xs text-note">{show.note}</p> : null}
             <a
               className="mt-1 inline-block text-xs font-bold text-bay underline"
               href={show.sourceUrl}
@@ -428,7 +427,7 @@ export function RumorTeaser({ onOpen }: { onOpen: () => void }) {
     >
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <div className="min-w-0">
-          <p className="text-[11px] font-black uppercase tracking-[0.16em] text-paper/55">
+          <p className="font-bold">
             Rumor Evaluator
           </p>
           <p className="mt-0.5 truncate text-sm text-paper/90">
@@ -475,12 +474,12 @@ export function SurpriseBoard({
     <section className="space-y-4">
       <div className="rounded-3xl bg-ink p-5 text-paper shadow-soft">
         <h2 className="text-2xl font-black">Rumor Evaluator</h2>
-        <p className="mt-2 max-w-2xl text-sm text-paper/80">
+        <p className="mt-2 max-w-2xl text-sm text-paper">
           Estimates start from the guest rate in the historical dataset, then update for a named
           set vehicle, verified routing, current hints, musical ties, and conflicts. Correlated
           facts are deliberately prevented from stacking like independent clues.
         </p>
-        <p className="mt-2 text-xs text-paper/55">
+        <p className="mt-2 text-xs text-paper">
           Fan speculation only. Not insider info, and not affiliated with the festival or these artists.
           Acts with an announced booking are listed above as confirmed, not scored here.
         </p>
@@ -503,7 +502,7 @@ export function SurpriseBoard({
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full px-2 text-ink/50 hover:text-ink"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full px-2 text-note hover:text-ink"
               >
                 ✕
               </button>
@@ -523,16 +522,16 @@ export function SurpriseBoard({
                       isActive ? "bg-white ring-2 ring-bay" : "bg-white hover:bg-paper"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="min-w-0 truncate font-black">{suspect.name}</span>
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                      <span className="min-w-0 font-black">{suspect.name}</span>
                       <ScoreChip percent={score.percent} label={score.label} />
                     </div>
-                    {via ? <span className="mt-1 block text-xs font-bold text-ink/55">via {via}</span> : null}
+                    {via ? <span className="mt-1 block text-xs font-bold text-note">via {via}</span> : null}
                   </button>
                 );
               })
             ) : (
-              <p className="rounded-2xl bg-white p-4 text-sm text-ink/55 shadow-soft">
+              <p className="rounded-2xl bg-white p-4 text-sm text-note shadow-soft">
                 No rumored guests match “{query}”.
               </p>
             )}

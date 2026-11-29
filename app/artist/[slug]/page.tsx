@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { decadeOf, PressShell } from "@/components/PressShell";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -43,6 +44,7 @@ export default async function ArtistPage({ params }: { params: { slug: string } 
     .select("festival_year")
     .eq("artist_id", artist.id)
     .returns<{ festival_year: number }[]>();
+  const requests = (reqRows ?? []).length;
   const requestYears = [...new Set((reqRows ?? []).map((r) => r.festival_year))].sort((a, b) => b - a);
 
   // Sit-in graph: everyone this artist has shared a stage with (as guest or host).
@@ -66,71 +68,65 @@ export default async function ArtistPage({ params }: { params: { slug: string } 
   }
 
   return (
-    <main className="mx-auto max-w-3xl p-6">
-      <Link href="/archive" className="text-xs font-bold uppercase tracking-widest opacity-50 hover:opacity-80">
-        ← The Archive
-      </Link>
-      <div className="mt-1 flex flex-wrap items-baseline gap-3">
-        <h1 className="text-3xl font-black">{artist.name}</h1>
-        <span className="rounded-full bg-black/10 px-2 py-0.5 text-xs font-bold capitalize">{artist.artist_type}</span>
-      </div>
-      <p className="mt-2 text-sm opacity-70">
-        {appearances.length} Newport {appearances.length === 1 ? "appearance" : "appearances"}
-        {years.length ? ` across ${years.length} ${years.length === 1 ? "edition" : "editions"} (${years[years.length - 1]}–${years[0]})` : ""}
+    <PressShell decade={decadeOf(years.length ? years[years.length - 1] : 2020)}>
+      <h1 className="[overflow-wrap:anywhere]">{artist.name}</h1>
+      <p className="details">
+        {appearances.length
+          ? `${appearances.length} Newport ${appearances.length === 1 ? "appearance" : "appearances"} across ${years.length} ${years.length === 1 ? "year" : "years"}.`
+          : "No Newport appearances on record."}
+        {requests ? ` Fans on the Inforoo boards have asked for them ${requests === 1 ? "once" : `${requests} times`}${requestYears.length ? ` (${requestYears.join(", ")})` : ""}.` : ""}
       </p>
-      {artist.bio ? <p className="mt-3 max-w-prose text-sm opacity-80">{artist.bio}</p> : null}
+      {artist.bio ? <p className="lede mt-5">{artist.bio}</p> : null}
 
-      {(reqRows ?? []).length ? (
-        <p className="mt-3 inline-block rounded-lg bg-black/5 px-3 py-2 text-sm">
-          🎟️ Wished for by fans on the Inforoo boards{" "}
-          {requestYears.length ? `(${requestYears.join(", ")})` : ""} — {(reqRows ?? []).length} request
-          {(reqRows ?? []).length === 1 ? "" : "s"}.
-        </p>
-      ) : null}
-
-      {collaborators.length ? (
-        <section className="mt-5">
-          <h2 className="text-sm font-black uppercase tracking-widest opacity-50">Shared a stage with</h2>
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {collaborators.map((c, i) => (
-              <li key={i}>
-                <Link
-                  href={`/artist/${c.slug}`}
-                  className="inline-flex items-baseline gap-1 rounded-full bg-black/5 px-3 py-1 text-sm hover:bg-black/10"
-                >
-                  {c.name}
-                  {c.times > 1 ? <span className="text-xs opacity-50">×{c.times}</span> : null}
-                </Link>
-              </li>
-            ))}
+      {appearances.length ? (
+        <section className="mt-12">
+          <h2>At Newport</h2>
+          <ul className="sleeves mt-4">
+            {years.map((y) => {
+              const here = appearances.filter((a) => a.edition_year === y);
+              return (
+                <li key={y} data-decade={decadeOf(y)}>
+                  <Link href={`/archive/${y}`} className="sleeve" aria-label={`${y}: ${here.map((a) => a.billed_name).join(", ")}`}>
+                    <span className="numeral" aria-hidden="true">
+                      {String(y).slice(2)}
+                    </span>
+                    <span className="legend" aria-hidden="true">
+                      <span className="liner">{y}</span>
+                      {here.slice(0, 2).map((a, i) => (
+                        <span key={i} className="mr-2 font-bold leading-tight line-clamp-2">
+                          {[a.billed_name, a.stage_name, a.event_kind === "aftershow" ? "aftershow" : ""].filter(Boolean).join(", ")}
+                        </span>
+                      ))}
+                      {here.length > 2 ? <span>and {here.length - 2} more</span> : null}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
-          <p className="mt-2 text-xs opacity-45">From documented sit-ins and guest appearances.</p>
         </section>
       ) : null}
 
-      <ul className="mt-6 divide-y divide-black/10">
-        {appearances.map((a, i) => (
-          <li key={i} className="flex flex-wrap items-baseline gap-x-3 py-2">
-            <Link href={`/archive/${a.edition_year}`} className="w-14 shrink-0 text-lg font-black tabular-nums underline decoration-black/20 hover:decoration-black">
-              {a.edition_year}
-            </Link>
-            <span className="opacity-80">{a.billed_name}</span>
-            {a.stage_name ? <span className="text-sm opacity-55">{a.stage_name}</span> : null}
-            {a.event_kind === "aftershow" ? (
-              <span className="rounded-full bg-black/10 px-2 py-0.5 text-xs font-bold">aftershow</span>
-            ) : null}
-            {a.set_kind !== "standard" ? (
-              <span className="rounded-full bg-black/10 px-2 py-0.5 text-xs font-bold">{a.set_kind}</span>
-            ) : null}
-          </li>
-        ))}
-      </ul>
+      {collaborators.length ? (
+        <section className="mt-12">
+          <h2>Shared a stage with</h2>
+          <ul className="bill bill-small">
+            {collaborators.map((c, i) => (
+              <li key={i}>
+                <Link href={`/artist/${c.slug}`}>{c.name}</Link>
+                {c.times > 1 ? <span className="liner">{c.times} times</span> : null}
+              </li>
+            ))}
+          </ul>
+          <p className="liner note mt-4 text-sm">From documented sit-ins and guest appearances.</p>
+        </section>
+      ) : null}
 
       {artist.official_url ? (
-        <a className="mt-6 inline-block text-sm font-bold text-blue-700 underline" href={artist.official_url} target="_blank" rel="noreferrer">
-          Official / reference link
+        <a className="text-link mt-10 inline-block" href={artist.official_url} target="_blank" rel="noreferrer">
+          Official or reference link
         </a>
       ) : null}
-    </main>
+    </PressShell>
   );
 }

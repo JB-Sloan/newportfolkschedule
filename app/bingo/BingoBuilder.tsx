@@ -7,6 +7,7 @@ import { escapeLike, rankByName } from "@/lib/artist-search";
 import {
   countPicks,
   emptySlots,
+  fitName,
   FREE_POSITION,
   MAX_NAME,
   MAX_TITLE,
@@ -201,16 +202,16 @@ export function BingoBuilder({
   const busy = pending || !loaded;
 
   return (
-    <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_18rem]">
+    <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_20rem]">
       <section aria-label="Your card" className="min-w-0">
-        <div className="grid grid-cols-5 gap-1 sm:gap-2">
+        <div className="board">
           {slots.map((s, i) =>
             i === FREE_POSITION ? (
-              <div
-                key={i}
-                className="flex aspect-square items-center justify-center rounded-lg bg-sunset/15 text-xs font-black uppercase tracking-wide text-quad sm:rounded-xl"
-              >
-                Free
+              <div key={i} className="cell cell-free">
+                <span className="label">
+                  <span>Free</span>
+                  <span aria-hidden="true">{year}</span>
+                </span>
               </div>
             ) : (
               <button
@@ -223,26 +224,29 @@ export function BingoBuilder({
                   setSelected(i);
                   inputRef.current?.focus();
                 }}
-                className={`flex aspect-square min-w-0 items-center justify-center overflow-hidden rounded-lg border p-0.5 text-center text-[10px] font-bold leading-tight [overflow-wrap:anywhere] sm:rounded-xl sm:p-1.5 sm:text-xs ${
-                  i === selected ? "border-bay bg-white ring-2 ring-bay" : "border-black/15 hover:border-black/40"
-                } ${s ? "bg-white" : "border-dashed"}`}
+                className="cell"
+                data-filled={Boolean(s)}
               >
-                <span className="line-clamp-4" title={s?.name}>
-                  {s ? s.name : <span className="text-lg font-normal opacity-30">+</span>}
-                </span>
+                {s ? (
+                  <span className="fit" title={s.name} style={fitName(s.name)}>
+                    <span>{s.name}</span>
+                  </span>
+                ) : (
+                  <span className="plus">+</span>
+                )}
               </button>
             )
           )}
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-          <span className="font-bold tabular-nums">
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="liner tabular-nums">
             {filled} of {PICKS_NEEDED} picked
           </span>
           <button
             type="button"
             disabled={busy || filled < 2}
             onClick={() => change({ slots: shuffleSlots(slots) })}
-            className="ml-auto rounded-full bg-black/5 px-3 py-1 font-bold hover:bg-black/10 disabled:opacity-40"
+            className="btn btn-quiet ml-auto"
           >
             Shuffle squares
           </button>
@@ -251,9 +255,9 @@ export function BingoBuilder({
 
       <section aria-label="Pick artists" className="min-w-0 space-y-5">
         <div>
-          <label htmlFor="bingo-search" className="text-sm font-bold">
+          <label htmlFor="bingo-search" className="font-bold">
             {current ? `Replace ${current.name}` : "Add an artist"}
-            <span className="ml-1 font-normal opacity-60">
+            <span className="note ml-1 font-normal">
               (row {row}, column {col})
             </span>
           </label>
@@ -287,10 +291,10 @@ export function BingoBuilder({
               }
             }}
             placeholder="Type an artist's name…"
-            className="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2 outline-none focus:border-black/40"
+            className="field mt-1"
           />
           {options.length ? (
-            <ul id="bingo-options" role="listbox" aria-label="Matching artists" className="mt-1 overflow-hidden rounded-xl border border-black/15 bg-white">
+            <ul id="bingo-options" role="listbox" aria-label="Matching artists" className="options">
               {options.map((o, i) => {
                 const used = onCard(o) >= 0;
                 return (
@@ -303,10 +307,9 @@ export function BingoBuilder({
                     onMouseEnter={() => setActive(i)}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => place(o)}
-                    className={`flex cursor-pointer items-baseline justify-between gap-2 px-3 py-2 text-sm ${i === active ? "bg-black/5" : ""} ${used ? "opacity-40" : ""}`}
                   >
                     <span className="min-w-0 font-bold [overflow-wrap:anywhere]">{o.id ? o.name : `Write in “${o.name}”`}</span>
-                    <span className="shrink-0 text-xs opacity-60">
+                    <span className="liner shrink-0 text-xs">
                       {used ? "On your card" : o.alum ? "Newport alum" : o.id ? "" : "Not in the archive"}
                     </span>
                   </li>
@@ -315,7 +318,7 @@ export function BingoBuilder({
             </ul>
           ) : null}
           {current ? (
-            <button type="button" disabled={busy} onClick={clearSelected} className="mt-2 text-xs font-bold underline opacity-60 hover:opacity-100">
+            <button type="button" disabled={busy} onClick={clearSelected} className="pickable mt-2 text-sm">
               Clear this square
             </button>
           ) : null}
@@ -323,15 +326,15 @@ export function BingoBuilder({
 
         {!full && unusedSuggestions.length ? (
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide opacity-55">Fans have asked for</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
+            <p className="font-bold">Fans have asked for</p>
+            <div className="mt-1 flex flex-wrap gap-x-4">
               {unusedSuggestions.map((s) => (
                 <button
                   key={s.id}
                   type="button"
                   disabled={busy}
                   onClick={() => place(s)}
-                  className="rounded-full bg-black/5 px-2.5 py-1 text-xs font-bold hover:bg-black/10"
+                  className="pickable"
                 >
                   {s.name}
                 </button>
@@ -340,16 +343,16 @@ export function BingoBuilder({
           </div>
         ) : null}
 
-        <div className="space-y-3 border-t border-black/10 pt-4">
+        <div className="space-y-4">
           <label className="block">
-            <span className="text-sm font-bold">Card name</span>
+            <span className="font-bold">Card name</span>
             <input
               value={title}
               disabled={busy}
               maxLength={MAX_TITLE}
               onChange={(e) => change({ title: e.target.value })}
               placeholder={`My ${year} card`}
-              className="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2 outline-none focus:border-black/40"
+              className="field mt-1"
             />
           </label>
           <label className="flex items-start gap-2 text-sm">
@@ -366,28 +369,28 @@ export function BingoBuilder({
           {message ? (
             <p
               role={message.kind === "error" ? "alert" : "status"}
-              className={`rounded-lg p-2 text-sm ${message.kind === "error" ? "bg-red-100 text-red-800" : "bg-emerald-50 text-emerald-900"}`}
+              className={`flag ${message.kind === "error" ? "flag-error" : "flag-ink"}`}
             >
               {message.text}
             </p>
           ) : null}
 
           {!signedIn ? (
-            <div className="rounded-xl border border-black/10 p-3 text-sm">
+            <div>
               <p>Your picks are kept in this browser. Sign in to save and lock them.</p>
-              <Link href="/login?next=/bingo" className="mt-2 block rounded-xl bg-black px-4 py-2.5 text-center font-bold text-white">
+              <Link href="/login?next=/bingo" className="btn mt-3 w-full">
                 Sign in
               </Link>
             </div>
           ) : confirming ? (
-            <div className="rounded-xl border border-sunset/50 bg-sunset/10 p-3 text-sm">
+            <div className="flag">
               <p className="font-bold">Lock this card?</p>
               <p className="mt-1">You can&apos;t change your picks afterward.</p>
               <div className="mt-3 flex gap-2">
-                <button type="button" disabled={busy} onClick={lock} className="flex-1 rounded-xl bg-black px-3 py-2 font-bold text-white disabled:opacity-50">
+                <button type="button" disabled={busy} onClick={lock} className="btn flex-1">
                   {pending ? "Locking…" : "Lock card"}
                 </button>
-                <button type="button" disabled={busy} onClick={() => setConfirming(false)} className="rounded-xl bg-black/5 px-3 py-2 font-bold hover:bg-black/10">
+                <button type="button" disabled={busy} onClick={() => setConfirming(false)} className="btn btn-quiet">
                   Keep editing
                 </button>
               </div>
@@ -398,7 +401,7 @@ export function BingoBuilder({
                 type="button"
                 disabled={busy || !dirty}
                 onClick={save}
-                className="flex-1 rounded-xl bg-black/5 px-3 py-2.5 font-bold hover:bg-black/10 disabled:opacity-40"
+                className="btn btn-quiet flex-1"
               >
                 {pending ? "Saving…" : "Save draft"}
               </button>
@@ -406,13 +409,13 @@ export function BingoBuilder({
                 type="button"
                 disabled={busy || !full}
                 onClick={() => setConfirming(true)}
-                className="flex-1 rounded-xl bg-black px-3 py-2.5 font-bold text-white disabled:opacity-40"
+                className="btn flex-1"
               >
                 Lock card
               </button>
             </div>
           )}
-          {signedIn && !full ? <p className="text-xs opacity-60">Fill all {PICKS_NEEDED} squares to lock your card.</p> : null}
+          {signedIn && !full ? <p className="note text-sm">Fill all {PICKS_NEEDED} squares to lock your card.</p> : null}
         </div>
       </section>
     </div>

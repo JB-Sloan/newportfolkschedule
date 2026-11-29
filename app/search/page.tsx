@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { PressShell } from "@/components/PressShell";
 import { SearchBox } from "@/components/SearchBox";
 import { escapeLike, rankByName } from "@/lib/artist-search";
 
@@ -27,40 +28,34 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
   }
 
   return (
-    <main className="mx-auto max-w-2xl p-6">
-      <Link href="/archive" className="text-xs font-bold uppercase tracking-widest opacity-50 hover:opacity-80">
-        ← The Archive
-      </Link>
-      <h1 className="mt-1 text-3xl font-black">Search artists</h1>
-      <div className="mt-3">
+    <PressShell narrow>
+      <h1>Search artists</h1>
+      <div className="mt-6">
         <SearchBox initial={q} autoFocus={!q} />
       </div>
 
       {q ? (
         results.length ? (
           <>
-            <p className="mt-5 text-sm opacity-70">
+            <p className="liner mt-6">
               {results.length}
               {results.length === 60 ? "+" : ""} {results.length === 1 ? "result" : "results"} for “{q}”
             </p>
-            <ul className="mt-2 divide-y divide-black/10">
+            <ul className="ranks" style={{ marginTop: "1rem" }}>
               {results.map((a) => (
-                <li key={a.slug} className="flex flex-wrap items-baseline gap-x-3 py-2">
-                  <Link href={`/artist/${a.slug}`} className="font-bold underline decoration-black/20 hover:decoration-black">
-                    {a.name}
-                  </Link>
-                  <span className="rounded-full bg-black/8 px-2 py-0.5 text-xs font-bold capitalize opacity-70">{a.artist_type}</span>
-                  {a.is_newport_alum ? <span className="text-xs opacity-45">Newport alum</span> : null}
+                <li key={a.slug}>
+                  <Link href={`/artist/${a.slug}`}>{a.name}</Link>
+                  <span className="liner text-sm">{a.is_newport_alum ? "Newport alum" : ""}</span>
                 </li>
               ))}
             </ul>
           </>
         ) : (
-          <p className="mt-5 text-sm opacity-60">No artists match “{q}”.</p>
+          <p className="mt-6">No artists match “{q}”.</p>
         )
       ) : (
-        <p className="mt-5 text-sm opacity-55">Type a name to search every artist in the archive.</p>
+        <p className="mt-6">Type a name to search every artist in the archive.</p>
       )}
-    </main>
+    </PressShell>
   );
 }

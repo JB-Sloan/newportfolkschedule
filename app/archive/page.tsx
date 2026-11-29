@@ -1,11 +1,11 @@
-import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
-import { AuthStatus } from "@/components/AuthStatus";
+import { EditionSleeve } from "@/components/EditionSleeve";
+import { decadeOf, PressShell } from "@/components/PressShell";
 import { SearchBox } from "@/components/SearchBox";
+import { createClient } from "@/lib/supabase/server";
 
 /**
- * The Archive index: every edition we hold, newest first, with set counts.
- * Reads the seeded editions/sets from Supabase (1959–2026).
+ * The Archive index: every edition we hold, newest first, as a wall of record
+ * sleeves grouped by decade. Reads the seeded editions/sets from Supabase.
  */
 export const dynamic = "force-dynamic";
 
@@ -29,71 +29,65 @@ export default async function ArchiveIndexPage() {
     supabase.from("v_edition_completeness").select("year, total_sets, enriched_sets").returns<CompRow[]>()
   ]);
 
-  const editions = data ?? [];
-  const setCount = (e: EditionRow) =>
-    (e.events ?? []).reduce((n, ev) => n + (ev.sets?.[0]?.count ?? 0), 0);
-  const totalSets = editions.reduce((n, e) => n + setCount(e), 0);
+  const documented = new Map((comp ?? []).map((c) => [c.year, c.enriched_sets]));
+  const editions = (data ?? []).map((e) => ({
+    year: e.year,
+    cancelled: e.is_cancelled,
+    sets: (e.events ?? []).reduce((n, ev) => n + (ev.sets?.[0]?.count ?? 0), 0),
+    documented: documented.get(e.year) ?? 0
+  }));
 
-  const compByYear = new Map<number, { total: number; enriched: number }>();
-  for (const c of comp ?? []) compByYear.set(c.year, { total: c.total_sets, enriched: c.enriched_sets });
-  const totalEnriched = (comp ?? []).reduce((n, c) => n + c.enriched_sets, 0);
+  const decades = new Map<number, typeof editions>();
+  for (const e of editions) {
+    const list = decades.get(decadeOf(e.year)) ?? [];
+    list.push(e);
+    decades.set(decadeOf(e.year), list);
+  }
+  const groups = [...decades.entries()].sort((a, b) => b[0] - a[0]);
+
+  const held = editions.filter((e) => !e.cancelled && e.sets > 0);
+  const totalSets = held.reduce((n, e) => n + e.sets, 0);
+  const totalDocumented = held.reduce((n, e) => n + e.documented, 0);
+  const first = held.at(-1)?.year;
 
   return (
-    <main className="mx-auto max-w-4xl p-6">
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-bold uppercase tracking-widest opacity-50">The Archive</p>
-        <AuthStatus />
-      </div>
-      <h1 className="mt-1 text-3xl font-black">Newport Folk, year by year</h1>
-      <p className="mt-1 text-sm opacity-70">
-        {editions.length} editions · {totalSets.toLocaleString()} sets · 1959–2026 ·{" "}
-        {totalEnriched.toLocaleString()} with community detail
-      </p>
-      <div className="mt-4">
+    <PressShell current="/archive">
+      <h1>Newport Folk, year by year</h1>
+      <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:items-end">
+        <p className="lede">
+          {held.length} festivals{first ? ` since ${first}` : ""}, kept by the people who were there. Each groove on a
+          sleeve is a set. The heavy ones have a setlist or a guest on record: {totalDocumented.toLocaleString()} of{" "}
+          {totalSets.toLocaleString()} so far.
+        </p>
         <SearchBox />
       </div>
-      <nav className="mt-3 flex flex-wrap gap-2 text-sm font-bold">
-        <Link href="/setlists" className="rounded-full bg-black/5 px-3 py-1 hover:bg-black/10">♪ Setlists</Link>
-        <Link href="/sit-ins" className="rounded-full bg-black/5 px-3 py-1 hover:bg-black/10">Sit-in graph</Link>
-        <Link href="/wishlists" className="rounded-full bg-black/5 px-3 py-1 hover:bg-black/10">Fan wishlists</Link>
-        <Link href="/bingo" className="rounded-full bg-black/5 px-3 py-1 hover:bg-black/10">Newport Bingo</Link>
-      </nav>
 
-      {error ? <p className="mt-4 rounded-lg bg-red-100 p-3 text-sm text-red-800">{error.message}</p> : null}
+      {error ? <p className="flag flag-error mt-6">{error.message}</p> : null}
 
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-        {editions.map((e) => {
-          const c = compByYear.get(e.year);
-          const pct = c && c.total > 0 ? Math.round((c.enriched / c.total) * 100) : 0;
+      <div className="mt-12 grid gap-10">
+        {groups.map(([decade, list], i) => {
+          const oldest = list[list.length - 1].year;
+          const older = groups[i + 1]?.[1][0].year;
+          const gap = older !== undefined && oldest - older > 1 ? [older + 1, oldest - 1] : null;
           return (
-            <li key={e.year}>
-              <Link
-                href={`/archive/${e.year}`}
-                className="flex flex-col rounded-2xl border border-black/10 p-3 transition hover:border-black/30 hover:bg-black/5"
-              >
-                <span className="text-2xl font-black tabular-nums">{e.year}</span>
-                <span className="text-xs opacity-60">
-                  {e.is_cancelled
-                    ? "Cancelled"
-                    : setCount(e) === 0
-                      ? "Upcoming · lineup TBA"
-                      : `${setCount(e)} sets`}
-                </span>
-                {!e.is_cancelled && c ? (
-                  <span className="mt-2" title={`${c.enriched} of ${c.total} sets have a setlist or guest`}>
-                    <span className="block h-1 overflow-hidden rounded-full bg-black/10">
-                      <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${pct}%` }} />
-                    </span>
-                    <span className="mt-1 block text-[10px] font-bold uppercase tracking-wide opacity-45">
-                      {pct}% documented
-                    </span>
-                  </span>
-                ) : null}
-              </Link>
-            </li>
+            <div key={decade} className="grid gap-10">
+              <section className="decade" data-decade={decade} aria-label={`${decade}s`}>
+                <h2>{decade}s</h2>
+                <div className="sleeves">
+                  {list.map((e) => (
+                    <EditionSleeve key={e.year} {...e} />
+                  ))}
+                </div>
+              </section>
+              {gap ? (
+                <p className="liner note text-center">
+                  {gap[0] === gap[1] ? gap[0] : `${gap[0]}–${gap[1]}`}: no festival in the archive
+                </p>
+              ) : null}
+            </div>
           );
         })}
-      </ul>
-    </main>
+      </div>
+    </PressShell>
   );
 }

@@ -69,6 +69,25 @@ export function shuffleSlots(slots: Slots, random: () => number = Math.random): 
   return [...values.slice(0, FREE_POSITION), null, ...values.slice(FREE_POSITION)];
 }
 
+/**
+ * Type size (in container-width units) and font width that make a name fill a
+ * square, the way lineup posters condense long names instead of shrinking them.
+ */
+export function fitName(name: string): { fontSize: string; fontStretch: string } {
+  const words = name.split(/[\s-]+/).filter(Boolean);
+  // Glyph widths vary enough ("Watchhouse" vs "Lillie") that counting letters breaks words.
+  const ems = (w: string) =>
+    [...w].reduce((n, c) => n + (/[mwMW&@]/.test(c) ? 0.98 : /[iljtfrI.,'’!|]/.test(c) ? 0.42 : /[A-Z0-9]/.test(c) ? 0.74 : 0.64), 0);
+  const longest = Math.max(0.6, ...words.map(ems));
+  const total = Math.max(longest, ems(name));
+  const stretch = Math.round(Math.min(110, Math.max(62, 128 - longest * 9)));
+  // Below normal width the glyphs don't narrow quite as fast as the axis value.
+  const squeeze = stretch < 100 ? 0.12 + 0.88 * (stretch / 100) : stretch / 100;
+  const byWord = 84 / (longest * squeeze);
+  const byArea = Math.sqrt(5400 / (total * squeeze));
+  return { fontSize: `${Math.max(11, Math.min(27, byWord, byArea)).toFixed(1)}cqw`, fontStretch: `${stretch}%` };
+}
+
 /** Display mirror of bingo_is_open() in migration 0023. */
 export function isBingoOpen(
   edition: { year: number; start_date: string | null; is_cancelled: boolean },

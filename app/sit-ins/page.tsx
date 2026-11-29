@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PressShell } from "@/components/PressShell";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -59,39 +60,29 @@ export default async function SitInsIndexPage() {
     .sort((a, b) => b.partners - a.partners || b.times - a.times || a.name.localeCompare(b.name));
 
   return (
-    <main className="mx-auto max-w-2xl p-6">
-      <Link href="/" className="text-xs font-bold uppercase tracking-widest opacity-50 hover:opacity-80">
-        ← Folk Planner
-      </Link>
-      <p className="mt-2 text-xs font-bold uppercase tracking-widest opacity-50">The Sit-In Graph</p>
-      <h1 className="mt-1 text-3xl font-black">Who joins whom on stage</h1>
-      <p className="mt-1 text-sm opacity-70">
-        {ranked.length} artists ranked by documented stage-mates — the guest appearances that make Newport legendary.
+    <PressShell current="/sit-ins" decade={2010} narrow>
+      <h1>Who joins whom on stage</h1>
+      <p className="lede mt-5">
+        {ranked.length} artists, ranked by how many different people they&apos;ve shared a Newport stage with.
       </p>
 
-      {error ? <p className="mt-4 rounded-lg bg-red-100 p-3 text-sm text-red-800">{error.message}</p> : null}
+      {error ? <p className="flag flag-error mt-6">{error.message}</p> : null}
 
-      <ol className="mt-6 divide-y divide-black/10">
-        {ranked.map((r, i) => (
-          <li key={r.id} className="flex items-baseline gap-3 py-2">
-            <span className="w-6 shrink-0 text-right text-sm font-black tabular-nums opacity-40">{i + 1}</span>
-            <Link href={`/artist/${r.slug}`} className="font-bold underline decoration-black/20 hover:decoration-black">
-              {r.name}
-            </Link>
-            <span className="ml-auto shrink-0 text-sm tabular-nums opacity-60">
+      <ol className="ranks">
+        {ranked.map((r) => (
+          <li key={r.id}>
+            <Link href={`/artist/${r.slug}`}>{r.name}</Link>
+            <span className="liner text-sm">
               {r.partners} {r.partners === 1 ? "stage-mate" : "stage-mates"}
             </span>
+            <span className="bar" style={{ width: `${(r.partners / ranked[0].partners) * 100}%` }} aria-hidden="true" />
           </li>
         ))}
       </ol>
 
-      {ranked.length === 0 && !error ? (
-        <p className="mt-6 text-sm opacity-60">No sit-ins recorded yet.</p>
-      ) : null}
+      {ranked.length === 0 && !error ? <p className="mt-6">No sit-ins recorded yet.</p> : null}
 
-      <p className="mt-6 text-xs opacity-45">
-        Guest appearances are community-sourced from the Inforoo forums; not affiliated with the festival or artists.
-      </p>
-    </main>
+      <p className="liner note mt-10 text-sm">Guest appearances come from fans on the Inforoo forums.</p>
+    </PressShell>
   );
 }

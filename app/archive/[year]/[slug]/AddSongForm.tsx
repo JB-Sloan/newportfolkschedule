@@ -40,8 +40,8 @@ export function AddSongForm({ setId, year, setSlug }: { setId: string; year: num
   }
 
   return (
-    <form onSubmit={submit} className="mt-3 rounded-2xl border border-black/10 p-3">
-      <p className="text-xs font-bold uppercase tracking-wide opacity-50">Add a song</p>
+    <form onSubmit={submit} className="mt-6">
+      <p className="font-bold">Add a song</p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <input
           value={title}
@@ -50,12 +50,12 @@ export function AddSongForm({ setId, year, setSlug }: { setId: string; year: num
             setJustAdded(null);
           }}
           placeholder="Song title"
-          className="min-w-0 flex-1 rounded-xl border border-black/15 bg-white px-3 py-2 text-sm outline-none focus:border-black/40"
+          className="field min-w-0 flex-1 basis-48"
         />
         <button
           type="submit"
           disabled={pending}
-          className="rounded-xl bg-black px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
+          className="btn"
         >
           {pending ? "Adding…" : "Add"}
         </button>
@@ -74,11 +74,11 @@ export function AddSongForm({ setId, year, setSlug }: { setId: string; year: num
         type="url"
         value={sourceUrl}
         onChange={(e) => setSourceUrl(e.target.value)}
-        placeholder="Source link (optional) — where did you see this?"
-        className="mt-2 w-full rounded-xl border border-black/15 bg-white px-3 py-2 text-sm outline-none focus:border-black/40"
+        placeholder="Source link (optional)"
+        className="field mt-2"
       />
-      {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
-      {justAdded ? <p className="mt-2 text-sm text-emerald-700">Added “{justAdded}.” Thanks!</p> : null}
+      {error ? <p className="flag flag-error mt-2">{error}</p> : null}
+      {justAdded ? <p className="flag flag-ink mt-2">Added “{justAdded}.” Thanks!</p> : null}
     </form>
   );
 }

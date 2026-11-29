@@ -27,9 +27,9 @@ export function SearchBox({ initial = "", autoFocus = false }: { initial?: strin
         onChange={(e) => setQ(e.target.value)}
         autoFocus={autoFocus}
         placeholder="Search artists…"
-        className="min-w-0 flex-1 rounded-full border border-black/15 bg-white px-4 py-2 text-sm outline-none focus:border-black/40"
+        className="min-w-0 flex-1 border border-black/15 bg-white px-4 py-2 text-sm outline-none focus:border-black/40"
       />
-      <button type="submit" className="rounded-full bg-black px-4 py-2 text-sm font-bold text-white">
+      <button type="submit" className="bg-black px-4 py-2 text-sm font-bold text-white">
         Search
       </button>
     </form>

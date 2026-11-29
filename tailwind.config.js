@@ -6,18 +6,23 @@ module.exports = {
     "./lib/**/*.{js,ts,jsx,tsx,mdx}"
   ],
   theme: {
+    // Square corners and no shadows everywhere; see app/press.css.
+    borderRadius: { none: "0", sm: "0", DEFAULT: "0", md: "0", lg: "0", xl: "0", "2xl": "0", "3xl": "0", full: "0" },
+    boxShadow: { none: "none", sm: "none", DEFAULT: "none", lg: "none", soft: "none" },
     extend: {
       colors: {
-        ink: "#17231d",
-        paper: "#fff9ec",
-        bay: "#126a73",
-        harbor: "#1f7a8c",
-        fort: "#0f766e",
-        quad: "#9a5a1f",
-        sunset: "#e06d3d"
+        white: "#f0f1ec", // sheet
+        ink: "#151715",
+        paper: "#dddfd7", // stock, lit
+        stock: "#cbcdc4",
+        note: "#41443e",
+        bay: "#17508f", // the 2020s ink
+        quad: "#151715",
+        sunset: "#b4b7ac"
       },
-      boxShadow: {
-        soft: "0 18px 60px rgba(23, 35, 29, 0.14)"
+      fontFamily: {
+        sans: ["var(--font-grotesque)", "Arial", "sans-serif"],
+        mono: ["var(--font-liner)", "Courier New", "monospace"]
       }
     }
   },

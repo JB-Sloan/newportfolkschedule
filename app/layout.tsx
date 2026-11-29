@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
+import { Archivo, Courier_Prime } from "next/font/google";
 import "./globals.css";
+import "./press.css";
+
+const grotesque = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-grotesque", display: "swap", preload: false });
+const liner = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-liner", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -60,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#17231d",
+  themeColor: "#151715",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5
@@ -68,7 +73,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${grotesque.variable} ${liner.variable}`}>
       <body>{children}</body>
     </html>
   );

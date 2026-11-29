@@ -1,0 +1,186 @@
+/*
+ * "Press": the two-ink record-sleeve look, after Ronald Clyne's Folkways covers
+ * and the red-and-black 1965 Newport poster.
+ *   - Matte stock, black, and ONE ink per page. The ink is the decade's.
+ *   - One grotesque that changes width to fit; a typewriter face for liner notes.
+ *   - Square corners, no shadows, no decorative rules. Art comes from the data.
+ * Scoped to .press so pages can move over one at a time.
+ */
+.press {
+  --stock: #cbcdc4;
+  --stock-lit: #dddfd7;
+  --black: #151715;
+  --note: #41443e;
+  --ink: #17508f;   /* text-safe ink */
+  --print: #2f74c9; /* same ink at full strength, for large shapes only */
+  --on-ink: #f4f5f0;
+  min-height: 100vh;
+  background: var(--stock);
+  color: var(--black);
+  font-family: var(--font-grotesque), "Arial Narrow", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.press [data-decade="1950"],
+.press[data-decade="1950"],
+.press [data-decade="1960"],
+.press[data-decade="1960"] { --ink: #a8220f; --print: #e2452f; }
+.press [data-decade="1980"],
+.press[data-decade="1980"] { --ink: #7d4a00; --print: #db952c; }
+.press [data-decade="1990"],
+.press[data-decade="1990"] { --ink: #1f6147; --print: #2f9069; }
+.press [data-decade="2000"],
+.press[data-decade="2000"] { --ink: #6a2c73; --print: #9350a6; }
+.press [data-decade="2010"],
+.press[data-decade="2010"] { --ink: #a3224f; --print: #d63f70; }
+.press [data-decade="1970"],
+.press[data-decade="1970"],
+.press [data-decade="2020"],
+.press[data-decade="2020"] { --ink: #17508f; --print: #2f74c9; }
+
+.press .liner { font-family: var(--font-liner), "Courier New", monospace; }
+.press .note { color: var(--note); }
+:where(.press a) { color: inherit; }
+.press a.text-link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.press a.text-link:hover { color: var(--ink); }
+.press :is(a, button, input, textarea, select):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---- masthead ---- */
+.press-wrap { max-width: 76rem; margin-inline: auto; padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right)); }
+.press-bar { background: var(--black); color: var(--on-ink); }
+.press-bar .press-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding-block: 0.6rem; }
+.press-bar .name { font-weight: 850; font-stretch: 112%; text-decoration: none; margin-right: auto; }
+.press-bar nav { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+.press-bar nav a { padding-block: 0.4rem; font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+.press-bar nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.press-bar nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+@media (max-width: 47.99rem) {
+  .press-bar nav { order: 3; width: 100%; justify-content: space-between; gap: 0 0.5rem; }
+  .press-bar nav a { font-size: clamp(0.78rem, 3.7vw, 0.95rem); padding-block: 0.6rem; }
+}
+.press .press-bar :is(a, button):focus-visible { outline-color: var(--on-ink); }
+
+.press h1 { font-weight: 900; font-stretch: 80%; line-height: 0.9; letter-spacing: -0.02em; word-spacing: 0.08em; text-wrap: balance; font-size: clamp(2.75rem, 9vw, 6.5rem); }
+.press .lede { max-width: 38rem; font-size: 1.125rem; }
+
+/* ---- controls ---- */
+.press .btn { display: inline-block; border: 0; background: var(--black); color: var(--on-ink); padding: 0.7rem 1.1rem; font-weight: 750; text-align: center; text-decoration: none; cursor: pointer; }
+.press .btn:hover:not(:disabled) { background: var(--ink); color: var(--on-ink); }
+.press .btn.btn-danger { background: #8c1d13; }
+.press .btn-quiet { background: transparent; color: var(--black); box-shadow: inset 0 0 0 2px var(--black); }
+.press .btn:disabled { background: transparent; color: var(--note); box-shadow: inset 0 0 0 2px #8f928a; cursor: not-allowed; }
+.press .field { width: 100%; border: 2px solid var(--black); border-radius: 0; background: var(--stock-lit); padding: 0.6rem 0.75rem; color: var(--black); }
+.press .field::placeholder { color: #55584f; opacity: 1; }
+.press form[role="search"] input { border: 2px solid var(--black); border-radius: 0; background: var(--stock-lit); padding: 0.65rem 0.8rem; font-size: 1rem; }
+.press form[role="search"] input::placeholder { color: #55584f; opacity: 1; }
+.press form[role="search"] button { border-radius: 0; background: var(--black); padding-inline: 1.2rem; }
+.press .auth { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; }
+.press .auth :is(a, button) { border-radius: 0; background: none; padding: 0.3rem 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.press .auth span { opacity: 1; max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- edition sleeves ---- */
+.press .decade { display: grid; gap: 0.75rem 1.5rem; }
+.press .decade > h2 { color: var(--ink); font-weight: 900; font-stretch: 75%; font-size: 2.25rem; line-height: 1; }
+.press .sleeves { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr)); gap: 0.625rem; }
+@media (min-width: 52rem) {
+  .press .decade { grid-template-columns: 7rem minmax(0, 1fr); }
+}
+.press .sleeve { position: relative; display: block; aspect-ratio: 1; overflow: hidden; container-type: inline-size; background: var(--stock-lit); color: var(--black); text-decoration: none; isolation: isolate; }
+.press .sleeve .numeral { position: absolute; left: -2cqw; bottom: -13cqw; z-index: 0; font-weight: 900; font-stretch: 100%; font-size: 84cqw; line-height: 1; letter-spacing: -0.06em; color: var(--print); font-variant-numeric: lining-nums; transition: translate 160ms ease-out; }
+.press .sleeve svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; mix-blend-mode: multiply; }
+.press .sleeve .legend { position: absolute; inset: 0.5rem auto auto 0.6rem; z-index: 2; display: grid; font-size: 0.8rem; line-height: 1.25; }
+.press a.sleeve:hover .numeral { translate: 0 -4cqw; }
+.press .sleeve[data-state="cancelled"] { background: transparent; box-shadow: inset 0 0 0 2px #8f928a; }
+.press .sleeve[data-state="cancelled"] .numeral { color: transparent; -webkit-text-stroke: 2px #8f928a; }
+.press .sleeve[data-state="upcoming"] { background: var(--ink); color: var(--on-ink); }
+.press .sleeve[data-state="upcoming"] .numeral { color: var(--on-ink); }
+.press .gap { align-self: center; max-width: 20rem; }
+
+/* ---- bingo ---- */
+.press .board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.press .cell { container-type: inline-size; position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; overflow: hidden; background: var(--stock-lit); color: var(--black); text-align: left; text-decoration: none; }
+.press .cell .fit { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 6cqw; font-weight: 800; line-height: 0.98; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.press button.cell { cursor: pointer; }
+.press button.cell:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--ink); }
+.press .cell[data-filled="true"] { background: #f0f1ec; }
+.press .cell[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.press .cell[data-hit="true"] { background: var(--ink); color: var(--on-ink); }
+.press .cell .plus { position: absolute; left: 8cqw; bottom: 2cqw; font-weight: 500; font-size: 30cqw; line-height: 1.1; }
+.press .cell.cell-free { background: var(--black); }
+.press .cell-free .label { position: absolute; inset: 10%; border-radius: 50%; background: var(--ink); color: var(--on-ink); display: flex; align-items: center; justify-content: center; }
+.press .cell-free .label::after { content: ""; position: absolute; width: 11%; aspect-ratio: 1; border-radius: 50%; background: var(--black); }
+.press .cell-free .label span { position: absolute; top: 14%; font-size: 15cqw; font-weight: 800; line-height: 1; }
+.press .cell-free .label span:last-child { top: auto; bottom: 14%; }
+.press .options { border: 2px solid var(--black); border-top: 0; background: var(--stock-lit); }
+.press .options li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding: 0.55rem 0.75rem; cursor: pointer; }
+.press .options li[aria-selected="true"] { background: var(--ink); color: var(--on-ink); }
+.press .options li[aria-disabled="true"] { text-decoration: line-through; }
+.press .pickable { border: 0; background: transparent; padding: 0.15rem 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
+.press .pickable:hover { color: var(--ink); }
+.press .flag { padding: 0.75rem 0.9rem; background: var(--stock-lit); box-shadow: inset 6px 0 0 var(--black); }
+.press .flag-ink { background: var(--ink); color: var(--on-ink); box-shadow: none; }
+.press .flag-error { background: #8c1d13; color: #fff; box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .press .sleeve .numeral { transition: none; }
+  .press a.sleeve:hover .numeral { translate: none; }
+}
+
+/* ---- type ---- */
+.press h2 { word-spacing: 0.1em; font-weight: 900; font-stretch: 80%; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1; letter-spacing: -0.01em; }
+.press h3 { font-weight: 850; font-stretch: 88%; line-height: 1.1; }
+.press .back { display: inline-block; margin-bottom: 0.9rem; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.press .back:hover { color: var(--ink); }
+.press .details { margin-top: 1rem; font-family: var(--font-liner), "Courier New", monospace; }
+.press .tag { display: inline-block; padding: 0.05rem 0.4rem; background: var(--black); color: var(--on-ink); font-size: 0.78rem; font-weight: 700; }
+.press .tag-ink { background: var(--ink); }
+.press .press-foot { padding-block: 0 2.5rem; max-width: 46rem; margin-inline: 0; color: var(--note); font-size: 0.875rem; }
+
+/* ---- edition ---- */
+.press .edition-head { display: grid; gap: 1.5rem 2.5rem; }
+@media (min-width: 48rem) { .press .edition-head { grid-template-columns: 17rem minmax(0, 1fr); align-items: end; } }
+.press .edition-head .sleeve { max-width: 17rem; width: 100%; }
+/* The bill, set like a lineup poster. */
+.press .bill { display: flex; flex-wrap: wrap; gap: 0.15rem 1.1rem; margin-top: 1.25rem; word-spacing: 0.1em; font-weight: 900; font-stretch: 72%; font-size: clamp(1.6rem, 4.4vw, 2.9rem); line-height: 1.06; letter-spacing: -0.01em; }
+.press .bill a { text-decoration: none; overflow-wrap: anywhere; }
+.press .bill a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.press .bill li[data-inked="true"] a { color: var(--ink); }
+.press .bill .liner { font-size: 0.85rem; font-weight: 400; letter-spacing: 0; vertical-align: super; margin-left: 0.3rem; color: var(--note); }
+.press .bill-small { font-size: clamp(1.15rem, 2.4vw, 1.6rem); }
+.press .set-block { position: absolute; left: 3px; right: 3px; overflow: hidden; background: #f0f1ec; padding: 0.35rem 0.5rem; text-decoration: none; }
+.press .set-block:hover { background: var(--ink); color: var(--on-ink); }
+
+/* ---- ranked rows: the bar is the count, drawn to scale ---- */
+.press .ranks { margin-top: 2rem; display: grid; gap: 0.9rem; }
+.press .ranks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 1rem; align-items: baseline; }
+.press .ranks a { font-weight: 850; font-stretch: 85%; font-size: 1.25rem; line-height: 1.15; text-decoration: none; overflow-wrap: anywhere; }
+.press .ranks a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.press .ranks .bar { grid-column: 1 / -1; height: 10px; background: var(--print); min-width: 3px; }
+
+/* ---- liner notes: setlists, credits, sources ---- */
+.press .notes { background: #f0f1ec; padding: clamp(1rem, 3vw, 1.75rem); }
+.press .notes ol, .press .notes ul { margin-top: 0.9rem; }
+.press .credits li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.1rem 1rem; padding-block: 0.4rem; align-items: baseline; }
+@media (max-width: 30rem) { .press .credits li { grid-template-columns: minmax(0, 1fr); } }
+.press .credits .who { display: flex; flex-wrap: wrap; gap: 0.3rem 0.75rem; align-items: baseline; }
+
+/* ---- covers: home page doors ---- */
+.press .covers { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.625rem; margin-top: 2.5rem; }
+.press .cover { position: relative; display: block; aspect-ratio: 1; overflow: hidden; container-type: inline-size; isolation: isolate; background: var(--stock-lit); text-decoration: none; }
+.press .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.press .cover .title { position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.65rem; word-spacing: 0.1em; font-weight: 900; font-stretch: 74%; font-size: clamp(1.4rem, 14cqw, 2.6rem); line-height: 0.92; letter-spacing: -0.02em; }
+.press .cover .sub { position: absolute; left: 0.75rem; right: 0.75rem; top: 0.65rem; font-size: 0.82rem; line-height: 1.25; }
+.press .cover svg * { mix-blend-mode: multiply; }
+.press .cover:hover .title { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 5px; }
+
+/* ---- planner ---- */
+.press .planner h2.font-black, .press .planner h3.font-black { font-stretch: 85%; }
+.press .planner :is(button, a, label) { font-stretch: 92%; }
+.press .planner article { font-stretch: 86%; }
+.press .planner article button { font-stretch: inherit; }
+@media (max-width: 34rem) {
+  .press .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .press .cover .sub { display: none; }
+  .press .cover:last-child { grid-column: 1 / -1; aspect-ratio: 2; }
+  .press .cover:last-child svg { left: 50%; inset-inline-end: 0; width: 50%; }
+}

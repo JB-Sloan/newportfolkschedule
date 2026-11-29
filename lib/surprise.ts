@@ -89,7 +89,7 @@ export const EVIDENCE_TYPES: Record<
     label: "Newport history",
     short: "Newport",
     coefficient: 0.15,
-    color: "#b8860b",
+    color: "#80600a",
     blurb: "A weak modifier: most recorded historical guests were not prior returnees."
   },
   "tour-routing": {
@@ -110,7 +110,7 @@ export const EVIDENCE_TYPES: Record<
     label: "Past collaboration",
     short: "Collab",
     coefficient: 0.35,
-    color: "#2a7d7d",
+    color: "#226a6a",
     blurb: "A real musical relationship, useful but not proof of festival-week availability."
   },
   "public-hint": {
@@ -124,7 +124,7 @@ export const EVIDENCE_TYPES: Record<
     label: "Label / management",
     short: "Label",
     coefficient: 0.08,
-    color: "#8a6d4a",
+    color: "#735a3c",
     blurb: "A small structural tie; it rarely predicts a walk-on by itself."
   }
 };

@@ -32,10 +32,10 @@ export function PerformanceVote({
 
   if (!signedIn) {
     return (
-      <span className="inline-flex items-center gap-2 text-xs opacity-55">
+      <span className="note inline-flex items-center gap-2 text-sm">
         <span>✓ {confirmCount}</span>
         {disputeCount > 0 ? <span>✗ {disputeCount}</span> : null}
-        <Link href="/login" className="font-bold underline decoration-black/30 hover:decoration-black">
+        <Link href="/login" className="font-bold underline">
           confirm
         </Link>
       </span>
@@ -62,8 +62,8 @@ export function PerformanceVote({
         disabled={pending}
         aria-pressed={vote === 1}
         className={
-          "rounded-full px-2 py-0.5 font-bold disabled:opacity-50 " +
-          (vote === 1 ? "bg-emerald-600 text-white" : "bg-black/5 hover:bg-black/10")
+          "px-2 py-1 font-bold disabled:opacity-50 " +
+          (vote === 1 ? "bg-bay text-white" : "bg-paper hover:bg-stock")
         }
       >
         ✓ {confirmCount}
@@ -73,8 +73,8 @@ export function PerformanceVote({
         disabled={pending}
         aria-pressed={vote === -1}
         className={
-          "rounded-full px-2 py-0.5 font-bold disabled:opacity-50 " +
-          (vote === -1 ? "bg-red-600 text-white" : "bg-black/5 hover:bg-black/10")
+          "px-2 py-1 font-bold disabled:opacity-50 " +
+          (vote === -1 ? "bg-red-800 text-white" : "bg-paper hover:bg-stock")
         }
       >
         ✗ {disputeCount}

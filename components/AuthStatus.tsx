@@ -14,7 +14,7 @@ export async function AuthStatus() {
 
   if (!user) {
     return (
-      <Link href="/login" className="rounded-full bg-black/5 px-3 py-1 text-sm font-bold hover:bg-black/10">
+      <Link href="/login" className="bg-black/5 px-3 py-1 text-sm font-bold hover:bg-black/10">
         Sign in
       </Link>
     );
@@ -26,13 +26,13 @@ export async function AuthStatus() {
   return (
     <div className="flex items-center gap-2 text-sm">
       {isMod ? (
-        <Link href="/moderate" className="rounded-full bg-black/5 px-3 py-1 font-bold hover:bg-black/10">
+        <Link href="/moderate" className="bg-black/5 px-3 py-1 font-bold hover:bg-black/10">
           Moderate
         </Link>
       ) : null}
-      <span className="opacity-60">{user.email}</span>
+      <span className="">{user.email}</span>
       <form action="/auth/signout" method="post">
-        <button type="submit" className="rounded-full bg-black/5 px-3 py-1 font-bold hover:bg-black/10">
+        <button type="submit" className="bg-black/5 px-3 py-1 font-bold hover:bg-black/10">
           Sign out
         </button>
       </form>

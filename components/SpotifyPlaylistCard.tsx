@@ -11,13 +11,13 @@ function statusChip(state: BuildArtistStatus["state"]) {
     case "resolved":
       return { label: "Added", className: "bg-bay/15 text-bay" };
     case "skipped":
-      return { label: "Skipped", className: "bg-ink/10 text-ink/60" };
+      return { label: "Skipped", className: "bg-ink/10 text-note" };
     case "not-found":
       return { label: "Not found", className: "bg-amber-100 text-amber-900" };
     case "error":
       return { label: "Error", className: "bg-red-100 text-red-800" };
     default:
-      return { label: "Waiting", className: "bg-ink/8 text-ink/50" };
+      return { label: "Waiting", className: "bg-ink/8 text-note" };
   }
 }
 
@@ -71,7 +71,7 @@ export function SpotifyPlaylistCard({ planArtists }: { planArtists: Artist[] }) 
     <section className="rounded-3xl bg-white p-4 shadow-soft">
       <div>
         <h3 className="text-xl font-black">Spotify playlist</h3>
-        <p className="text-sm text-ink/60">
+        <p className="text-sm text-note">
           One tap builds a public playlist with the top {TRACKS_PER_ARTIST} songs for each of your{" "}
           {planArtists.length} {planArtists.length === 1 ? "artist" : "artists"} — no Spotify login
           needed. Open it, then hit save to keep it in your library.
@@ -79,7 +79,7 @@ export function SpotifyPlaylistCard({ planArtists }: { planArtists: Artist[] }) 
       </div>
 
       {configured === false ? (
-        <p className="mt-3 rounded-2xl bg-paper p-3 text-sm text-ink/70">
+        <p className="mt-3 rounded-2xl bg-paper p-3 text-sm text-note">
           Spotify playlists aren&apos;t configured for this deployment yet. Set{" "}
           <code className="font-mono text-xs">SPOTIFY_CLIENT_SECRET</code> and{" "}
           <code className="font-mono text-xs">SPOTIFY_REFRESH_TOKEN</code> to enable them.
@@ -98,7 +98,7 @@ export function SpotifyPlaylistCard({ planArtists }: { planArtists: Artist[] }) 
                 />
               </label>
               <button
-                className="min-h-12 rounded-2xl bg-[#1DB954] px-5 font-bold text-white disabled:opacity-50"
+                className="min-h-12 rounded-2xl bg-ink px-5 font-bold text-white disabled:opacity-50"
                 disabled={phase === "building" || configured === undefined || !playlistName.trim()}
                 onClick={() => void runBuild()}
               >
@@ -108,7 +108,7 @@ export function SpotifyPlaylistCard({ planArtists }: { planArtists: Artist[] }) 
           ) : null}
 
           {phase === "building" ? (
-            <p className="mt-3 text-sm font-bold text-ink/70" role="status">
+            <p className="mt-3 text-sm font-bold text-note" role="status">
               Finding each artist&apos;s top tracks and assembling the playlist — usually 10-20
               seconds.
             </p>
@@ -122,7 +122,7 @@ export function SpotifyPlaylistCard({ planArtists }: { planArtists: Artist[] }) 
                     Done! {result.totalTracks} tracks in “{result.playlistName}”.
                   </p>
                   <a
-                    className="mt-2 inline-block rounded-full bg-[#1DB954] px-4 py-2 font-bold text-white"
+                    className="mt-2 inline-block rounded-full bg-ink px-4 py-2 font-bold text-white"
                     href={result.playlistUrl}
                     target="_blank"
                     rel="noreferrer"
@@ -172,12 +172,12 @@ export function SpotifyPlaylistCard({ planArtists }: { planArtists: Artist[] }) 
                     <span className="min-w-0">
                       <span className="block truncate font-bold">{status.displayName}</span>
                       {resolvedElsewhere ? (
-                        <span className="block truncate text-xs text-ink/60">
+                        <span className="block truncate text-xs text-note">
                           via {status.resolvedNames.join(", ")}
                         </span>
                       ) : null}
                       {status.note && status.state !== "resolved" ? (
-                        <span className="block truncate text-xs text-ink/50">{status.note}</span>
+                        <span className="block truncate text-xs text-note">{status.note}</span>
                       ) : null}
                     </span>
                     <span className={`shrink-0 rounded-full px-2 py-1 text-xs font-bold ${chip.className}`}>

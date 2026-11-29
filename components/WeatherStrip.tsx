@@ -16,7 +16,7 @@ type LoadState = "loading" | "ready" | "unavailable";
 function Attribution() {
   return (
     <a
-      className="text-[10px] font-bold text-ink/40 underline hover:text-ink/70"
+      className="text-xs font-bold text-note underline hover:text-note"
       href={WEATHER_ATTRIBUTION.url}
       target="_blank"
       rel="noreferrer"
@@ -33,7 +33,7 @@ function HourlyRow({ day }: { day: WeatherDay }) {
 
   return (
     <div className="mt-2">
-      {advice ? <p className="mb-2 text-xs font-bold text-ink/70">{advice}</p> : null}
+      {advice ? <p className="mb-2 text-xs font-bold text-note">{advice}</p> : null}
       <div className="flex gap-1.5 overflow-x-auto pb-1">
         {day.hours.map((hour) => {
           const { icon } = describeWeatherCode(hour.code);
@@ -44,7 +44,7 @@ function HourlyRow({ day }: { day: WeatherDay }) {
               className="flex min-w-[48px] shrink-0 flex-col items-center rounded-xl bg-paper px-1.5 py-1.5"
               title={`${formatHourLabel(hour.hour)} · ${hour.temperature}° · ${hour.precipitationProbability}% rain`}
             >
-              <span className="font-mono text-[10px] font-bold text-ink/55">
+              <span className="font-mono text-xs font-bold text-note">
                 {formatHourLabel(hour.hour)}
               </span>
               <span className="my-0.5 text-sm leading-none" aria-hidden="true">
@@ -58,7 +58,7 @@ function HourlyRow({ day }: { day: WeatherDay }) {
                 />
               </span>
               <span
-                className={`mt-0.5 text-[10px] font-bold tabular-nums ${wet ? "text-bay" : "text-ink/40"}`}
+                className={`mt-0.5 text-xs font-bold tabular-nums ${wet ? "text-bay" : "text-note"}`}
               >
                 {hour.precipitationProbability}%
               </span>
@@ -110,7 +110,7 @@ export function WeatherStrip({ activeDay }: { activeDay: string }) {
 
   if (state === "unavailable") {
     return (
-      <div className="mt-3 flex items-center gap-2 border-t border-ink/10 pt-3 text-xs text-ink/50">
+      <div className="mt-3 flex items-center gap-2 border-t border-ink/10 pt-3 text-xs text-note">
         <span>Forecast needs a connection.</span>
         <Attribution />
       </div>
@@ -120,7 +120,7 @@ export function WeatherStrip({ activeDay }: { activeDay: string }) {
   const day = days.find((entry) => entry.date === activeDay);
   if (!day) {
     return (
-      <div className="mt-3 flex items-center gap-2 border-t border-ink/10 pt-3 text-xs text-ink/50">
+      <div className="mt-3 flex items-center gap-2 border-t border-ink/10 pt-3 text-xs text-note">
         <span>No forecast for this day yet.</span>
         <Attribution />
       </div>
@@ -136,21 +136,21 @@ export function WeatherStrip({ activeDay }: { activeDay: string }) {
           {icon}
         </span>
         <span className="font-bold tabular-nums">
-          {day.high}°<span className="text-ink/40"> / {day.low}°</span>
+          {day.high}°<span className="text-note"> / {day.low}°</span>
         </span>
-        <span className="text-ink/60">{label}</span>
-        <span className="text-ink/45" aria-hidden="true">
+        <span className="text-note">{label}</span>
+        <span className="text-note" aria-hidden="true">
           ·
         </span>
-        <span className="text-ink/60 tabular-nums">{day.precipitationProbability}% rain</span>
-        <span className="hidden text-ink/45 sm:inline" aria-hidden="true">
+        <span className="text-note tabular-nums">{day.precipitationProbability}% rain</span>
+        <span className="hidden text-note sm:inline" aria-hidden="true">
           ·
         </span>
-        <span className="hidden text-ink/60 tabular-nums sm:inline">UV {day.uvMax}</span>
-        <span className="hidden text-ink/45 sm:inline" aria-hidden="true">
+        <span className="hidden text-note tabular-nums sm:inline">UV {day.uvMax}</span>
+        <span className="hidden text-note sm:inline" aria-hidden="true">
           ·
         </span>
-        <span className="hidden text-ink/60 tabular-nums sm:inline">
+        <span className="hidden text-note tabular-nums sm:inline">
           Sunset {formatClock(day.sunset)}
         </span>
 

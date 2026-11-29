@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -34,26 +33,21 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto max-w-sm p-6">
-      <Link href="/" className="text-xs font-bold uppercase tracking-widest opacity-50 hover:opacity-80">
-        ← Newport Folk
-      </Link>
-      <h1 className="mt-2 text-3xl font-black">Sign in</h1>
-      <p className="mt-1 text-sm opacity-70">
-        To submit setlists, sit-ins, and corrections, or to lock a bingo card. Reading stays open to everyone.
-      </p>
+    <div style={{ maxWidth: "26rem" }}>
+      <h1>Sign in</h1>
+      <p className="lede mt-5">To add setlists, sit-ins and corrections, or to lock a bingo card. Reading is open to everyone.</p>
 
       {sent ? (
-        <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-          Check <strong>{email}</strong> for a magic link. Open it on this device to finish signing in.
-          <button onClick={() => setSent(false)} className="mt-2 block text-xs font-bold underline">
+        <div className="flag flag-ink mt-8">
+          Check <strong>{email}</strong> for a sign-in link. Open it in this browser to finish.
+          <button onClick={() => setSent(false)} className="mt-2 block font-bold underline">
             Use a different email
           </button>
         </div>
       ) : (
-        <form onSubmit={sendMagicLink} className="mt-6 space-y-3">
+        <form onSubmit={sendMagicLink} className="mt-8 space-y-4">
           <label className="block">
-            <span className="text-sm font-bold">Email</span>
+            <span className="font-bold">Email</span>
             <input
               type="email"
               required
@@ -61,24 +55,20 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2 outline-none focus:border-black/40"
+              className="field mt-1"
             />
           </label>
-          <button
-            type="submit"
-            disabled={busy}
-            className="w-full rounded-xl bg-black px-4 py-2.5 font-bold text-white disabled:opacity-50"
-          >
-            {busy ? "Sending…" : "Email me a magic link"}
+          <button type="submit" disabled={busy} className="btn w-full">
+            {busy ? "Sending…" : "Email me a sign-in link"}
           </button>
         </form>
       )}
 
-      {error ? <p className="mt-4 rounded-lg bg-red-100 p-3 text-sm text-red-800">{error}</p> : null}
+      {error ? <p className="flag flag-error mt-4">{error}</p> : null}
 
-      <p className="mt-6 text-xs opacity-45">
-        We use your email only to sign you in and attribute your contributions. No spam.
+      <p className="liner note mt-8 text-sm">
+        We use your email only to sign you in and credit your contributions.
       </p>
-    </main>
+    </div>
   );
 }

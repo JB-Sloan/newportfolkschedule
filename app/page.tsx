@@ -1,3 +1,4 @@
+import { PressShell } from "@/components/PressShell";
 import { FolkPlannerApp } from "@/components/FolkPlannerApp";
 import { getScheduleHydrationData } from "@/lib/data";
 import { buildFestivalJsonLd, buildSiteJsonLd } from "@/lib/seo";
@@ -10,7 +11,9 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <FolkPlannerApp {...getScheduleHydrationData()} />
+      <PressShell current="/" auth={false}>
+        <FolkPlannerApp {...getScheduleHydrationData()} />
+      </PressShell>
     </>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
-import { AuthStatus } from "@/components/AuthStatus";
+import { PressShell } from "@/components/PressShell";
 import { countPicks, isBingoOpen, sanitizeSlots } from "@/lib/bingo";
 import { createClient } from "@/lib/supabase/server";
 import { BingoBuilder } from "./BingoBuilder";
@@ -34,7 +33,7 @@ export default async function BingoPage() {
   if (!edition) {
     return (
       <Shell title="Newport Bingo">
-        <p className="mt-4 text-sm opacity-70">Bingo isn&apos;t available right now. Please try again later.</p>
+        <p className="lede mt-5">Bingo isn&apos;t available right now. Please try again later.</p>
       </Shell>
     );
   }
@@ -65,7 +64,7 @@ export default async function BingoPage() {
   if (!open) {
     return (
       <Shell title={`${edition.year} Newport Bingo`}>
-        <p className="mt-4 rounded-2xl border border-black/10 p-4 text-sm">
+        <p className="lede mt-5">
           Bingo is closed for {edition.year}. Cards had to be locked before the first lineup announcement.
         </p>
       </Shell>
@@ -91,7 +90,7 @@ export default async function BingoPage() {
 
   return (
     <Shell title={`${edition.year} Newport Bingo`}>
-      <p className="mt-1 max-w-2xl text-sm opacity-75">
+      <p className="lede mt-5">
         Pick 24 artists you think will play Newport Folk {edition.year}, then lock your card before the first lineup
         announcement. After that, no new cards and no changes.
       </p>
@@ -102,7 +101,7 @@ export default async function BingoPage() {
         savedDraft={savedDraft}
         suggestions={suggestions}
       />
-      <p className="mt-8 text-xs opacity-60">
+      <p className="liner note mt-12 max-w-2xl text-sm">
         Free to play, one card per person, no prizes. This is a fan project and isn&apos;t affiliated with Newport Folk.
       </p>
     </Shell>
@@ -111,15 +110,9 @@ export default async function BingoPage() {
 
 function Shell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <main className="mx-auto max-w-4xl p-4 sm:p-6">
-      <div className="flex items-start justify-between gap-3">
-        <Link href="/archive" className="text-xs font-bold uppercase tracking-widest opacity-50 hover:opacity-80">
-          ← The Archive
-        </Link>
-        <AuthStatus />
-      </div>
-      <h1 className="mt-2 text-3xl font-black">{title}</h1>
+    <PressShell current="/bingo">
+      <h1>{title}</h1>
       {children}
-    </main>
+    </PressShell>
   );
 }

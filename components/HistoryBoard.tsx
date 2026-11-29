@@ -23,12 +23,12 @@ function YearChips({ years, cancelledYear }: { years: number[]; cancelledYear?: 
   return (
     <div className="mt-1 flex flex-wrap gap-1">
       {years.map((year) => (
-        <span key={year} className="rounded-full bg-paper px-2 py-0.5 text-xs font-bold tabular-nums text-ink/70">
+        <span key={year} className="rounded-full bg-paper px-2 py-0.5 text-xs font-bold tabular-nums text-note">
           {year}
         </span>
       ))}
       {cancelledYear ? (
-        <span className="rounded-full bg-ink/5 px-2 py-0.5 text-xs font-bold text-ink/40 line-through" title="Festival cancelled">
+        <span className="rounded-full bg-ink/5 px-2 py-0.5 text-xs font-bold text-note line-through" title="Festival cancelled">
           {cancelledYear}
         </span>
       ) : null}
@@ -60,7 +60,7 @@ function ArtistHistoryRow({
               <span className="rounded-full bg-bay/15 px-2 py-0.5 text-xs font-bold text-bay">2026 lineup</span>
             ) : null}
           </div>
-          <p className="mt-0.5 text-sm text-ink/60">
+          <p className="mt-0.5 text-sm text-note">
             {summary.totalAppearances} {summary.totalAppearances === 1 ? "appearance" : "appearances"} across{" "}
             {summary.years.length} {summary.years.length === 1 ? "year" : "years"}
             {summary.billedCount ? ` · ${summary.billedCount} billed` : ""}
@@ -68,13 +68,13 @@ function ArtistHistoryRow({
           </p>
           <YearChips years={summary.years} />
         </div>
-        <span className="mt-1 shrink-0 text-ink/40">{expanded ? "−" : "+"}</span>
+        <span className="mt-1 shrink-0 text-note">{expanded ? "−" : "+"}</span>
       </button>
       {expanded ? (
         <div className="mt-3 space-y-1.5 border-t border-ink/10 pt-3">
           {summary.records.map((record, index) => (
             <div key={`${record.year}-${index}`} className="flex items-start gap-2 text-sm">
-              <span className="w-12 shrink-0 font-mono font-bold text-ink/50 tabular-nums">{record.year}</span>
+              <span className="w-12 shrink-0 font-mono font-bold text-note tabular-nums">{record.year}</span>
               <span className="flex-1">
                 <span
                   className={classNames(
@@ -85,12 +85,12 @@ function ArtistHistoryRow({
                   {record.role === "billed" ? "Billed" : "Guest"}
                 </span>
                 {record.billedAs ? (
-                  <span className="text-ink/70">
+                  <span className="text-note">
                     as <span className="font-bold">{record.billedAs}</span>
                     {record.notes ? " · " : ""}
                   </span>
                 ) : null}
-                {record.notes ? <span className="text-ink/70">{record.notes}</span> : null}
+                {record.notes ? <span className="text-note">{record.notes}</span> : null}
               </span>
             </div>
           ))}
@@ -153,7 +153,7 @@ export function HistoryBoard({
     <section className="space-y-4">
       <div className="rounded-3xl bg-white p-5 shadow-soft">
         <h2 className="text-2xl font-black">Newport Folk history, {span}</h2>
-        <p className="mt-1 text-ink/60">
+        <p className="mt-1 text-note">
           Every billed act and known guest sit-in across {years.length} festivals, counted up so you can see who keeps
           coming back to Fort Adams.
           {cancelledYear ? ` ${cancelledYear} is excluded — the festival was cancelled that year.` : ""}
@@ -202,7 +202,7 @@ export function HistoryBoard({
 
       <div className="space-y-2 rounded-3xl bg-white p-4 shadow-soft">
         {filtered.length === 0 ? (
-          <p className="p-4 text-center text-ink/60">No history matches those filters.</p>
+          <p className="p-4 text-center text-note">No history matches those filters.</p>
         ) : (
           <>
             {filtered.slice(0, visibleCount).map(({ summary, rank }) => (
@@ -228,7 +228,7 @@ export function HistoryBoard({
         )}
       </div>
 
-      <p className="px-1 text-xs text-ink/50">
+      <p className="px-1 text-xs text-note">
         Compiled from the festival&rsquo;s official year-by-year lineups and press coverage of surprise sit-ins.
         &ldquo;Guest&rdquo; means the act joined someone else&rsquo;s set rather than playing its own; it is not a
         comprehensive record of every unannounced walk-on.

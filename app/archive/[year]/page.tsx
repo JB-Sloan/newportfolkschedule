@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { EditionSleeve } from "@/components/EditionSleeve";
+import { decadeOf, PressShell } from "@/components/PressShell";
 import { createClient } from "@/lib/supabase/server";
 
 /** A single edition's lineup. Years with stages/times (2026+) render as a
@@ -34,14 +36,7 @@ type SetRow = {
 
 const songCount = (s: SetRow) => s.setlist_entries?.[0]?.count ?? 0;
 
-function SetlistBadge({ n }: { n: number }) {
-  if (!n) return null;
-  return (
-    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
-      ♪ {n}
-    </span>
-  );
-}
+const songs = (n: number) => (n ? `${n} ${n === 1 ? "song" : "songs"}` : "");
 
 // Minute-of-day in festival time (America/New_York), matching the planner grid.
 function minuteOfDay(iso: string) {
@@ -65,7 +60,7 @@ function railLabel(min: number) {
 
 const PX_PER_MIN = 2.2;
 const SLOT = 30;
-const RAIL = 56;
+const RAIL = 84;
 const COL_MIN = 150;
 
 function DayTimeline({ year, date, sets }: { year: number; date: string; sets: SetRow[] }) {
@@ -88,63 +83,54 @@ function DayTimeline({ year, date, sets }: { year: number; date: string; sets: S
   const minWidth = RAIL + stages.length * COL_MIN;
 
   return (
-    <section className="mt-6">
-      <h2 className="text-lg font-black">{DAY.format(new Date(`${date}T12:00:00-04:00`))}</h2>
-      <p className="text-xs font-bold opacity-55">
-        {stages.length} {stages.length === 1 ? "stage" : "stages"} · {sets.length} sets
+    <section className="mt-12">
+      <h2>{DAY.format(new Date(`${date}T12:00:00-04:00`))}</h2>
+      <p className="liner note mt-2 text-sm">
+        {stages.length} {stages.length === 1 ? "stage" : "stages"}, {sets.length} sets
       </p>
-      <div className="mt-3 overflow-x-auto rounded-2xl border border-black/10">
+      <div className="mt-4 overflow-x-auto overflow-y-hidden pb-3" tabIndex={0} role="region" aria-label="Schedule">
         <div style={{ minWidth }}>
-          {/* stage header row */}
-          <div className="sticky top-0 z-10 grid border-b border-black/10 bg-white" style={{ gridTemplateColumns: gridCols }}>
-            <div className="border-r border-black/10 px-2 py-2 text-[10px] font-black uppercase tracking-wide opacity-45">Time</div>
+          <div className="grid" style={{ gridTemplateColumns: gridCols }}>
+            <div />
             {stages.map((name) => (
-              <div key={name} className="border-r border-black/10 px-3 py-2 text-sm font-black leading-tight last:border-r-0">
+              <div key={name} className="mx-[3px] bg-ink px-2 py-2 text-sm font-bold leading-tight text-white">
                 {name}
               </div>
             ))}
           </div>
-          {/* timeline body */}
           <div className="grid" style={{ gridTemplateColumns: gridCols, height }}>
-            <div className="relative border-r border-black/10" style={{ height }}>
+            <div className="relative" style={{ height }}>
               {ticks.map((t) => (
-                <div key={t} className="absolute left-0 right-0 border-t border-black/10" style={{ top: (t - startMin) * PX_PER_MIN }}>
-                  <span className="absolute right-1 top-[-0.6rem] bg-white px-1 text-[10px] font-bold tabular-nums opacity-55">
-                    {railLabel(t)}
-                  </span>
-                </div>
+                <span
+                  key={t}
+                  className="liner absolute right-2 text-xs tabular-nums"
+                  style={{ top: (t - startMin) * PX_PER_MIN, transform: t === startMin ? undefined : "translateY(-50%)" }}
+                >
+                  {railLabel(t)}
+                </span>
               ))}
             </div>
             {stages.map((name) => (
-              <div key={name} className="relative border-r border-black/10 bg-black/[0.015] last:border-r-0" style={{ height }}>
-                {ticks.map((t) => (
-                  <div key={t} className="pointer-events-none absolute left-0 right-0 border-t border-black/10" style={{ top: (t - startMin) * PX_PER_MIN }} />
-                ))}
+              <div key={name} className="relative mx-[3px] bg-paper" style={{ height }}>
                 {sets
                   .filter((s) => s.stages!.name === name)
                   .map((s) => {
                     const start = minuteOfDay(s.scheduled_start!);
                     const end = s.scheduled_end ? minuteOfDay(s.scheduled_end) : start + 60;
                     const dur = Math.max(20, end - start);
+                    const extra = [s.set_kind !== "standard" ? s.set_kind : "", songs(songCount(s))].filter(Boolean).join(", ");
                     return (
                       <Link
                         key={s.slug}
                         href={`/archive/${year}/${s.slug}`}
-                        className="absolute left-1 right-1 overflow-hidden rounded-lg border border-black/12 bg-white p-1.5 shadow-sm transition hover:border-black/40 hover:shadow"
-                        style={{ top: (start - startMin) * PX_PER_MIN, height: dur * PX_PER_MIN }}
+                        className="set-block"
+                        style={{ top: (start - startMin) * PX_PER_MIN, height: dur * PX_PER_MIN - 3 }}
                       >
-                        <span className="block whitespace-nowrap text-[10px] font-bold tabular-nums opacity-55">
+                        <span className="liner block whitespace-nowrap text-xs tabular-nums">
                           {TIME.format(new Date(s.scheduled_start!))}
                         </span>
-                        <span className="mt-0.5 block text-sm font-black leading-tight line-clamp-2">{s.billed_name}</span>
-                        <span className="mt-1 flex flex-wrap gap-1">
-                          {s.set_kind !== "standard" ? (
-                            <span className="inline-block rounded-full bg-black/10 px-1.5 text-[10px] font-bold">{s.set_kind}</span>
-                          ) : null}
-                          {songCount(s) ? (
-                            <span className="inline-block rounded-full bg-emerald-100 px-1.5 text-[10px] font-bold text-emerald-800">♪ {songCount(s)}</span>
-                          ) : null}
-                        </span>
+                        <span className="text-sm font-extrabold leading-tight line-clamp-2">{s.billed_name}</span>
+                        {extra ? <span className="liner block text-xs">{extra}</span> : null}
                       </Link>
                     );
                   })}
@@ -196,68 +182,62 @@ export default async function EditionPage({ params }: { params: { year: string }
     .select("total_sets, enriched_sets")
     .eq("year", year)
     .maybeSingle<{ total_sets: number; enriched_sets: number }>();
-  const pct = comp && comp.total_sets > 0 ? Math.round((comp.enriched_sets / comp.total_sets) * 100) : 0;
 
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <Link href="/archive" className="text-xs font-bold uppercase tracking-widest opacity-50 hover:opacity-80">
-        ← The Archive
+    <PressShell current="/archive" decade={decadeOf(year)}>
+      <Link href="/archive" className="back">
+        All years
       </Link>
-      <h1 className="mt-1 text-3xl font-black">{edition.name ?? `Newport Folk ${year}`}</h1>
-      <p className="mt-1 text-sm opacity-70">
-        {edition.is_cancelled
-          ? "Cancelled"
-          : sets.length === 0
-            ? "Upcoming · lineup to be announced"
-            : `${billed.length} sets`}
-        {guests.length ? ` · ${guests.length} guests/surprises` : ""}
-      </p>
-
-      {!edition.is_cancelled && sets.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-black/10 p-4 text-sm opacity-75">
-          The {year} lineup hasn&apos;t been announced yet. Until it is, this edition is where
-          the Oracle&apos;s predictions live — check back as waves drop.{" "}
-          <Link href="/bingo" className="font-bold underline">
-            Make your bingo card
-          </Link>
-        </div>
-      ) : null}
-
-      {!edition.is_cancelled && comp ? (
-        <div className="mt-4 rounded-2xl border border-black/10 p-3">
-          <div className="flex items-baseline justify-between gap-3">
-            <span className="text-xs font-bold uppercase tracking-wide opacity-55">Documented</span>
-            <span className="text-xs font-bold tabular-nums opacity-55">
-              {comp.enriched_sets} / {comp.total_sets} sets · {pct}%
-            </span>
-          </div>
-          <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-black/10">
-            <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${pct}%` }} />
-          </span>
-          <p className="mt-2 text-xs opacity-55">
-            Know a setlist or a sit-in from this year? Open a set and add what you saw — every detail helps fill the archive.
+      <div className="edition-head">
+        <EditionSleeve
+          year={year}
+          sets={edition.is_cancelled ? 0 : comp?.total_sets ?? sets.length}
+          documented={comp?.enriched_sets ?? 0}
+          cancelled={edition.is_cancelled}
+          linked={false}
+        />
+        <div>
+          <h1>{edition.name ?? `Newport Folk ${year}`}</h1>
+          <p className="details">
+            {edition.is_cancelled
+              ? "Cancelled."
+              : sets.length === 0
+                ? "Lineup to come."
+                : `${billed.length} sets${guests.length ? `, ${guests.length} guests and surprises` : ""}.`}
+            {!edition.is_cancelled && comp ? ` ${comp.enriched_sets} documented.` : ""}
           </p>
+          {!edition.is_cancelled && sets.length === 0 ? (
+            <>
+              <p className="lede mt-4">The {year} lineup hasn&apos;t been announced yet. Who do you think is coming?</p>
+              <Link href="/bingo" className="btn mt-4">
+                Make your bingo card
+              </Link>
+            </>
+          ) : null}
+          {!edition.is_cancelled && comp ? (
+            <p className="lede mt-4">
+              Were you there? Open a set and add the songs or guests you remember, and its groove gets inked.
+            </p>
+          ) : null}
         </div>
-      ) : null}
+      </div>
 
       {days.map((date) => (
         <DayTimeline key={date} year={year} date={date} sets={scheduled.filter((s) => s.events!.date === date)} />
       ))}
 
       {unscheduled.length ? (
-        <section className="mt-8">
-          {scheduled.length ? <h2 className="text-lg font-black">Also on the bill</h2> : null}
-          <ul className="mt-2 divide-y divide-black/10">
+        <section className="mt-12">
+          <h2>{scheduled.length ? "Also on the bill" : "The bill"}</h2>
+          <ul className={scheduled.length ? "bill bill-small" : "bill"}>
             {unscheduled.map((s, i) => (
-              <li key={i} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2">
-                <Link href={`/archive/${year}/${s.slug}`} className="font-bold underline decoration-black/20 hover:decoration-black">
-                  {s.billed_name}
-                </Link>
-                {s.stages?.name ? <span className="text-sm opacity-60">{s.stages.name}</span> : null}
-                {s.set_kind !== "standard" ? (
-                  <span className="rounded-full bg-black/10 px-2 py-0.5 text-xs font-bold">{s.set_kind}</span>
+              <li key={i} data-inked={songCount(s) > 0}>
+                <Link href={`/archive/${year}/${s.slug}`}>{s.billed_name}</Link>
+                {songCount(s) || s.set_kind !== "standard" ? (
+                  <span className="liner">
+                    {[s.set_kind !== "standard" ? s.set_kind : "", songs(songCount(s))].filter(Boolean).join(", ")}
+                  </span>
                 ) : null}
-                <SetlistBadge n={songCount(s)} />
               </li>
             ))}
           </ul>
@@ -265,19 +245,17 @@ export default async function EditionPage({ params }: { params: { year: string }
       ) : null}
 
       {guests.length ? (
-        <section className="mt-8">
-          <h2 className="text-lg font-black">Guests &amp; surprises</h2>
-          <ul className="mt-2 flex flex-wrap gap-2">
+        <section className="mt-12">
+          <h2>Guests and surprises</h2>
+          <ul className="bill bill-small">
             {guests.map((s, i) => (
-              <li key={i} className="rounded-full bg-black/5 px-3 py-1 text-sm">
-                <Link href={`/archive/${year}/${s.slug}`} className="underline decoration-black/20 hover:decoration-black">
-                  {s.billed_name}
-                </Link>
+              <li key={i} data-inked={songCount(s) > 0}>
+                <Link href={`/archive/${year}/${s.slug}`}>{s.billed_name}</Link>
               </li>
             ))}
           </ul>
         </section>
       ) : null}
-    </main>
+    </PressShell>
   );
 }

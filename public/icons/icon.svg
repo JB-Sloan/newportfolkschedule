@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Folk Planner icon">
-  <rect width="512" height="512" rx="112" fill="#17231d"/>
-  <circle cx="142" cy="168" r="48" fill="#fff9ec"/>
-  <circle cx="256" cy="168" r="48" fill="#e06d3d"/>
-  <circle cx="370" cy="168" r="48" fill="#126a73"/>
-  <path d="M128 300h256v44H128zM128 376h180v44H128z" fill="#fff9ec"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Newport Folk fan archive icon">
+  <rect width="512" height="512" fill="#cbcdc4"/>
+  <circle cx="256" cy="256" r="212" fill="#151715"/>
+  <g fill="none" stroke="#cbcdc4" stroke-width="4"><circle cx="256" cy="256" r="92"/><circle cx="256" cy="256" r="116"/><circle cx="256" cy="256" r="140"/><circle cx="256" cy="256" r="164"/><circle cx="256" cy="256" r="188"/></g>
+  <circle cx="256" cy="256" r="72" fill="#2f74c9"/>
+  <circle cx="256" cy="256" r="11" fill="#151715"/>
 </svg>

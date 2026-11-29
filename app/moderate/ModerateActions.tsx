@@ -19,7 +19,7 @@ export function ModerateActions({ performanceId }: { performanceId: string }) {
   }
 
   if (done) {
-    return <span className="text-xs font-bold opacity-60">{done === "confirm" ? "Confirmed ✓" : "Rejected ✗"}</span>;
+    return <span className="text-xs font-bold text-note">{done === "confirm" ? "Confirmed ✓" : "Rejected ✗"}</span>;
   }
 
   return (
@@ -27,14 +27,14 @@ export function ModerateActions({ performanceId }: { performanceId: string }) {
       <button
         onClick={() => act("confirm")}
         disabled={pending}
-        className="rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white disabled:opacity-50"
+        className="bg-bay px-3 py-1.5 text-sm font-bold text-white disabled:opacity-50"
       >
         Confirm
       </button>
       <button
         onClick={() => act("reject")}
         disabled={pending}
-        className="rounded-full bg-black/5 px-3 py-1 text-xs font-bold hover:bg-red-100 hover:text-red-800 disabled:opacity-50"
+        className="bg-paper px-3 py-1.5 text-sm font-bold hover:bg-red-800 hover:text-white disabled:opacity-50"
       >
         Reject
       </button>

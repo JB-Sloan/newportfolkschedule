@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "newport-folk-planner";
-const STATIC_CACHE = `${CACHE_PREFIX}:shell:v1`;
+const STATIC_CACHE = `${CACHE_PREFIX}:shell:v2`;
 const PRECACHE_URLS = ["/", "/offline", "/about", "/print", "/manifest.webmanifest", "/icons/icon.svg"];
 
 self.addEventListener("install", (event) => {

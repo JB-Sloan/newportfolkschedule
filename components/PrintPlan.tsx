@@ -61,7 +61,7 @@ export function PrintPlan({
   );
 
   return (
-    <main className="min-h-screen bg-white p-4 text-black md:p-8">
+    <main className="min-h-screen bg-[#fff] p-4 text-black md:p-8">
       <div className="no-print mx-auto mb-6 flex max-w-4xl flex-wrap gap-2">
         <button className="rounded-full bg-ink px-5 py-3 font-bold text-paper" onClick={() => window.print()}>
           Print / Save as PDF
@@ -73,10 +73,10 @@ export function PrintPlan({
 
       <section className="mx-auto max-w-4xl">
         <header className="border-b-2 border-black pb-4">
-          <p className="text-sm uppercase tracking-[0.24em]">Unofficial Newport Folk plan</p>
+          <p>Unofficial Newport Folk plan</p>
           <h1 className="mt-2 text-4xl font-black">Pocket Plan</h1>
           <p className="mt-2 text-sm">
-            Generated {new Date().toLocaleString()} · Schedule version {manifest.scheduleVersion} · Transition buffer {plan.transitionBufferMinutes} min
+            Generated {new Date().toLocaleString()}, schedule version {manifest.scheduleVersion}, transition buffer {plan.transitionBufferMinutes} min
           </p>
           <p className="mt-2 text-sm">
             Times subject to change. Confirm critical details at {manifest.officialScheduleUrl}.

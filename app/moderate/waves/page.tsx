@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { isBingoOpen } from "@/lib/bingo";
+import { PressShell } from "@/components/PressShell";
 import { requireModerator } from "@/lib/supabase/moderator";
 import { createClient } from "@/lib/supabase/server";
 import { NewWave, WaveCard, type Wave } from "./WaveTool";
@@ -26,15 +27,15 @@ export default async function WavesPage() {
   const gate = await requireModerator(supabase);
   if ("error" in gate) {
     return (
-      <main className="mx-auto max-w-2xl p-6">
-        <h1 className="text-2xl font-black">Announcement waves</h1>
-        <p className="mt-2 text-sm opacity-70">{gate.error}</p>
+      <PressShell narrow>
+        <h1>Announcement waves</h1>
+        <p className="lede mt-4">{gate.error}</p>
         {gate.error === "Please sign in." ? (
           <Link href="/login?next=/moderate/waves" className="mt-3 inline-block text-sm font-bold underline">
             Sign in
           </Link>
         ) : null}
-      </main>
+      </PressShell>
     );
   }
 
@@ -47,10 +48,10 @@ export default async function WavesPage() {
     .maybeSingle();
   if (!edition) {
     return (
-      <main className="mx-auto max-w-2xl p-6">
-        <h1 className="text-2xl font-black">Announcement waves</h1>
-        <p className="mt-2 text-sm opacity-70">The current edition couldn&apos;t be loaded. Please try again.</p>
-      </main>
+      <PressShell narrow>
+        <h1>Announcement waves</h1>
+        <p className="lede mt-4">The current edition couldn&apos;t be loaded. Please try again.</p>
+      </PressShell>
     );
   }
 
@@ -90,18 +91,18 @@ export default async function WavesPage() {
   const cards = locked ?? 0;
 
   return (
-    <main className="mx-auto max-w-3xl p-4 sm:p-6">
-      <Link href="/moderate" className="text-xs font-bold uppercase tracking-widest opacity-50 hover:opacity-80">
-        ← Moderation
+    <PressShell narrow>
+      <Link href="/moderate" className="back">
+        Moderation
       </Link>
-      <h1 className="mt-1 text-3xl font-black">{edition.year} announcement waves</h1>
-      <p className="mt-1 text-sm opacity-75">
+      <h1>{edition.year} announcement waves</h1>
+      <p className="lede mt-4">
         Bingo is <strong>{open ? "open" : "closed"}</strong> with {cards} locked {cards === 1 ? "card" : "cards"}.
         {late ? ` ${late} ${late === 1 ? "was" : "were"} locked after the first announcement.` : ""}
       </p>
 
       {error ? (
-        <p className="mt-4 rounded-lg bg-red-100 p-3 text-sm text-red-800">{error.message}</p>
+        <p className="flag flag-error mt-4">{error.message}</p>
       ) : (
         <>
           <div className="mt-5">
@@ -114,6 +115,6 @@ export default async function WavesPage() {
           </ul>
         </>
       )}
-    </main>
+    </PressShell>
   );
 }

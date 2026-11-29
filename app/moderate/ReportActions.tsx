@@ -18,21 +18,21 @@ export function ReportActions({ reportId }: { reportId: string }) {
     });
   }
 
-  if (done) return <span className="text-xs font-bold opacity-60">{done === "actioned" ? "Actioned ✓" : "Dismissed"}</span>;
+  if (done) return <span className="text-xs font-bold text-note">{done === "actioned" ? "Actioned ✓" : "Dismissed"}</span>;
 
   return (
     <span className="inline-flex items-center gap-2">
       <button
         onClick={() => resolve("actioned")}
         disabled={pending}
-        className="rounded-full bg-black/80 px-3 py-1 text-xs font-bold text-white disabled:opacity-50"
+        className="bg-ink px-3 py-1.5 text-sm font-bold text-white disabled:opacity-50"
       >
         Actioned
       </button>
       <button
         onClick={() => resolve("dismissed")}
         disabled={pending}
-        className="rounded-full bg-black/5 px-3 py-1 text-xs font-bold hover:bg-black/10 disabled:opacity-50"
+        className="bg-paper px-3 py-1.5 text-sm font-bold hover:bg-black/10 disabled:opacity-50"
       >
         Dismiss
       </button>

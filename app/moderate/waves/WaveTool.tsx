@@ -13,9 +13,9 @@ import {
   type WaveDetails
 } from "./actions";
 
-const FIELD = "mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2 text-sm outline-none focus:border-black/40";
-const PRIMARY = "rounded-xl bg-black px-4 py-2 text-sm font-bold text-white disabled:opacity-40";
-const QUIET = "rounded-xl bg-black/5 px-3 py-2 text-sm font-bold hover:bg-black/10 disabled:opacity-40";
+const FIELD = "field mt-1 font-normal";
+const PRIMARY = "btn";
+const QUIET = "btn btn-quiet";
 
 export type Wave = {
   id: string;
@@ -34,7 +34,7 @@ function toLocalInput(iso: string): string {
 
 function ErrorNote({ text }: { text: string | null }) {
   return text ? (
-    <p role="alert" className="rounded-lg bg-red-100 p-2 text-sm text-red-800">
+    <p role="alert" className="flag flag-error">
       {text}
     </p>
   ) : null;
@@ -99,7 +99,7 @@ function DetailsForm({
         Notes
         <textarea value={notes} maxLength={1000} rows={2} onChange={(e) => setNotes(e.target.value)} className={FIELD} />
       </label>
-      {note ? <p className="rounded-lg bg-sunset/10 p-2 text-sm">{note}</p> : null}
+      {note ? <p className="flag">{note}</p> : null}
       <ErrorNote text={error} />
       <div className="flex gap-2">
         <button type="submit" disabled={pending} className={PRIMARY}>
@@ -126,8 +126,8 @@ export function NewWave({ editionId, year, isFirst }: { editionId: string; year:
     );
   }
   return (
-    <section aria-label="New wave" className="rounded-2xl border border-black/15 p-4">
-      <h2 className="mb-3 text-lg font-black">New wave</h2>
+    <section aria-label="New wave" className="bg-white p-4">
+      <h2 className="mb-4">New wave</h2>
       <DetailsForm
         initial={{ announcedAt: null, sourceUrl: "", notes: "" }}
         submitLabel={isFirst ? "Record wave and close bingo" : "Record wave"}
@@ -168,15 +168,15 @@ export function WaveCard({ wave, onlyWave, year }: { wave: Wave; onlyWave: boole
   }
 
   return (
-    <li className="rounded-2xl border border-black/10 p-4">
+    <li className="bg-white p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-black">Wave {wave.wave_number}</h2>
+        <h2>Wave {wave.wave_number}</h2>
         {mode === "view" ? (
           <span className="flex gap-3 text-xs font-bold">
-            <button type="button" onClick={() => setMode("edit")} className="underline opacity-60 hover:opacity-100">
+            <button type="button" onClick={() => setMode("edit")} className="underline">
               Edit details
             </button>
-            <button type="button" onClick={() => setMode("delete")} className="underline opacity-60 hover:opacity-100">
+            <button type="button" onClick={() => setMode("delete")} className="underline">
               Delete wave
             </button>
           </span>
@@ -201,7 +201,7 @@ export function WaveCard({ wave, onlyWave, year }: { wave: Wave; onlyWave: boole
           />
         </div>
       ) : (
-        <div className="mt-1 text-sm opacity-75">
+        <div className="mt-1 text-sm text-note">
           <p>
             <time dateTime={wave.announced_at}>{announced}</time>
             {wave.source_url ? (
@@ -218,7 +218,7 @@ export function WaveCard({ wave, onlyWave, year }: { wave: Wave; onlyWave: boole
       )}
 
       {mode === "delete" ? (
-        <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-900">
+        <div className="flag mt-4">
           <p className="font-bold">Delete wave {wave.wave_number}?</p>
           <p className="mt-1">
             {wave.artists.length
@@ -231,7 +231,7 @@ export function WaveCard({ wave, onlyWave, year }: { wave: Wave; onlyWave: boole
               type="button"
               disabled={pending}
               onClick={() => run(() => deleteWave({ waveId: wave.id }))}
-              className="rounded-xl bg-red-700 px-4 py-2 text-sm font-bold text-white disabled:opacity-40"
+              className="btn btn-danger"
             >
               {pending ? "Deleting…" : "Delete wave"}
             </button>
@@ -248,14 +248,14 @@ export function WaveCard({ wave, onlyWave, year }: { wave: Wave; onlyWave: boole
       {wave.artists.length ? (
         <ul className="mt-2 flex flex-wrap gap-1.5">
           {wave.artists.map((a) => (
-            <li key={a.id} className="inline-flex items-center gap-1 rounded-full bg-black/5 py-1 pl-2.5 pr-1 text-xs font-bold">
+            <li key={a.id} className="inline-flex items-center gap-1 bg-paper py-1 pl-2.5 pr-1 text-xs font-bold">
               <span title={a.billedName && a.billedName !== a.name ? `Billed as ${a.billedName}` : undefined}>{a.name}</span>
               <button
                 type="button"
                 disabled={pending}
                 aria-label={`Remove ${a.name}`}
                 onClick={() => run(() => removeAnnouncement({ announcementId: a.id }))}
-                className="flex h-5 w-5 items-center justify-center rounded-full hover:bg-black/10 disabled:opacity-40"
+                className="flex h-5 w-5 items-center justify-center hover:bg-ink hover:text-white disabled:opacity-50"
               >
                 ×
               </button>
@@ -324,7 +324,7 @@ function AddArtists({ waveId }: { waveId: string }) {
         </label>
         <ErrorNote text={error} />
         {status ? (
-          <p role="status" className="rounded-lg bg-emerald-50 p-2 text-sm text-emerald-900">
+          <p role="status" className="flag flag-ink">
             {status}
           </p>
         ) : null}
@@ -341,19 +341,19 @@ function AddArtists({ waveId }: { waveId: string }) {
 
   return (
     <div className="mt-3 space-y-3">
-      <ul className="divide-y divide-black/10 rounded-xl border border-black/10">
+      <ul className="space-y-1">
         {rows.map((r, i) => (
-          <li key={r.name} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-sm">
+          <li key={r.name} className="flex flex-wrap items-center justify-between gap-2 bg-paper px-3 py-2">
             <span className="min-w-0 font-bold [overflow-wrap:anywhere]">{r.name}</span>
             {r.alreadyAnnounced ? (
-              <span className="text-xs opacity-60">Already announced</span>
+              <span className="text-xs text-note">Already announced</span>
             ) : (
               <select
                 aria-label={`Match for ${r.name}`}
                 value={choices[i]}
                 disabled={pending}
                 onChange={(e) => setChoices(choices.map((c, j) => (j === i ? e.target.value : c)))}
-                className={`max-w-full rounded-lg border bg-white px-2 py-1 text-xs ${choices[i] === UNSET ? "border-sunset" : "border-black/15"}`}
+                className={`max-w-full border-2 bg-white px-2 py-1.5 text-sm ${choices[i] === UNSET ? "border-red-800" : "border-ink"}`}
               >
                 {choices[i] === UNSET ? <option value={UNSET}>Choose a match…</option> : null}
                 {r.match ? <option value={r.match.id}>In the archive: {r.match.name}</option> : null}
@@ -369,7 +369,7 @@ function AddArtists({ waveId }: { waveId: string }) {
           </li>
         ))}
       </ul>
-      <p className="text-sm opacity-75">
+      <p className="text-sm text-note">
         {undecided
           ? `${undecided} ${undecided === 1 ? "name needs" : "names need"} a decision: close to an artist already in the archive.`
           : created
