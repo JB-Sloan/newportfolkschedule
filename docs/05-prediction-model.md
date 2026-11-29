@@ -83,6 +83,18 @@ Your original list, refined, plus additions. `w` is a starting weight — these 
 | F22 | **Themed-set fit** | 3 | Tribute/superjam slots are a separate booking problem — see below |
 | F23 | **Jay's White Whale bonus** | +∞ | Manual override. Displayed as such, honestly, with a 🐋. This is a feature, not a bug — every good prediction site has a house pick |
 
+### Added November 2026 (from the site owner's model notes)
+
+| ID | Feature | w | Notes |
+|---|---|---|---|
+| F24 | **Unfinished business** | 6 | Booked or announced for a Newport edition but never got to play it (cancelled year, illness, withdrawal) |
+| F25 | **Programmer signal** | 6 | Jay Sweet or the Newport programmers featured or praised the artist on official channels: socials, newsletter, official Spotify playlists, interviews |
+
+F17 (style fit) and F19 (nostalgia) only ever *add*. Newport keeps booking
+acts outside "folk": 90s bands, hip hop, African music, Irish, UK and
+Australian folk, instrumentalists, folk-jazz crossover. Genre must never count
+against them.
+
 ### Modeled separately
 
 **Themed and collaborative sets.** This festival reliably books tribute sets, superjams, and curated collaborations. These have different mechanics — they're assembled, not booked — and predicting "there will be a tribute to X" is a different question. Give it its own board.
@@ -98,6 +110,37 @@ raw_score(artist) = Σ (weight_i × normalized_value_i)
 Normalize each feature to 0–1 (or −1–0 for negatives) before weighting, so weights stay comparable and arguable.
 
 Convert to a probability by fitting an isotonic or Platt calibration against historical hit rates once you have two cycles of logged predictions. Until then, publish **ranks and tiers** (Lock / Likely / Live Longshot / Dark Horse), not fake percentages. Publishing an uncalibrated "73%" is worse than publishing "Likely" — it implies a precision you don't have.
+
+### As built: model `oracle-0.1` (migration 0024, November 2026)
+
+`public.score_oracle_predictions()` scores the latest snapshot into
+`predictions`, storing each artist's full per-feature breakdown. The site's
+read contract is in [07-oracle-data.md](07-oracle-data.md).
+
+Decisions checked against the archive (billed sets, 2014–2026):
+
+- **F01 fades with absence.** The return rate is flat for artists last seen
+  1–5 editions ago, then drops to ~40% at 6–10 years and ~10% beyond. So the
+  log-scaled appearance count is multiplied by 1.0 up to 5 years away, then
+  halves every further 4 years. This stops long-retired 1960s acts from
+  topping the board on volume alone.
+- **F21 hits regulars hardest, not least.** Regulars (3+ appearances) billed
+  the previous edition came back the very next year 5.5% of the time, against
+  9–11% after a 2–5 year gap. Acts with 1–2 appearances showed no dip. The
+  original "suppress for regulars" note had it backwards, so F21 is full
+  strength for regulars and half for everyone else, and sit-ins don't count.
+- **F20 counts unmet demand only.** Fan requests made after the artist's
+  last Newport set (last 10 years), or the locked-bingo pick rate once 5+
+  cards exist, whichever is stronger.
+- **F03 eliminates.** An active ruling in `oracle_ruled_out` sets F03 = 1
+  (−15), and the scorer places the artist in tier `ruled_out`, ranked after
+  every live candidate, whatever their other features say.
+- **Researched features come from `oracle_evidence`.** Each row has a source
+  URL, the fact's date and the date checked. Multiple items combine with the
+  correlated-evidence cap from the 2026 surprise-guest model.
+- **Tiers.** Lock = rank ≤ 15 and 2+ appearances and a current-cycle signal
+  (F02/F04/F13/F25). Likely = rank ≤ 60. Longshot = rank ≤ 150. Dark horse =
+  rank ≤ 300.
 
 ---
 

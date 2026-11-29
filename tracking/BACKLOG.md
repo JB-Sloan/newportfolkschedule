@@ -111,15 +111,17 @@ Valid statuses: `todo` · `wip` · `blocked` · `done` · `cut`
 | ID | Task | Status | Notes |
 |---|---|---|---|
 | E6-01 | Migration: features, snapshots, predictions, outcomes | done | `0005_...sql` |
-| E6-02 | Seed feature weights | done | Applied. 23 features live |
+| E6-02 | Seed feature weights | done | Applied. 23 seeded; F24 + F25 added in `0024` |
 | E6-03 | Candidate universe builder | todo | Provisional universe (alums ∪ fan-demand artists) is implicit in `take_oracle_snapshot()`; a real builder adding non-alum candidates from E5 ingestion still needed |
 | E6-04 | **Weekly snapshot job** | done | `0019`/`0020`: `take_oracle_snapshot()` (SECURITY DEFINER) + pg_cron `oracle-weekly-snapshot` Mondays 09:07 UTC → `artist_feature_snapshots` for the 2027 target edition. Baseline captured (1,368 rows). Target = nearest non-cancelled edition with no sets (`oracle_target_edition()`) |
-| E6-05 | Feature computers F01–F23 | wip | 4 live in `take_oracle_snapshot()`: F01 prior-history + F21 recency-cooldown (from `v_artist_appearances`), F06 orbit-centrality (`v_sit_in_graph`), F20 crowd demand (`v_artist_demand`, forum proxy until bingo/wishlist). Remaining 19 need E5 ingestion or manual entry |
-| E6-06 | Scoring + tier assignment | todo | Ranks/tiers only until calibrated |
+| E6-05 | Feature computers F01–F25 | wip | `0024`: 8 of 25 live. Computed: F01 prior history (fades after 5 years away), F06 orbit, F20 unmet demand + locked bingo, F21 back-to-back (full for regulars; flipped after the archive showed regulars rarely return the next year). Sourced: F03 via `oracle_ruled_out`; F04/F13/F24 via `oracle_evidence` (`0025`). F24 unfinished business + F25 programmer signal added from the owner's notes. Rest need research or E5 ingestion |
+| E6-06 | Scoring + tier assignment | done | `0024`: `score_oracle_predictions()` → `predictions` with frozen per-feature `breakdown` + `summary`; tiers lock/likely/longshot/dark_horse/ruled_out by rank (rules in docs/05); weekly cron now runs `run_oracle_weekly()` (snapshot + score). Probability stays null until calibrated |
 | E6-07 | Public odds board with visible weights | todo | |
-| E6-08 | Per-artist explanation view | todo | Interpretability *is* the product |
+| E6-08 | Per-artist explanation view | wip | Data done: `v_oracle_board`, `v_oracle_contributions`, `v_oracle_features` (read contract in docs/07). UI todo |
 | E6-09 | Calibration + Brier tracking | todo | |
 | E6-10 | Post-mortem generator | todo | |
+| E6-11 | Ruled-out register + sourced evidence tables | done | `0024`: `oracle_ruled_out` (reason, detail, source, checked_on, withdraw-not-delete) and `oracle_evidence` (feature, strength, source, observed/checked dates); public read, moderator write. `v_oracle_ruled_out`. `0025` seeds 8 rulings + 18 evidence rows (checked 2026-11-29) |
+| E6-12 | Moderator UI for rulings + evidence | todo | Tables + RLS ready; needs a `/moderate/oracle` form |
 
 ## E7 — Bingo · Phase 2
 

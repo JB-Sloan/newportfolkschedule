@@ -1,17 +1,17 @@
 # Status
 
-*Generated 2026-11-25 by `scripts/status.py`. Do not edit by hand — edit `BACKLOG.md`.*
+*Generated 2026-11-29 by `scripts/status.py`. Do not edit by hand — edit `BACKLOG.md`.*
 
 ## Overall
 
-`████████████░░░░░░░░░░░░░░░░░░` **40%** (52/131 tasks)
+`████████████░░░░░░░░░░░░░░░░░░` **41%** (54/133 tasks)
 
 | Status | Count |
 |---|---|
-| ✅ done | 52 |
-| 🔨 wip | 7 |
+| ✅ done | 54 |
+| 🔨 wip | 8 |
 | ⛔ blocked | 0 |
-| ⬜ todo | 72 |
+| ⬜ todo | 71 |
 | 🚫 cut | 3 |
 
 ## By epic
@@ -24,7 +24,7 @@
 | **E3** Media Embeds | Phase 0 | `██░░░░░░░░░░` 20% | 1 | 4 | 0 |
 | **E4** Message Board | Phase 1 | `███░░░░░░░░░` 29% | 2 | 5 | 0 |
 | **E5** The Wire | Phase 1 | `█░░░░░░░░░░░` 11% | 1 | 8 | 0 |
-| **E6** The Oracle | Phase 2 | `████░░░░░░░░` 30% | 3 | 7 | 0 |
+| **E6** The Oracle | Phase 2 | `█████░░░░░░░` 42% | 5 | 7 | 0 |
 | **E7** Bingo | Phase 2 | `███░░░░░░░░░` 25% | 2 | 6 | 0 |
 | **E8** The Wishlist | Phase 2 | `██░░░░░░░░░░` 20% | 1 | 4 | 0 |
 | **E9** Profiles, Attendance & Badges | Phase 1 | `███░░░░░░░░░` 29% | 2 | 5 | 0 |
@@ -40,7 +40,8 @@
 - 🔨 **E1-04** MusicBrainz lookup + import service
 - 🔨 **E1-07** Artist search with trigram + alias matching
 - 🔨 **E2-11** Sit-in submission with instrument + song tagging
-- 🔨 **E6-05** Feature computers F01–F23
+- 🔨 **E6-05** Feature computers F01–F25
+- 🔨 **E6-08** Per-artist explanation view
 - 🔨 **E7-02** Card builder UI with artist autocomplete
 - 🔨 **E10-02** Wave entry tool for moderators
 - 🔨 **E12-08** Moderator review queue for mined claims
@@ -82,8 +83,8 @@
 
 **E6 The Oracle**
 - ⬜ E6-03 Candidate universe builder
-- ⬜ E6-06 Scoring + tier assignment
 - ⬜ E6-07 Public odds board with visible weights
+- ⬜ E6-09 Calibration + Brier tracking
 
 **E7 Bingo**
 - ⬜ E7-04 Public card gallery

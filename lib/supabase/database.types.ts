@@ -83,6 +83,20 @@ export type Database = {
             referencedRelation: "artists"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "artist_aliases_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "artist_aliases_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
         ]
       }
       artist_feature_snapshots: {
@@ -125,6 +139,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "artist_feature_snapshots_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "artist_feature_snapshots_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
             foreignKeyName: "artist_feature_snapshots_edition_id_fkey"
             columns: ["edition_id"]
             isOneToOne: false
@@ -144,6 +172,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "prediction_features"
             referencedColumns: ["key"]
+          },
+          {
+            foreignKeyName: "artist_feature_snapshots_feature_key_fkey"
+            columns: ["feature_key"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_features"
+            referencedColumns: ["feature_key"]
           },
         ]
       }
@@ -196,11 +231,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "artist_memberships_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "artist_memberships_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
             foreignKeyName: "artist_memberships_person_id_fkey"
             columns: ["person_id"]
             isOneToOne: false
             referencedRelation: "artists"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "artist_memberships_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "artist_memberships_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
           },
         ]
       }
@@ -239,6 +302,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "artists"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "artist_org_links_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "artist_org_links_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
           },
           {
             foreignKeyName: "artist_org_links_org_id_fkey"
@@ -302,6 +379,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "artists"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "artist_requests_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "artist_requests_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
           },
           {
             foreignKeyName: "artist_requests_edition_id_fkey"
@@ -537,6 +628,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "artists"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bingo_squares_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "bingo_squares_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
           },
           {
             foreignKeyName: "bingo_squares_card_id_fkey"
@@ -819,6 +924,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "artists"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lineup_announcements_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "lineup_announcements_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
           },
           {
             foreignKeyName: "lineup_announcements_edition_id_fkey"
@@ -1153,6 +1272,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "news_items_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "news_items_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
             foreignKeyName: "news_items_release_id_fkey"
             columns: ["release_id"]
             isOneToOne: false
@@ -1165,6 +1298,214 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "sources"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      oracle_evidence: {
+        Row: {
+          artist_id: string
+          checked_on: string
+          created_at: string
+          created_by: string | null
+          edition_id: string
+          explanation: string
+          feature_key: string
+          id: string
+          observed_on: string | null
+          retracted_at: string | null
+          retracted_note: string | null
+          source_title: string | null
+          source_url: string
+          strength: number
+          updated_at: string
+        }
+        Insert: {
+          artist_id: string
+          checked_on?: string
+          created_at?: string
+          created_by?: string | null
+          edition_id?: string
+          explanation: string
+          feature_key: string
+          id?: string
+          observed_on?: string | null
+          retracted_at?: string | null
+          retracted_note?: string | null
+          source_title?: string | null
+          source_url: string
+          strength: number
+          updated_at?: string
+        }
+        Update: {
+          artist_id?: string
+          checked_on?: string
+          created_at?: string
+          created_by?: string | null
+          edition_id?: string
+          explanation?: string
+          feature_key?: string
+          id?: string
+          observed_on?: string | null
+          retracted_at?: string | null
+          retracted_note?: string | null
+          source_title?: string | null
+          source_url?: string
+          strength?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "oracle_evidence_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "oracle_evidence_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "oracle_evidence_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "oracle_evidence_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "oracle_evidence_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "editions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "oracle_evidence_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_edition_completeness"
+            referencedColumns: ["edition_id"]
+          },
+          {
+            foreignKeyName: "oracle_evidence_feature_key_fkey"
+            columns: ["feature_key"]
+            isOneToOne: false
+            referencedRelation: "prediction_features"
+            referencedColumns: ["key"]
+          },
+          {
+            foreignKeyName: "oracle_evidence_feature_key_fkey"
+            columns: ["feature_key"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_features"
+            referencedColumns: ["feature_key"]
+          },
+        ]
+      }
+      oracle_ruled_out: {
+        Row: {
+          artist_id: string
+          checked_on: string
+          conflict_date: string | null
+          conflict_place: string | null
+          created_at: string
+          created_by: string | null
+          detail: string
+          edition_id: string | null
+          id: string
+          reason: Database["public"]["Enums"]["oracle_ruled_out_reason"]
+          source_title: string | null
+          source_url: string
+          updated_at: string
+          withdrawn_at: string | null
+          withdrawn_note: string | null
+        }
+        Insert: {
+          artist_id: string
+          checked_on?: string
+          conflict_date?: string | null
+          conflict_place?: string | null
+          created_at?: string
+          created_by?: string | null
+          detail: string
+          edition_id?: string | null
+          id?: string
+          reason: Database["public"]["Enums"]["oracle_ruled_out_reason"]
+          source_title?: string | null
+          source_url: string
+          updated_at?: string
+          withdrawn_at?: string | null
+          withdrawn_note?: string | null
+        }
+        Update: {
+          artist_id?: string
+          checked_on?: string
+          conflict_date?: string | null
+          conflict_place?: string | null
+          created_at?: string
+          created_by?: string | null
+          detail?: string
+          edition_id?: string | null
+          id?: string
+          reason?: Database["public"]["Enums"]["oracle_ruled_out_reason"]
+          source_title?: string | null
+          source_url?: string
+          updated_at?: string
+          withdrawn_at?: string | null
+          withdrawn_note?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "oracle_ruled_out_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "oracle_ruled_out_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "oracle_ruled_out_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "oracle_ruled_out_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "oracle_ruled_out_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "editions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "oracle_ruled_out_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_edition_completeness"
+            referencedColumns: ["edition_id"]
           },
         ]
       }
@@ -1294,6 +1635,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "performances_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "performances_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
             foreignKeyName: "performances_set_id_fkey"
             columns: ["set_id"]
             isOneToOne: false
@@ -1376,6 +1731,7 @@ export type Database = {
       }
       prediction_features: {
         Row: {
+          data_source: string | null
           description: string | null
           direction: string
           id: string
@@ -1387,6 +1743,7 @@ export type Database = {
           weight: number
         }
         Insert: {
+          data_source?: string | null
           description?: string | null
           direction?: string
           id?: string
@@ -1398,6 +1755,7 @@ export type Database = {
           weight: number
         }
         Update: {
+          data_source?: string | null
           description?: string | null
           direction?: string
           id?: string
@@ -1438,6 +1796,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "prediction_outcomes_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "prediction_outcomes_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
             foreignKeyName: "prediction_outcomes_edition_id_fkey"
             columns: ["edition_id"]
             isOneToOne: false
@@ -1457,34 +1829,43 @@ export type Database = {
         Row: {
           artist_id: string
           as_of: string
+          breakdown: Json
           edition_id: string
           id: string
           model_version: string
           probability: number | null
           rank: number
           score: number
+          scored_at: string
+          summary: string | null
           tier: string | null
         }
         Insert: {
           artist_id: string
           as_of: string
+          breakdown?: Json
           edition_id: string
           id?: string
           model_version: string
           probability?: number | null
           rank: number
           score: number
+          scored_at?: string
+          summary?: string | null
           tier?: string | null
         }
         Update: {
           artist_id?: string
           as_of?: string
+          breakdown?: Json
           edition_id?: string
           id?: string
           model_version?: string
           probability?: number | null
           rank?: number
           score?: number
+          scored_at?: string
+          summary?: string | null
           tier?: string | null
         }
         Relationships: [
@@ -1494,6 +1875,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "artists"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "predictions_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "predictions_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
           },
           {
             foreignKeyName: "predictions_edition_id_fkey"
@@ -1590,6 +1985,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "release_credits_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "release_credits_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
             foreignKeyName: "release_credits_release_id_fkey"
             columns: ["release_id"]
             isOneToOne: false
@@ -1655,6 +2064,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "artists"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "releases_primary_artist_id_fkey"
+            columns: ["primary_artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "releases_primary_artist_id_fkey"
+            columns: ["primary_artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
           },
         ]
       }
@@ -1918,6 +2341,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "setlist_entries_cover_of_artist_id_fkey"
+            columns: ["cover_of_artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "setlist_entries_cover_of_artist_id_fkey"
+            columns: ["cover_of_artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
             foreignKeyName: "setlist_entries_set_id_fkey"
             columns: ["set_id"]
             isOneToOne: false
@@ -2041,6 +2478,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "sets_billed_artist_id_fkey"
+            columns: ["billed_artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "sets_billed_artist_id_fkey"
+            columns: ["billed_artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
             foreignKeyName: "sets_event_id_fkey"
             columns: ["event_id"]
             isOneToOne: false
@@ -2120,6 +2571,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "artists"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "songs_canonical_artist_id_fkey"
+            columns: ["canonical_artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "songs_canonical_artist_id_fkey"
+            columns: ["canonical_artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
           },
         ]
       }
@@ -2314,6 +2779,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "topics_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "topics_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
             foreignKeyName: "topics_author_id_fkey"
             columns: ["author_id"]
             isOneToOne: false
@@ -2416,6 +2895,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "artists"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_follows_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "user_follows_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
           },
           {
             foreignKeyName: "user_follows_user_id_fkey"
@@ -2624,6 +3117,20 @@ export type Database = {
             referencedRelation: "artists"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "performances_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "performances_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
         ]
       }
       v_artist_demand: {
@@ -2641,6 +3148,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "artists"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "artist_requests_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "artist_requests_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
           },
         ]
       }
@@ -2674,6 +3195,20 @@ export type Database = {
             referencedRelation: "artists"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "bingo_squares_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "bingo_squares_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
         ]
       }
       v_edition_completeness: {
@@ -2686,6 +3221,114 @@ export type Database = {
           year: number | null
         }
         Relationships: []
+      }
+      v_oracle_board: {
+        Row: {
+          artist_id: string | null
+          artist_name: string | null
+          artist_slug: string | null
+          as_of: string | null
+          breakdown: Json | null
+          edition_year: number | null
+          image_url: string | null
+          is_announced: boolean | null
+          is_newport_alum: boolean | null
+          is_ruled_out: boolean | null
+          model_version: string | null
+          probability: number | null
+          rank: number | null
+          ruled_out_detail: string | null
+          ruled_out_label: string | null
+          ruled_out_reason:
+            | Database["public"]["Enums"]["oracle_ruled_out_reason"]
+            | null
+          score: number | null
+          scored_at: string | null
+          summary: string | null
+          tier: string | null
+        }
+        Relationships: []
+      }
+      v_oracle_contributions: {
+        Row: {
+          artist_id: string | null
+          artist_name: string | null
+          artist_slug: string | null
+          as_of: string | null
+          basis: string | null
+          contribution: number | null
+          direction: string | null
+          edition_year: number | null
+          explanation: string | null
+          feature_key: string | null
+          feature_name: string | null
+          model_version: string | null
+          rank: number | null
+          sources: Json | null
+          tier: string | null
+          value: number | null
+          weight: number | null
+        }
+        Relationships: []
+      }
+      v_oracle_features: {
+        Row: {
+          artists_with_signal: number | null
+          as_of: string | null
+          data_source: string | null
+          description: string | null
+          direction: string | null
+          feature_key: string | null
+          is_active: boolean | null
+          is_live: boolean | null
+          is_manual: boolean | null
+          name: string | null
+          signed_weight: number | null
+          weight: number | null
+        }
+        Relationships: []
+      }
+      v_oracle_ruled_out: {
+        Row: {
+          artist_id: string | null
+          artist_name: string | null
+          artist_slug: string | null
+          checked_on: string | null
+          conflict_date: string | null
+          conflict_place: string | null
+          created_at: string | null
+          detail: string | null
+          edition_year: number | null
+          id: string | null
+          is_permanent: boolean | null
+          reason: Database["public"]["Enums"]["oracle_ruled_out_reason"] | null
+          reason_label: string | null
+          source_title: string | null
+          source_url: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "oracle_ruled_out_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "oracle_ruled_out_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "oracle_ruled_out_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+        ]
       }
       v_sit_in_graph: {
         Row: {
@@ -2704,11 +3347,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "performances_artist_id_fkey"
+            columns: ["guest_artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "performances_artist_id_fkey"
+            columns: ["guest_artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
             foreignKeyName: "sets_billed_artist_id_fkey"
             columns: ["host_artist_id"]
             isOneToOne: false
             referencedRelation: "artists"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sets_billed_artist_id_fkey"
+            columns: ["host_artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "sets_billed_artist_id_fkey"
+            columns: ["host_artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
           },
         ]
       }
@@ -2741,6 +3412,7 @@ export type Database = {
     }
     Functions: {
       bingo_is_open: { Args: { p_edition_id: string }; Returns: boolean }
+      bingo_open_card: { Args: { p_edition_id: string }; Returns: string }
       current_role_level: {
         Args: never
         Returns: Database["public"]["Enums"]["user_role"]
@@ -2756,6 +3428,14 @@ export type Database = {
         }
         Returns: string
       }
+      oracle_ruled_out_label: {
+        Args: {
+          p_reason: Database["public"]["Enums"]["oracle_ruled_out_reason"]
+        }
+        Returns: string
+      }
+      oracle_target_edition: { Args: never; Returns: string }
+      run_oracle_weekly: { Args: never; Returns: Json }
       save_bingo_draft: {
         Args: {
           p_draft: Json
@@ -2765,8 +3445,13 @@ export type Database = {
         }
         Returns: string
       }
+      score_oracle_predictions: {
+        Args: { p_as_of?: string; p_model_version?: string }
+        Returns: number
+      }
       show_limit: { Args: never; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
+      take_oracle_snapshot: { Args: { p_as_of?: string }; Returns: number }
     }
     Enums: {
       artist_type: "person" | "group" | "collective"
@@ -2801,6 +3486,13 @@ export type Database = {
         | "award"
         | "sit_in_elsewhere"
         | "obituary"
+        | "other"
+      oracle_ruled_out_reason:
+        | "tour_conflict"
+        | "deceased"
+        | "retired"
+        | "disbanded"
+        | "hiatus"
         | "other"
       org_type:
         | "label"
@@ -2877,12 +3569,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2906,11 +3598,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2931,11 +3623,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2956,11 +3648,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2973,11 +3665,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -3023,6 +3715,14 @@ export const Constants = {
         "award",
         "sit_in_elsewhere",
         "obituary",
+        "other",
+      ],
+      oracle_ruled_out_reason: [
+        "tour_conflict",
+        "deceased",
+        "retired",
+        "disbanded",
+        "hiatus",
         "other",
       ],
       org_type: [
@@ -3094,4 +3794,3 @@ export const Constants = {
     },
   },
 } as const
-
