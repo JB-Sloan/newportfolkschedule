@@ -129,9 +129,14 @@ export default async function ModeratePage() {
       <p className="lede mt-4">
         {rows.length} {rows.length === 1 ? "claim" : "claims"} awaiting review (pending or disputed guest performances).
       </p>
-      <Link href="/moderate/waves" className="btn mt-5">
-        Announcement waves
-      </Link>
+      <div className="mt-5 flex flex-wrap gap-2">
+        <Link href="/moderate/waves" className="btn">
+          Announcement waves
+        </Link>
+        <Link href="/moderate/oracle" className="btn">
+          Oracle research
+        </Link>
+      </div>
 
       {rows.length === 0 ? (
         <p className="mt-6 bg-white p-4 text-sm text-note">
