@@ -101,9 +101,9 @@ Valid statuses: `todo` · `wip` · `blocked` · `done` · `cut`
 | E5-03 | Ingestion: Spotify new releases | todo | |
 | E5-04 | Ingestion: Bandsintown/Ticketmaster tour dates | todo | Also writes F02/F03 features |
 | E5-05 | Ingestion: setlist.fm non-Newport performances | todo | Feeds F06 orbit centrality |
-| E5-06 | Ingestion: RSS (No Depression, NPR, Aquarium Drunkard, Paste) | todo | Headline + link only |
-| E5-07 | Editorial layer: feature / suppress / annotate | todo | |
-| E5-08 | Feed UI + follow-an-artist | todo | |
+| E5-06 | Ingestion: RSS (No Depression, NPR, Aquarium Drunkard, Paste) | wip | Replaced for now by the curated daily scan (scheduled Claude task `newport-oracle-news-scan`, 7:41 local, runs while the desktop app is open): web search + page verification under `docs/08-news-scan.md`, writes `news_items`/`sources` and F02/F04/F13/F24/F25 evidence, never rulings or confirmations. `0027` seeds the first 5 verified items |
+| E5-07 | Editorial layer: feature / suppress / annotate | wip | Scan holds weak items as `is_suppressed` with `editor_note` `REVIEW:`; proposed rulings/confirmations flagged the same way. No moderator UI for the review queue yet |
+| E5-08 | Feed UI + follow-an-artist | wip | `/news` (curated feed, kind tags, artist links to `/oracle/[slug]`, source host) done; follow-an-artist todo |
 | E5-09 | Weekly digest email | todo | |
 
 ## E6 — The Oracle · Phase 2
@@ -116,12 +116,13 @@ Valid statuses: `todo` · `wip` · `blocked` · `done` · `cut`
 | E6-04 | **Weekly snapshot job** | done | `0019`/`0020`: `take_oracle_snapshot()` (SECURITY DEFINER) + pg_cron `oracle-weekly-snapshot` Mondays 09:07 UTC → `artist_feature_snapshots` for the 2027 target edition. Baseline captured (1,368 rows). Target = nearest non-cancelled edition with no sets (`oracle_target_edition()`) |
 | E6-05 | Feature computers F01–F25 | wip | `0024`: 8 of 25 live. Computed: F01 prior history (fades after 5 years away), F06 orbit, F20 unmet demand + locked bingo, F21 back-to-back (full for regulars; flipped after the archive showed regulars rarely return the next year). Sourced: F03 via `oracle_ruled_out`; F04/F13/F24 via `oracle_evidence` (`0025`). F24 unfinished business + F25 programmer signal added from the owner's notes. Rest need research or E5 ingestion |
 | E6-06 | Scoring + tier assignment | done | `0024`: `score_oracle_predictions()` → `predictions` with frozen per-feature `breakdown` + `summary`; tiers lock/likely/longshot/dark_horse/ruled_out by rank (rules in docs/05); weekly cron now runs `run_oracle_weekly()` (snapshot + score). Probability stays null until calibrated |
-| E6-07 | Public odds board with visible weights | todo | |
-| E6-08 | Per-artist explanation view | wip | Data done: `v_oracle_board`, `v_oracle_contributions`, `v_oracle_features` (read contract in docs/07). UI todo |
+| E6-07 | Public odds board with visible weights | done | `/oracle` (first nav item): locks, projected lineup (likely) with per-feature "Why" bars, longshots, dark horses, ruled out with sources, How it works + signals and weights. Landing page `OracleTeaser` + Oracle cover |
+| E6-08 | Per-artist explanation view | done | `/oracle/[slug]`: tier, rank, score, confirmation/ruling flag, `OracleWhy` breakdown with sources (data: `v_oracle_board`, `v_oracle_contributions`, docs/07) |
 | E6-09 | Calibration + Brier tracking | todo | |
 | E6-10 | Post-mortem generator | todo | |
 | E6-11 | Ruled-out register + sourced evidence tables | done | `0024`: `oracle_ruled_out` (reason, detail, source, checked_on, withdraw-not-delete) and `oracle_evidence` (feature, strength, source, observed/checked dates); public read, moderator write. `v_oracle_ruled_out`. `0025` seeds 8 rulings + 18 evidence rows (checked 2026-11-29) |
-| E6-12 | Moderator UI for rulings + evidence | todo | Tables + RLS ready; needs a `/moderate/oracle` form |
+| E6-12 | Moderator UI for confirmations, rulings + evidence | done | `/moderate/oracle` (linked from `/moderate`), one artist picker (`lib/lineup` exact/near match) for all three: add a confirmation (sourced statement the artist will play; `0026`, wave announcements lock automatically) and withdraw it; add a ruling (reason, 2027-only or permanent, conflict date+place within festival weekend for tour conflicts) and withdraw it; add evidence (non-computed feature, strength 0–1 with the 0025 conventions) and retract it. Every row needs a source + checked date; withdraw/retract need a note; no delete. Flags a ruling left stale by a confirmation. All writes verified on prod as the admin role in rolled-back transactions (2026-11-29); goes live with the next push to main |
+| E6-13 | "Lock" = confirmed only | done | Owner decision 2026-11-29. `0026`: lock = announced in a wave (`lineup_announcements`) or a sourced statement in `oracle_confirmations` (public read, moderator write); confirmed artists rank first, a confirmation beats a ruling; `v_oracle_confirmed`; board gains `is_confirmed`, `confirmation_*`. The model alone tops out at "likely" |
 
 ## E7 — Bingo · Phase 2
 

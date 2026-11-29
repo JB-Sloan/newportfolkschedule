@@ -2,6 +2,8 @@ import Link from "next/link";
 import { AuthStatus } from "@/components/AuthStatus";
 
 const NAV = [
+  { href: "/oracle", label: "Oracle" },
+  { href: "/news", label: "News" },
   { href: "/archive", label: "Archive" },
   { href: "/setlists", label: "Setlists" },
   { href: "/sit-ins", label: "Sit-ins" },

@@ -7,7 +7,14 @@ where they do, and who has been ruled out. Model design and weights:
 `0025_seed_oracle_evidence.sql` (first researched data).
 
 Everything below is **public-read** (anon key is fine) and read-only for the
-site. Writes happen only through moderators (two tables) and the weekly job.
+site. Writes happen only through moderators (three tables, at
+`/moderate/oracle`), the daily news scan (`docs/08-news-scan.md`) and the
+weekly job.
+
+**On the site:** `/oracle` (the board, first nav item), `/oracle/[slug]`
+(one artist's explanation), `/news` (curated feed), and the landing page's
+`OracleTeaser`. Reads go through `lib/oracle.ts`, which uses a cookie-less
+client so the landing page can stay static (ISR, hourly).
 
 ## Freshness
 
@@ -23,7 +30,7 @@ site. Writes happen only through moderators (two tables) and the weekly job.
 
 ## Views
 
-All four are `security_invoker` views over public-read tables. They always
+All five are `security_invoker` views over public-read tables. They always
 point at the edition being predicted (`public.oracle_target_edition()`, now
 2027) and the newest scoring run.
 
@@ -39,7 +46,8 @@ point at the edition being predicted (`public.oracle_target_edition()`, now
 | `breakdown` | JSON array: every feature's contribution (shape below). |
 | `artist_id`, `artist_name`, `artist_slug`, `image_url`, `is_newport_alum` | Join-free artist info. Link to `/artist/{artist_slug}`. |
 | `is_announced` | Already on a 2027 announcement wave (`lineup_announcements`). |
-| `is_ruled_out`, `ruled_out_reason`, `ruled_out_label`, `ruled_out_detail` | Live from the register (see above). Prefer `is_ruled_out` over `tier = 'ruled_out'`. |
+| `is_ruled_out`, `ruled_out_reason`, `ruled_out_label`, `ruled_out_detail` | Live from the register (see above). Prefer `is_ruled_out` over `tier = 'ruled_out'`. False when the artist is confirmed (a confirmation beats a ruling); `ruled_out_*` still show the stale ruling for moderators. |
+| `is_confirmed`, `confirmation_detail`, `confirmation_source_url` | Live: announced in a wave, or a sourced statement in `oracle_confirmations`. Confirmed = tier `lock`. |
 | `edition_year`, `as_of`, `model_version`, `scored_at` | Which run this is. Show "as of {as_of}" on the page. |
 
 Typical reads:
@@ -76,6 +84,13 @@ permanent ones). Columns: `id`, `artist_id`, `artist_name`, `artist_slug`,
 Every row has a source link and the date a moderator checked it. Show both.
 Consider listing tour conflicts first; they're the news. Deaths are permanent
 records and could sit lower or behind a disclosure.
+
+### `v_oracle_confirmed` — the locks
+
+One row per confirmed artist for the target edition: `artist_id`,
+`artist_name`, `artist_slug`, `kind` (`announced` from a wave, or `statement`
+from `oracle_confirmations`), `detail`, `source_url`, `source_title`,
+`confirmed_on`. Announcements win over statements for the same artist.
 
 ### `v_oracle_features` — the weights panel
 
@@ -127,9 +142,9 @@ exists.
 
 | Tier | Rule |
 |---|---|
-| `ruled_out` | On the register for this edition (F03). Eliminated, whatever the score. |
-| `lock` | Rank ≤ 15 **and** 2+ Newport appearances **and** a current-cycle signal (F02 routing, F04 album, F13 related festival, F25 programmer). History plus a reason this year. |
-| `likely` | Rank ≤ 60 (a typical bill is 45–75 acts). The "projected lineup". |
+| `lock` | **Confirmed**: announced in a wave (`lineup_announcements`) or a sourced public statement that they'll play (`oracle_confirmations`). Owner's rule (2026-11-29): the model never makes a lock on its own. Locks rank first, and a confirmation beats a ruling. |
+| `ruled_out` | On the register for this edition (F03), and not confirmed. Eliminated, whatever the score; ranked last. |
+| `likely` | Board position ≤ 60 (a typical bill is 45–75 acts). The "projected lineup"; shrinks as announcements fill slots. |
 | `longshot` | Rank ≤ 150 |
 | `dark_horse` | Rank ≤ 300 |
 | `null` | Below that, or score ≤ 0. Don't publish. |
@@ -145,7 +160,7 @@ exists.
 - **Fan demand is thin.** F20 uses forum requests until locked bingo cards
   (≥ 5) exist; bingo picks then join automatically.
 
-## Writing (moderators only, for a future admin UI)
+## Writing (moderators, at `/moderate/oracle`)
 
 RLS: anyone can `select`. Only `is_moderator()` (moderator or admin) can
 insert, update or delete. `created_by` fills itself from `auth.uid()`.
@@ -161,6 +176,12 @@ announced), so post-mortems can see it.
 Policy for tour conflicts: rule an artist out only when the booking makes
 the whole weekend impractical (all three days elsewhere, or overseas). One
 domestic date, such as a Saturday opening slot, is not a ruling.
+
+**`oracle_confirmations`** (`0026`): `artist_id`, `edition_id` (defaults to
+the target), `detail` (≤ 500 chars, public), `statement_date`, `source_url`
+(required), `source_title`, `checked_on`. Withdraw with `withdrawn_at` +
+`withdrawn_note`. Only for the artist's own words or Newport's official
+channels. Wave announcements need no row: they lock automatically.
 
 **`oracle_evidence`**: `artist_id`, `feature_key` (any non-computed feature;
 F01/F03/F06/F20/F21 are rejected), `strength` (0–1), `explanation` (≤ 300

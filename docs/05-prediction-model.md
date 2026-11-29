@@ -138,9 +138,13 @@ Decisions checked against the archive (billed sets, 2014–2026):
 - **Researched features come from `oracle_evidence`.** Each row has a source
   URL, the fact's date and the date checked. Multiple items combine with the
   correlated-evidence cap from the 2026 surprise-guest model.
-- **Tiers.** Lock = rank ≤ 15 and 2+ appearances and a current-cycle signal
-  (F02/F04/F13/F25). Likely = rank ≤ 60. Longshot = rank ≤ 150. Dark horse =
-  rank ≤ 300.
+- **Tiers.** Lock = **confirmed** only (announced in a wave, or a sourced
+  statement in `oracle_confirmations`, migration 0026), by the owner's
+  decision: a prediction is never called a lock. Confirmed artists rank first.
+  Likely = board position ≤ 60. Longshot = ≤ 150. Dark horse = ≤ 300.
+- **News.** A daily scheduled scan (`docs/08-news-scan.md`) feeds `/news` and
+  writes sourced evidence (F02/F04/F13/F24/F25); rulings and confirmations
+  stay moderator decisions.
 
 ---
 

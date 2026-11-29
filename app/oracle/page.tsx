@@ -1,0 +1,251 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PressShell } from "@/components/PressShell";
+import { OracleWhy } from "@/components/OracleWhy";
+import {
+  createPublicClient,
+  formatDay,
+  getBoard,
+  getConfirmed,
+  getFeatures,
+  getRuledOut,
+  TIER_LABEL,
+  type BoardRow
+} from "@/lib/oracle";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "The Oracle: who plays Newport Folk 2027?",
+  description:
+    "A transparent, sourced model ranking who is likely to play Newport Folk 2027, who is confirmed, and who has been ruled out."
+};
+
+function Ranked({ rows, why }: { rows: BoardRow[]; why: boolean }) {
+  return (
+    <ol className="oracle-list">
+      {rows.map((r) => (
+        <li key={r.artist_slug}>
+          <span className="rk">{r.rank}</span>
+          <div>
+            <Link href={`/oracle/${r.artist_slug}`} className="nm">
+              {r.artist_name}
+            </Link>
+            {r.is_ruled_out ? <span className="tag ml-2">{r.ruled_out_label ?? "Ruled out"}</span> : null}
+            {r.summary ? <p className="liner mt-1 text-sm">{r.summary}</p> : null}
+            {why && r.breakdown ? (
+              <details>
+                <summary>Why {r.score.toFixed(1)}?</summary>
+                <OracleWhy breakdown={r.breakdown} score={r.score} />
+              </details>
+            ) : null}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export default async function OraclePage() {
+  const supabase = createPublicClient();
+  let error: string | null = null;
+  let top: BoardRow[] = [];
+  let rest: BoardRow[] = [];
+  let ruled: Awaited<ReturnType<typeof getRuledOut>> = [];
+  let confirmed: Awaited<ReturnType<typeof getConfirmed>> = [];
+  let features: Awaited<ReturnType<typeof getFeatures>> = [];
+  try {
+    [top, rest, ruled, confirmed, features] = await Promise.all([
+      getBoard(supabase, { tiers: ["lock", "likely"], withBreakdown: true }),
+      getBoard(supabase, { tiers: ["longshot", "dark_horse"] }),
+      getRuledOut(supabase),
+      getConfirmed(supabase),
+      getFeatures(supabase)
+    ]);
+  } catch (e) {
+    error = e instanceof Error ? e.message : String(e);
+  }
+
+  const likely = top.filter((r) => r.tier === "likely");
+  const longshots = rest.filter((r) => r.tier === "longshot");
+  const darkHorses = rest.filter((r) => r.tier === "dark_horse");
+  const asOf = top[0]?.as_of ?? rest[0]?.as_of;
+  const live = features.filter((f) => f.is_live);
+  const unlit = features.filter((f) => !f.is_live);
+  const tourConflicts = ruled.filter((r) => r.reason === "tour_conflict");
+  const otherRulings = ruled.filter((r) => r.reason !== "tour_conflict");
+
+  return (
+    <PressShell current="/oracle" decade={2020}>
+      <div style={{ maxWidth: "52rem" }}>
+        <h1>Who plays Newport 2027?</h1>
+        <p className="lede mt-5">
+          The Oracle ranks every artist with a reason to be on the 2027 bill, from Newport history, new records,
+          nearby festivals and fan demand. Every point has a reason you can check. These are ranks, not odds.
+        </p>
+        <p className="liner mt-3 text-sm">
+          {asOf ? <>Updated {formatDay(asOf)} · </> : null}
+          {live.length} of {features.length} signals live ·{" "}
+          <a href="#how" className="underline">
+            How it works
+          </a>{" "}
+          ·{" "}
+          <Link href="/news" className="underline">
+            Latest news
+          </Link>
+        </p>
+
+        {error ? <p className="flag flag-error mt-6">{error}</p> : null}
+
+        <section className="mt-12" aria-labelledby="locks">
+          <h2 id="locks">Locks</h2>
+          {confirmed.length ? (
+            <ul className="oracle-list">
+              {confirmed.map((c) => (
+                <li key={c.artist_slug}>
+                  <span className="rk" aria-hidden="true">
+                    ✓
+                  </span>
+                  <div>
+                    <Link href={`/oracle/${c.artist_slug}`} className="nm">
+                      {c.artist_name}
+                    </Link>
+                    <p className="liner mt-1 text-sm">
+                      {c.detail}
+                      {c.source_url ? (
+                        <>
+                          {" "}
+                          <a href={c.source_url} className="underline" rel="noopener noreferrer" target="_blank">
+                            source
+                          </a>
+                        </>
+                      ) : null}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="flag mt-4">
+              No locks yet. An artist becomes a lock only when Newport announces them, or when they say publicly that
+              they&apos;ll be there. Everything below is a prediction.
+            </p>
+          )}
+        </section>
+
+        <section className="mt-14" aria-labelledby="likely">
+          <h2 id="likely">The projected lineup</h2>
+          <p className="mt-2 text-sm note">
+            {TIER_LABEL.likely}: roughly the top 60 on the board, about the size of a Newport bill. Open any name to
+            see its score line by line.
+          </p>
+          <Ranked rows={likely} why />
+        </section>
+
+        <section className="mt-14" aria-labelledby="longshots">
+          <h2 id="longshots">Longshots</h2>
+          <p className="mt-2 text-sm note">Ranks 61–150. Plausible, with less behind them.</p>
+          <Ranked rows={longshots} why={false} />
+        </section>
+
+        <section className="mt-14" aria-labelledby="dark">
+          <h2 id="dark">Dark horses</h2>
+          <p className="mt-2 text-sm note">Ranks 151–300. A reason or two, no more.</p>
+          <ul className="cols">
+            {darkHorses.map((r) => (
+              <li key={r.artist_slug}>
+                <span className="liner text-sm">{r.rank}</span>{" "}
+                <Link href={`/oracle/${r.artist_slug}`} className="underline">
+                  {r.artist_name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-14" aria-labelledby="ruled">
+          <h2 id="ruled">Ruled out</h2>
+          <p className="mt-2 text-sm note">
+            Checked by a moderator, with a source. An artist is ruled out for touring only when the booking makes the
+            whole weekend impractical.
+          </p>
+          <ul className="oracle-list">
+            {[...tourConflicts, ...otherRulings].map((r) => (
+              <li key={r.id}>
+                <span className="rk" aria-hidden="true">
+                  ✕
+                </span>
+                <div>
+                  <Link href={`/oracle/${r.artist_slug}`} className="nm">
+                    {r.artist_name}
+                  </Link>{" "}
+                  <span className="tag">{r.reason_label}</span>
+                  <p className="mt-1">{r.detail}</p>
+                  <p className="liner text-sm">
+                    <a href={r.source_url} className="underline" rel="noopener noreferrer" target="_blank">
+                      {r.source_title ?? "Source"}
+                    </a>{" "}
+                    · checked {formatDay(r.checked_on)}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="notes mt-16" aria-labelledby="how" id="how">
+          <h2>How it works</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5">
+            <li>
+              Each signal adds or subtracts points: its weight times a 0–1 strength. An artist&apos;s score is the sum,
+              and the board ranks by score.
+            </li>
+            <li>
+              <strong>Lock</strong> means confirmed: announced by Newport, or a public statement that they&apos;ll
+              play. The model never makes a lock on its own.
+            </li>
+            <li>
+              Newport history fades once an artist has been away more than five years. In the archive, returns are
+              steady for gaps of one to five editions, then fall away.
+            </li>
+            <li>
+              Playing the year before counts against an artist. Regulars billed one year came back the next only 5.5% of
+              the time, against 9–11% after a two-to-five-year gap.
+            </li>
+            <li>
+              Researched signals (new albums, festival bookings, tour dates) appear only where someone found a source. A
+              missing signal means &ldquo;not researched yet&rdquo;, not &ldquo;no&rdquo;.
+            </li>
+            <li>There are no percentages until the model has two festivals of results to check itself against.</li>
+          </ul>
+
+          <h3 className="mt-8">Signals and weights</h3>
+          <ul className="credits mt-3">
+            {live.map((f) => (
+              <li key={f.feature_key}>
+                <span className="liner">
+                  {f.signed_weight > 0 ? "+" : ""}
+                  {f.signed_weight}
+                </span>
+                <span>
+                  <strong>{f.name}</strong>
+                  <span className="liner text-sm">
+                    {" "}
+                    · {f.artists_with_signal} artist{f.artists_with_signal === 1 ? "" : "s"} · {f.data_source}
+                  </span>
+                  {f.description ? <span className="block text-sm note">{f.description}</span> : null}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {unlit.length ? (
+            <p className="mt-6 text-sm">
+              <strong>Not yet calculated:</strong>{" "}
+              {unlit.map((f) => `${f.name} (${f.signed_weight > 0 ? "+" : ""}${f.signed_weight})`).join(" · ")}
+            </p>
+          ) : null}
+        </section>
+      </div>
+    </PressShell>
+  );
+}

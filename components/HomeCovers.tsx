@@ -13,6 +13,19 @@ function rings(): string {
 
 const COVERS = [
   {
+    href: "/oracle",
+    decade: 1980,
+    title: "Who plays 2027",
+    sub: "The Oracle's ranked, sourced picks",
+    art: (
+      <g fill="var(--print)">
+        {[78, 64, 52, 40, 30, 22, 15].map((w, i) => (
+          <rect key={i} x={50 - w / 2} y={16 + i * 9} width={w} height="6" />
+        ))}
+      </g>
+    )
+  },
+  {
     href: "/archive",
     decade: 2020,
     title: "Every year",
@@ -84,7 +97,7 @@ const COVERS = [
   }
 ];
 
-/** The site's five doors, as two-ink covers. */
+/** The site's doors, as two-ink covers. The Oracle leads while 2027 is being called. */
 export function HomeCovers() {
   return (
     <nav aria-label="Explore the archive" className="covers">

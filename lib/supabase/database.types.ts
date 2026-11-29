@@ -1301,6 +1301,97 @@ export type Database = {
           },
         ]
       }
+      oracle_confirmations: {
+        Row: {
+          artist_id: string
+          checked_on: string
+          created_at: string
+          created_by: string | null
+          detail: string
+          edition_id: string
+          id: string
+          source_title: string | null
+          source_url: string
+          statement_date: string | null
+          updated_at: string
+          withdrawn_at: string | null
+          withdrawn_note: string | null
+        }
+        Insert: {
+          artist_id: string
+          checked_on?: string
+          created_at?: string
+          created_by?: string | null
+          detail: string
+          edition_id?: string
+          id?: string
+          source_title?: string | null
+          source_url: string
+          statement_date?: string | null
+          updated_at?: string
+          withdrawn_at?: string | null
+          withdrawn_note?: string | null
+        }
+        Update: {
+          artist_id?: string
+          checked_on?: string
+          created_at?: string
+          created_by?: string | null
+          detail?: string
+          edition_id?: string
+          id?: string
+          source_title?: string | null
+          source_url?: string
+          statement_date?: string | null
+          updated_at?: string
+          withdrawn_at?: string | null
+          withdrawn_note?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "oracle_confirmations_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "oracle_confirmations_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "oracle_confirmations_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "oracle_confirmations_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "oracle_confirmations_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "editions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "oracle_confirmations_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_edition_completeness"
+            referencedColumns: ["edition_id"]
+          },
+        ]
+      }
       oracle_evidence: {
         Row: {
           artist_id: string
@@ -1830,8 +1921,10 @@ export type Database = {
           artist_id: string
           as_of: string
           breakdown: Json
+          confirmation: Json | null
           edition_id: string
           id: string
+          is_confirmed: boolean
           model_version: string
           probability: number | null
           rank: number
@@ -1844,8 +1937,10 @@ export type Database = {
           artist_id: string
           as_of: string
           breakdown?: Json
+          confirmation?: Json | null
           edition_id: string
           id?: string
+          is_confirmed?: boolean
           model_version: string
           probability?: number | null
           rank: number
@@ -1858,8 +1953,10 @@ export type Database = {
           artist_id?: string
           as_of?: string
           breakdown?: Json
+          confirmation?: Json | null
           edition_id?: string
           id?: string
+          is_confirmed?: boolean
           model_version?: string
           probability?: number | null
           rank?: number
@@ -3229,9 +3326,12 @@ export type Database = {
           artist_slug: string | null
           as_of: string | null
           breakdown: Json | null
+          confirmation_detail: string | null
+          confirmation_source_url: string | null
           edition_year: number | null
           image_url: string | null
           is_announced: boolean | null
+          is_confirmed: boolean | null
           is_newport_alum: boolean | null
           is_ruled_out: boolean | null
           model_version: string | null
@@ -3246,6 +3346,19 @@ export type Database = {
           scored_at: string | null
           summary: string | null
           tier: string | null
+        }
+        Relationships: []
+      }
+      v_oracle_confirmed: {
+        Row: {
+          artist_id: string | null
+          artist_name: string | null
+          artist_slug: string | null
+          confirmed_on: string | null
+          detail: string | null
+          kind: string | null
+          source_title: string | null
+          source_url: string | null
         }
         Relationships: []
       }
@@ -3427,6 +3540,17 @@ export type Database = {
           p_title: string
         }
         Returns: string
+      }
+      oracle_confirmed_as_of: {
+        Args: { p_as_of: string; p_edition: string }
+        Returns: {
+          artist_id: string
+          confirmed_on: string
+          detail: string
+          kind: string
+          source_title: string
+          source_url: string
+        }[]
       }
       oracle_ruled_out_label: {
         Args: {

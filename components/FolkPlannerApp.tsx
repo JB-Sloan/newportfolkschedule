@@ -212,8 +212,9 @@ export function FolkPlannerApp({
   stages,
   policies,
   historicalYears,
-  historySummaries
-}: PlannerData) {
+  historySummaries,
+  lead
+}: PlannerData & { lead?: ReactNode }) {
   const [plan, setPlan] = useState<PlanState>(() => defaultPlan(manifest));
   const [hydrated, setHydrated] = useState(false);
   const [activeDay, setActiveDay] = useState<FestivalDate>("2026-07-24");
@@ -456,6 +457,7 @@ export function FolkPlannerApp({
           <p className="lede mt-5">
             Sixty-seven years of lineups, the sit-ins that made them legendary, and your own July 24–26 plan.
           </p>
+          {lead}
           <HomeCovers />
           <div className="mt-14 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             <div>

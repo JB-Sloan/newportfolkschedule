@@ -184,3 +184,34 @@
   .press .cover:last-child { grid-column: 1 / -1; aspect-ratio: 2; }
   .press .cover:last-child svg { left: 50%; inset-inline-end: 0; width: 50%; }
 }
+
+/* The Oracle (app/oracle, components/OracleWhy + OracleTeaser) */
+.press .oracle-list { margin-top: 1.25rem; display: grid; gap: 1.15rem; }
+.press .oracle-list > li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0 0.9rem; align-items: baseline; }
+.press .oracle-list .rk { color: var(--ink); font-weight: 900; font-stretch: 75%; font-size: 1.9rem; line-height: 1; text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+.press .oracle-list .nm { font-weight: 850; font-stretch: 85%; font-size: 1.35rem; line-height: 1.1; text-decoration: none; overflow-wrap: anywhere; }
+.press .oracle-list .nm:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.press .oracle-list details { margin-top: 0.35rem; }
+.press .oracle-list summary { display: inline-block; cursor: pointer; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.press .oracle-list summary:hover { color: var(--ink); }
+.press .why { display: grid; gap: 0.8rem; margin-top: 0.85rem; }
+.press .why li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.2rem 0.75rem; align-items: baseline; }
+.press .why .pts { font-weight: 850; text-align: right; font-variant-numeric: tabular-nums; }
+.press .why .pts[data-neg] { color: #8c1d13; }
+.press .why .what { font-weight: 700; }
+.press .why .track { grid-column: 2; position: relative; height: 10px; background: var(--stock-lit); }
+.press .why .track::before { content: ""; position: absolute; left: 25%; top: -3px; bottom: -3px; width: 2px; background: var(--black); }
+.press .why .fill { position: absolute; top: 0; bottom: 0; }
+.press .why .fill.pos { left: 25%; background: var(--print); }
+.press .why .fill.neg { right: 75%; background: #8c1d13; }
+.press .why .say { grid-column: 2; font-size: 0.9rem; }
+.press .cols { columns: 13rem auto; column-gap: 1.5rem; margin-top: 1rem; }
+.press .cols li { break-inside: avoid; padding-block: 0.15rem; }
+.press .teaser { margin-top: 2.5rem; background: var(--ink); color: var(--on-ink); padding: clamp(1rem, 3vw, 1.75rem); }
+.press .teaser .bill { margin-top: 0.75rem; }
+.press .teaser .btn { background: var(--on-ink); color: var(--black); }
+.press .teaser .btn:hover { background: var(--black); color: var(--on-ink); }
+.press .teaser .btn-quiet { background: transparent; color: var(--on-ink); box-shadow: inset 0 0 0 2px var(--on-ink); }
+.press .teaser :is(a, button):focus-visible { outline-color: var(--on-ink); }
+.press .news { display: grid; gap: 1.6rem; }
+.press .news h3 { font-size: 1.3rem; }
