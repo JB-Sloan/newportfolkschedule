@@ -23,6 +23,7 @@ export type Database = {
           source_url: string | null
           wave_number: number
         }
+        ComputedFields: never
         Insert: {
           announced_at: string
           edition_id: string
@@ -63,6 +64,7 @@ export type Database = {
           artist_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           alias: string
           alias_type?: string
@@ -110,6 +112,7 @@ export type Database = {
           normalized: number
           raw_value: Json | null
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           as_of: string
@@ -196,6 +199,7 @@ export type Database = {
           roles: string[]
           started_year: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ended_year?: number | null
@@ -277,6 +281,7 @@ export type Database = {
           relationship: string
           started_year: number | null
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           ended_year?: number | null
@@ -342,6 +347,7 @@ export type Database = {
           status: Database["public"]["Enums"]["content_status"]
           submitted_by: string | null
         }
+        ComputedFields: never
         Insert: {
           artist_id?: string | null
           confidence?: Database["public"]["Enums"]["confidence_level"]
@@ -449,6 +455,7 @@ export type Database = {
           status: Database["public"]["Enums"]["content_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           artist_type: Database["public"]["Enums"]["artist_type"]
           bio?: string | null
@@ -501,7 +508,7 @@ export type Database = {
       }
       badges: {
         Row: {
-          criteria: Json
+          criteria: NonNullable<Json>
           description: string | null
           icon: string | null
           id: string
@@ -510,8 +517,9 @@ export type Database = {
           slug: string
           tier: string | null
         }
+        ComputedFields: never
         Insert: {
-          criteria: Json
+          criteria: NonNullable<Json>
           description?: string | null
           icon?: string | null
           id?: string
@@ -521,7 +529,7 @@ export type Database = {
           tier?: string | null
         }
         Update: {
-          criteria?: Json
+          criteria?: NonNullable<Json>
           description?: string | null
           icon?: string | null
           id?: string
@@ -545,6 +553,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           draft?: Json | null
@@ -603,6 +612,7 @@ export type Database = {
           position: number
           resolved_at: string | null
         }
+        ComputedFields: never
         Insert: {
           artist_id?: string | null
           card_id: string
@@ -663,6 +673,7 @@ export type Database = {
           note: string | null
           source_id: string
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           confidence?: Database["public"]["Enums"]["confidence_level"]
@@ -713,6 +724,7 @@ export type Database = {
           venue_id: string | null
           year: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_date?: string | null
@@ -753,6 +765,7 @@ export type Database = {
           event_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id: string
@@ -792,6 +805,7 @@ export type Database = {
           notes: string | null
           venue_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date: string
@@ -849,6 +863,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           default_kind?: Database["public"]["Enums"]["topic_kind"]
           description?: string | null
@@ -878,6 +893,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           family?: string | null
           id?: string
@@ -901,6 +917,7 @@ export type Database = {
           id: string
           wave_id: string | null
         }
+        ComputedFields: never
         Insert: {
           announced_at?: string
           artist_id: string
@@ -979,6 +996,7 @@ export type Database = {
           title: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_seconds?: number | null
@@ -1062,6 +1080,7 @@ export type Database = {
           print_run_note: string | null
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           designer?: string | null
@@ -1120,6 +1139,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           asking_price?: number | null
           condition?: string | null
@@ -1180,6 +1200,7 @@ export type Database = {
           reason: string | null
           target_user: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -1233,6 +1254,7 @@ export type Database = {
           title: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           artist_id?: string | null
           created_at?: string
@@ -1317,6 +1339,7 @@ export type Database = {
           withdrawn_at: string | null
           withdrawn_note: string | null
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           checked_on?: string
@@ -1410,6 +1433,7 @@ export type Database = {
           strength: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           checked_on?: string
@@ -1521,6 +1545,7 @@ export type Database = {
           withdrawn_at: string | null
           withdrawn_note: string | null
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           checked_on?: string
@@ -1610,6 +1635,7 @@ export type Database = {
           parent_org_id: string | null
           slug: string
         }
+        ComputedFields: never
         Insert: {
           country?: string | null
           created_at?: string
@@ -1645,6 +1671,7 @@ export type Database = {
           user_id: string
           vote: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           performance_id: string
@@ -1689,6 +1716,7 @@ export type Database = {
           submitted_by: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           confirm_count?: number
@@ -1774,6 +1802,7 @@ export type Database = {
           topic_id: string
           vote_score: number
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body_md: string
@@ -1833,6 +1862,7 @@ export type Database = {
           updated_at: string
           weight: number
         }
+        ComputedFields: never
         Insert: {
           data_source?: string | null
           description?: string | null
@@ -1866,6 +1896,7 @@ export type Database = {
           did_play: boolean
           edition_id: string
         }
+        ComputedFields: never
         Insert: {
           announced_at?: string | null
           artist_id: string
@@ -1920,12 +1951,14 @@ export type Database = {
         Row: {
           artist_id: string
           as_of: string
-          breakdown: Json
+          breakdown: NonNullable<Json>
           confirmation: Json | null
           edition_id: string
           id: string
           is_confirmed: boolean
+          is_newcomer: boolean
           model_version: string
+          pool_rank: number | null
           probability: number | null
           rank: number
           score: number
@@ -1933,15 +1966,18 @@ export type Database = {
           summary: string | null
           tier: string | null
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           as_of: string
-          breakdown?: Json
+          breakdown?: NonNullable<Json>
           confirmation?: Json | null
           edition_id: string
           id?: string
           is_confirmed?: boolean
+          is_newcomer?: boolean
           model_version: string
+          pool_rank?: number | null
           probability?: number | null
           rank: number
           score: number
@@ -1952,12 +1988,14 @@ export type Database = {
         Update: {
           artist_id?: string
           as_of?: string
-          breakdown?: Json
+          breakdown?: NonNullable<Json>
           confirmation?: Json | null
           edition_id?: string
           id?: string
           is_confirmed?: boolean
+          is_newcomer?: boolean
           model_version?: string
+          pool_rank?: number | null
           probability?: number | null
           rank?: number
           score?: number
@@ -2020,6 +2058,7 @@ export type Database = {
           role: Database["public"]["Enums"]["user_role"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           banned_reason?: string | null
@@ -2061,6 +2100,7 @@ export type Database = {
           id: string
           release_id: string
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           credit_role: string
@@ -2119,6 +2159,7 @@ export type Database = {
           spotify_album_id: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           announced_at?: string | null
           cover_url?: string | null
@@ -2191,6 +2232,7 @@ export type Database = {
           resolved_by: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: string | null
@@ -2244,6 +2286,7 @@ export type Database = {
           operation: string
           previous: Json | null
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -2284,6 +2327,7 @@ export type Database = {
           set_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           is_favorite?: boolean
@@ -2334,6 +2378,7 @@ export type Database = {
           updated_at: string
           was_present: boolean
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body_md?: string | null
@@ -2397,6 +2442,7 @@ export type Database = {
           submitted_by: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cover_of_artist_id?: string | null
           created_at?: string
@@ -2486,6 +2532,7 @@ export type Database = {
           performance_id: string
           setlist_entry_id: string
         }
+        ComputedFields: never
         Insert: {
           performance_id: string
           setlist_entry_id: string
@@ -2530,6 +2577,7 @@ export type Database = {
           status: Database["public"]["Enums"]["content_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           actual_end?: string | null
           actual_start?: string | null
@@ -2610,6 +2658,7 @@ export type Database = {
           id: string
           song_id: string
         }
+        ComputedFields: never
         Insert: {
           alias: string
           id?: string
@@ -2641,6 +2690,7 @@ export type Database = {
           title: string
           year_written: number | null
         }
+        ComputedFields: never
         Insert: {
           canonical_artist_id?: string | null
           created_at?: string
@@ -2698,6 +2748,7 @@ export type Database = {
           title: string | null
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           author_handle?: string | null
@@ -2739,6 +2790,7 @@ export type Database = {
           to_stage_id: string
           walk_minutes: number
         }
+        ComputedFields: never
         Insert: {
           from_stage_id: string
           notes?: string | null
@@ -2779,6 +2831,7 @@ export type Database = {
           sort_order: number
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           active_from?: number | null
           active_to?: number | null
@@ -2829,6 +2882,7 @@ export type Database = {
           vote_score: number
           wishlist_status: string | null
         }
+        ComputedFields: never
         Insert: {
           artist_id?: string | null
           author_id?: string | null
@@ -2939,6 +2993,7 @@ export type Database = {
           badge_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           awarded_at?: string
           badge_id: string
@@ -2973,6 +3028,7 @@ export type Database = {
           notify: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           artist_id: string
           created_at?: string
@@ -3023,6 +3079,7 @@ export type Database = {
           schedule_id: string
           set_id: string
         }
+        ComputedFields: never
         Insert: {
           note?: string | null
           priority?: string
@@ -3070,6 +3127,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           edition_id: string
@@ -3127,6 +3185,7 @@ export type Database = {
           slug: string
           state: string | null
         }
+        ComputedFields: never
         Insert: {
           capacity?: number | null
           city?: string | null
@@ -3162,6 +3221,7 @@ export type Database = {
           user_id: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entity_id: string
@@ -3206,6 +3266,7 @@ export type Database = {
           stage_name: string | null
           status: Database["public"]["Enums"]["claim_status"] | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "performances_artist_id_fkey"
@@ -3238,6 +3299,7 @@ export type Database = {
           festival_year: number | null
           request_rows: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "artist_requests_artist_id_fkey"
@@ -3270,6 +3332,7 @@ export type Database = {
           picks: number | null
           total_cards: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "bingo_cards_edition_id_fkey"
@@ -3317,6 +3380,7 @@ export type Database = {
           total_sets: number | null
           year: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_oracle_board: {
@@ -3332,9 +3396,11 @@ export type Database = {
           image_url: string | null
           is_announced: boolean | null
           is_confirmed: boolean | null
+          is_newcomer: boolean | null
           is_newport_alum: boolean | null
           is_ruled_out: boolean | null
           model_version: string | null
+          pool_rank: number | null
           probability: number | null
           rank: number | null
           ruled_out_detail: string | null
@@ -3347,6 +3413,7 @@ export type Database = {
           summary: string | null
           tier: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_oracle_confirmed: {
@@ -3360,6 +3427,7 @@ export type Database = {
           source_title: string | null
           source_url: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_oracle_contributions: {
@@ -3382,6 +3450,7 @@ export type Database = {
           value: number | null
           weight: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_oracle_features: {
@@ -3399,6 +3468,24 @@ export type Database = {
           signed_weight: number | null
           weight: number | null
         }
+        ComputedFields: never
+        Relationships: []
+      }
+      v_oracle_meta: {
+        Row: {
+          as_of: string | null
+          edition_year: number | null
+          likely_slots: number | null
+          newcomer_share: number | null
+          newcomer_slots: number | null
+          newcomers_confirmed: number | null
+          newcomers_likely: number | null
+          newcomers_tracked: number | null
+          returning_confirmed: number | null
+          returning_likely: number | null
+          returning_slots: number | null
+        }
+        ComputedFields: never
         Relationships: []
       }
       v_oracle_ruled_out: {
@@ -3419,6 +3506,7 @@ export type Database = {
           source_title: string | null
           source_url: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "oracle_ruled_out_artist_id_fkey"
@@ -3451,6 +3539,7 @@ export type Database = {
           last_year: number | null
           times: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "performances_artist_id_fkey"
@@ -3505,6 +3594,7 @@ export type Database = {
           title: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "set_attendance_user_id_fkey"
@@ -3527,11 +3617,11 @@ export type Database = {
       bingo_is_open: { Args: { p_edition_id: string }; Returns: boolean }
       bingo_open_card: { Args: { p_edition_id: string }; Returns: string }
       current_role_level: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["user_role"]
       }
-      is_active_user: { Args: never; Returns: boolean }
-      is_moderator: { Args: never; Returns: boolean }
+      is_active_user: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_moderator: { Args: Record<PropertyKey, never>; Returns: boolean }
       lock_bingo_card: {
         Args: {
           p_artist_ids: string[]
@@ -3552,14 +3642,18 @@ export type Database = {
           source_url: string
         }[]
       }
+      oracle_newcomer_share: { Args: { p_year: number }; Returns: number }
       oracle_ruled_out_label: {
         Args: {
           p_reason: Database["public"]["Enums"]["oracle_ruled_out_reason"]
         }
         Returns: string
       }
-      oracle_target_edition: { Args: never; Returns: string }
-      run_oracle_weekly: { Args: never; Returns: Json }
+      oracle_target_edition: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      run_oracle_weekly: { Args: Record<PropertyKey, never>; Returns: Json }
       save_bingo_draft: {
         Args: {
           p_draft: Json
@@ -3573,7 +3667,7 @@ export type Database = {
         Args: { p_as_of?: string; p_model_version?: string }
         Returns: number
       }
-      show_limit: { Args: never; Returns: number }
+      show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
       take_oracle_snapshot: { Args: { p_as_of?: string }; Returns: number }
     }

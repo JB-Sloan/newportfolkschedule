@@ -1,17 +1,17 @@
 # Status
 
-*Generated 2026-11-29 by `scripts/status.py`. Do not edit by hand — edit `BACKLOG.md`.*
+*Generated 2026-12-01 by `scripts/status.py`. Do not edit by hand — edit `BACKLOG.md`.*
 
 ## Overall
 
-`█████████████░░░░░░░░░░░░░░░░░` **43%** (58/134 tasks)
+`█████████████░░░░░░░░░░░░░░░░░` **43%** (59/136 tasks)
 
 | Status | Count |
 |---|---|
-| ✅ done | 58 |
+| ✅ done | 59 |
 | 🔨 wip | 10 |
 | ⛔ blocked | 0 |
-| ⬜ todo | 66 |
+| ⬜ todo | 67 |
 | 🚫 cut | 3 |
 
 ## By epic
@@ -24,7 +24,7 @@
 | **E3** Media Embeds | Phase 0 | `██░░░░░░░░░░` 20% | 1 | 4 | 0 |
 | **E4** Message Board | Phase 1 | `███░░░░░░░░░` 29% | 2 | 5 | 0 |
 | **E5** The Wire | Phase 1 | `█░░░░░░░░░░░` 11% | 1 | 8 | 0 |
-| **E6** The Oracle | Phase 2 | `████████░░░░` 69% | 9 | 4 | 0 |
+| **E6** The Oracle | Phase 2 | `████████░░░░` 67% | 10 | 5 | 0 |
 | **E7** Bingo | Phase 2 | `███░░░░░░░░░` 25% | 2 | 6 | 0 |
 | **E8** The Wishlist | Phase 2 | `██░░░░░░░░░░` 20% | 1 | 4 | 0 |
 | **E9** Profiles, Attendance & Badges | Phase 1 | `███░░░░░░░░░` 29% | 2 | 5 | 0 |

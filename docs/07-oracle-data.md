@@ -47,6 +47,7 @@ point at the edition being predicted (`public.oracle_target_edition()`, now
 | `artist_id`, `artist_name`, `artist_slug`, `image_url`, `is_newport_alum` | Join-free artist info. Link to `/artist/{artist_slug}`. |
 | `is_announced` | Already on a 2027 announcement wave (`lineup_announcements`). |
 | `is_ruled_out`, `ruled_out_reason`, `ruled_out_label`, `ruled_out_detail` | Live from the register (see above). Prefer `is_ruled_out` over `tier = 'ruled_out'`. False when the artist is confirmed (a confirmation beats a ruling); `ruled_out_*` still show the stale ruling for moderators. |
+| `is_newcomer`, `pool_rank` | First-timer (no Newport history, own or via a band member) vs returning, and rank within that pool (`0028`). |
 | `is_confirmed`, `confirmation_detail`, `confirmation_source_url` | Live: announced in a wave, or a sourced statement in `oracle_confirmations`. Confirmed = tier `lock`. |
 | `edition_year`, `as_of`, `model_version`, `scored_at` | Which run this is. Show "as of {as_of}" on the page. |
 
@@ -91,6 +92,15 @@ One row per confirmed artist for the target edition: `artist_id`,
 `artist_name`, `artist_slug`, `kind` (`announced` from a wave, or `statement`
 from `oracle_confirmations`), `detail`, `source_url`, `source_title`,
 `confirmed_on`. Announcements win over statements for the same artist.
+
+### `v_oracle_meta` — slot arithmetic
+
+One row: `edition_year`, `as_of`, `newcomer_share` (median first-timer
+share of the last ten editions' billed acts, e.g. 0.608), `likely_slots`
+(60), `newcomer_slots`, `returning_slots`, `newcomers_likely`,
+`returning_likely`, `newcomers_confirmed`, `returning_confirmed`,
+`newcomers_tracked`. Use it to say "Newport books about 60% first-timers:
+36 slots, 0 projected so far".
 
 ### `v_oracle_features` — the weights panel
 
@@ -142,12 +152,18 @@ exists.
 
 | Tier | Rule |
 |---|---|
-| `lock` | **Confirmed**: announced in a wave (`lineup_announcements`) or a sourced public statement that they'll play (`oracle_confirmations`). Owner's rule (2026-11-29): the model never makes a lock on its own. Locks rank first, and a confirmation beats a ruling. |
-| `ruled_out` | On the register for this edition (F03), and not confirmed. Eliminated, whatever the score; ranked last. |
-| `likely` | Board position ≤ 60 (a typical bill is 45–75 acts). The "projected lineup"; shrinks as announcements fill slots. |
-| `longshot` | Rank ≤ 150 |
-| `dark_horse` | Rank ≤ 300 |
-| `null` | Below that, or score ≤ 0. Don't publish. |
+| `lock` | **Confirmed**: announced in a wave (`lineup_announcements`) or a sourced public statement that they'll play (`oracle_confirmations`). The model never makes a lock on its own (owner's rule, 2026-11-29). |
+| `likely` | Two pools (`0028`). The 60 projected slots split by the archive's first-timer share (about 60%): **returning** artists fill theirs by score; **first-timers** need real 2027 evidence (F02 free-night routing, F25 programmer signal, or two signals including a current-cycle one). Each pool's slots shrink as its artists are confirmed. |
+| `longshot` | Returning: pool rank up to 60. First-timers: any current-cycle signal (F02, F04, F13, F25). |
+| `dark_horse` | Returning: pool rank up to 150. First-timers: any other positive signal. |
+| `ruled_out` | On the register (F03) and not confirmed. Ranked last. |
+| `null` | The unranked tail, or score ≤ 0. Don't publish. |
+
+Board `rank` orders by tier (lock, likely, longshot, dark horse, unranked,
+ruled out), then score. F01 gives a band half credit for each edition in
+which a current member (`artist_memberships`, cited) played their own billed
+set and the band did not. F26 (−5) marks artists retired from touring: a
+penalty, not a ruling.
 
 ## Caveats the page should carry
 

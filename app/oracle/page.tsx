@@ -8,9 +8,10 @@ import {
   getBoard,
   getConfirmed,
   getFeatures,
+  getMeta,
   getRuledOut,
-  TIER_LABEL,
-  type BoardRow
+  type BoardRow,
+  type OracleMeta
 } from "@/lib/oracle";
 
 export const dynamic = "force-dynamic";
@@ -54,21 +55,30 @@ export default async function OraclePage() {
   let ruled: Awaited<ReturnType<typeof getRuledOut>> = [];
   let confirmed: Awaited<ReturnType<typeof getConfirmed>> = [];
   let features: Awaited<ReturnType<typeof getFeatures>> = [];
+  let meta: OracleMeta | null = null;
   try {
-    [top, rest, ruled, confirmed, features] = await Promise.all([
+    [top, rest, ruled, confirmed, features, meta] = await Promise.all([
       getBoard(supabase, { tiers: ["lock", "likely"], withBreakdown: true }),
-      getBoard(supabase, { tiers: ["longshot", "dark_horse"] }),
+      getBoard(supabase, { tiers: ["longshot", "dark_horse"], withBreakdown: true }),
       getRuledOut(supabase),
       getConfirmed(supabase),
-      getFeatures(supabase)
+      getFeatures(supabase),
+      getMeta(supabase)
     ]);
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
   }
 
-  const likely = top.filter((r) => r.tier === "likely");
-  const longshots = rest.filter((r) => r.tier === "longshot");
-  const darkHorses = rest.filter((r) => r.tier === "dark_horse");
+  const likelyReturning = top.filter((r) => r.tier === "likely" && !r.is_newcomer);
+  const likelyNew = top.filter((r) => r.tier === "likely" && r.is_newcomer);
+  const watchNew = rest
+    .filter((r) => r.is_newcomer)
+    .sort((a, b) => (a.pool_rank ?? 9999) - (b.pool_rank ?? 9999));
+  const longshots = rest.filter((r) => r.tier === "longshot" && !r.is_newcomer);
+  const darkHorses = rest.filter((r) => r.tier === "dark_horse" && !r.is_newcomer);
+  const newSlots = meta?.newcomer_slots ?? 36;
+  const retSlots = meta?.returning_slots ?? 24;
+  const sharePct = meta ? Math.round(meta.newcomer_share * 100) : 60;
   const asOf = top[0]?.as_of ?? rest[0]?.as_of;
   const live = features.filter((f) => f.is_live);
   const unlit = features.filter((f) => !f.is_live);
@@ -81,7 +91,8 @@ export default async function OraclePage() {
         <h1>Who plays Newport 2027?</h1>
         <p className="lede mt-5">
           The Oracle ranks every artist with a reason to be on the 2027 bill, from Newport history, new records,
-          nearby festivals and fan demand. Every point has a reason you can check. These are ranks, not odds.
+          nearby festivals and fan demand, and it saves most of the bill for first-timers, because that&apos;s what
+          Newport does. Every point has a reason you can check. These are ranks, not odds.
         </p>
         <p className="liner mt-3 text-sm">
           {asOf ? <>Updated {formatDay(asOf)} · </> : null}
@@ -136,21 +147,47 @@ export default async function OraclePage() {
         <section className="mt-14" aria-labelledby="likely">
           <h2 id="likely">The projected lineup</h2>
           <p className="mt-2 text-sm note">
-            {TIER_LABEL.likely}: roughly the top 60 on the board, about the size of a Newport bill. Open any name to
-            see its score line by line.
+            A typical Newport bill is about 60 acts, and {sharePct}% of them are first-timers. So the projection
+            holds {retSlots} slots for returning artists and {newSlots} for newcomers, less anyone already
+            confirmed. Open any name to see its score line by line.
           </p>
-          <Ranked rows={likely} why />
+
+          <h3 className="mt-8 text-xl">Returning ({likelyReturning.length} of {retSlots} slots)</h3>
+          <Ranked rows={likelyReturning} why />
+
+          <h3 className="mt-10 text-xl" id="first-timers">
+            First-timers ({likelyNew.length} of {newSlots} slots)
+          </h3>
+          {likelyNew.length ? (
+            <Ranked rows={likelyNew} why />
+          ) : (
+            <p className="flag mt-3">
+              None yet. A first-timer is projected only with real 2027 evidence: tour dates that put them near
+              Newport with a festival day free, a nod from Newport&apos;s own programmers, or two signals including a
+              new record or a related-festival booking. Most of these slots fill from news that hasn&apos;t broken
+              yet. Here&apos;s who we&apos;re watching.
+            </p>
+          )}
+        </section>
+
+        <section className="mt-14" aria-labelledby="watch">
+          <h2 id="watch">First-timers to watch</h2>
+          <p className="mt-2 text-sm note">
+            Never played Newport, with at least one 2027 signal. The daily news scan adds more as tours and
+            lineups are announced.
+          </p>
+          <Ranked rows={watchNew} why />
         </section>
 
         <section className="mt-14" aria-labelledby="longshots">
           <h2 id="longshots">Longshots</h2>
-          <p className="mt-2 text-sm note">Ranks 61–150. Plausible, with less behind them.</p>
+          <p className="mt-2 text-sm note">Returning artists just outside the projection. Plausible, with less behind them.</p>
           <Ranked rows={longshots} why={false} />
         </section>
 
         <section className="mt-14" aria-labelledby="dark">
           <h2 id="dark">Dark horses</h2>
-          <p className="mt-2 text-sm note">Ranks 151–300. A reason or two, no more.</p>
+          <p className="mt-2 text-sm note">A reason or two, no more.</p>
           <ul className="cols">
             {darkHorses.map((r) => (
               <li key={r.artist_slug}>
@@ -207,6 +244,14 @@ export default async function OraclePage() {
             <li>
               Newport history fades once an artist has been away more than five years. In the archive, returns are
               steady for gaps of one to five editions, then fall away.
+            </li>
+            <li>
+              Most of every Newport bill is first-timers: {sharePct}% over the last ten festivals. The projection
+              keeps that share for newcomers, and favors the ones whose tours bring them near Newport with a
+              festival day free.
+            </li>
+            <li>
+              Bands get half credit for Newport sets their current members played on their own.
             </li>
             <li>
               Playing the year before counts against an artist. Regulars billed one year came back the next only 5.5% of

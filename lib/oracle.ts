@@ -51,7 +51,26 @@ export type BoardRow = {
   confirmation_source_url: string | null;
   ruled_out_label: string | null;
   as_of: string;
+  /** No Newport history of its own or via members: competes for first-timer slots. */
+  is_newcomer: boolean;
+  /** Rank within its pool (returning or first-timer). */
+  pool_rank: number | null;
   breakdown?: Contribution[];
+};
+
+/** Slot arithmetic for the board (v_oracle_meta). */
+export type OracleMeta = {
+  edition_year: number;
+  as_of: string;
+  newcomer_share: number;
+  likely_slots: number;
+  newcomer_slots: number;
+  returning_slots: number;
+  newcomers_likely: number;
+  returning_likely: number;
+  newcomers_confirmed: number;
+  returning_confirmed: number;
+  newcomers_tracked: number;
 };
 
 export type RuledOut = {
@@ -102,7 +121,7 @@ export type NewsRow = {
 };
 
 const BOARD_COLS =
-  "rank, tier, score, summary, artist_name, artist_slug, is_confirmed, is_ruled_out, is_announced, confirmation_detail, confirmation_source_url, ruled_out_label, as_of";
+  "rank, tier, score, summary, artist_name, artist_slug, is_confirmed, is_ruled_out, is_announced, confirmation_detail, confirmation_source_url, ruled_out_label, as_of, is_newcomer, pool_rank";
 
 type Client = ReturnType<typeof createPublicClient>;
 
@@ -132,6 +151,12 @@ export async function getArtistOracle(supabase: Client, slug: string): Promise<B
     .returns<BoardRow>();
   if (error) throw new Error(error.message);
   return data ? { ...data, score: Number(data.score) } : null;
+}
+
+export async function getMeta(supabase: Client): Promise<OracleMeta | null> {
+  const { data, error } = await supabase.from("v_oracle_meta").select("*").maybeSingle().returns<OracleMeta>();
+  if (error) throw new Error(error.message);
+  return data ? { ...data, newcomer_share: Number(data.newcomer_share) } : null;
 }
 
 export async function getRuledOut(supabase: Client): Promise<RuledOut[]> {

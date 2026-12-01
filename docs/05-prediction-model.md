@@ -142,6 +142,16 @@ Decisions checked against the archive (billed sets, 2014–2026):
   statement in `oracle_confirmations`, migration 0026), by the owner's
   decision: a prediction is never called a lock. Confirmed artists rank first.
   Likely = board position ≤ 60. Longshot = ≤ 150. Dark horse = ≤ 300.
+- **First-timers (oracle-0.2, migration 0028).** In 2014–2026, 50–76% of
+  each year's billed acts were Newport debuts (median ~60%), but a
+  history-weighted score can never rank them. The projection now splits its
+  60 slots into a returning pool and a first-timer pool by that share.
+  First-timers qualify with real 2027 evidence, above all tour routing that
+  puts them near Newport with a festival day free (F02).
+- **Member credit.** Bands get half credit (F01) for editions in which a
+  current member played their own billed set.
+- **F26 Retired from touring (−5).** A penalty, not a ruling (Joan Baez
+  retired in 2019 and played Newport in 2024).
 - **News.** A daily scheduled scan (`docs/08-news-scan.md`) feeds `/news` and
   writes sourced evidence (F02/F04/F13/F24/F25); rulings and confirmations
   stay moderator decisions.

@@ -52,6 +52,7 @@ export default async function OracleArtistPage({ params }: Props) {
       <h1>{row.artist_name}</h1>
       <p className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <span className={row.tier === "lock" || row.tier === "likely" ? "tag tag-ink" : "tag"}>{tier}</span>
+        {row.is_newcomer ? <span className="tag">First-timer</span> : null}
         <span className="liner">
           #{row.rank} for 2027 · score {row.score.toFixed(1)} · as of {formatDay(row.as_of)}
         </span>
