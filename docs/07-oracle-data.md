@@ -86,6 +86,15 @@ Every row has a source link and the date a moderator checked it. Show both.
 Consider listing tour conflicts first; they're the news. Deaths are permanent
 records and could sit lower or behind a disclosure.
 
+### `v_oracle_appearances` — Newport history as the model counts it (`0031`)
+
+`artist_id`, `edition_year`, `role`, `event_kind`, `basis`. `basis` is
+`performance` (a confirmed performance row), `set billing` (a set billed to
+the artist with no performance row) or `name match` (an unlinked set whose
+billed name, or its lead act, equals the artist's name exactly after
+normalization, e.g. "Kurt Vile and the Violators" → Kurt Vile). F01, F21,
+member credit, first-timer status and the first-timer share all read this.
+
 ### `v_oracle_confirmed` — the locks
 
 One row per confirmed artist for the target edition: `artist_id`,
