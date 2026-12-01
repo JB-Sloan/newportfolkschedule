@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/archive-meta";
 import Link from "next/link";
 import { PressShell } from "@/components/PressShell";
 import { createClient } from "@/lib/supabase/server";
@@ -9,6 +11,12 @@ import { createClient } from "@/lib/supabase/server";
  * place rather than only via the individual set page.
  */
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = pageMeta({
+  title: "Newport Folk Festival setlists: what got played",
+  description:
+    "Setlists from Newport Folk Festival sets, song by song and cover by cover, reported by fans.",
+  path: "/setlists"
+});
 
 type Row = {
   slug: string;

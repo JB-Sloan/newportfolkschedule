@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/archive-meta";
 import { EditionSleeve } from "@/components/EditionSleeve";
 import { decadeOf, PressShell } from "@/components/PressShell";
 import { SearchBox } from "@/components/SearchBox";
@@ -8,6 +10,12 @@ import { createClient } from "@/lib/supabase/server";
  * sleeves grouped by decade. Reads the seeded editions/sets from Supabase.
  */
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = pageMeta({
+  title: "Newport Folk Festival archive: every lineup since 1959",
+  description:
+    "Every Newport Folk Festival lineup from 1959 to today, year by year: who played, who sat in, and what got played. An unofficial archive kept by fans.",
+  path: "/archive"
+});
 
 type EditionRow = {
   year: number;

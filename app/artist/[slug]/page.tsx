@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { decadeOf, PressShell } from "@/components/PressShell";
+import { getArtistMeta, pageMeta, yearSpan } from "@/lib/archive-meta";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -8,6 +10,40 @@ import { createClient } from "@/lib/supabase/server";
  * v_artist_appearances (every set they're credited on, across all editions).
  */
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const a = await getArtistMeta(params.slug);
+  if (!a) return { title: "Artist not found", robots: { index: false } };
+  const n = a.years.length;
+  const k = a.stageMates;
+  const mates = k ? ` Shared the stage with ${k} ${k === 1 ? "artist" : "artists"} in documented sit-ins.` : "";
+  const path = `/artist/${params.slug}`;
+  if (!n) {
+    return pageMeta({
+      title: `${a.name} and Newport Folk Festival`,
+      description: `${a.name} hasn't played Newport Folk yet, as far as the fan-kept archive knows.${mates}`,
+      path,
+      ownImage: true
+    });
+  }
+  const first = a.years[0];
+  const last = a.years[n - 1];
+  return pageMeta({
+    title:
+      n === 1
+        ? `${a.name} at Newport Folk Festival ${first}`
+        : `${a.name} at Newport Folk Festival: ${n} appearances, ${yearSpan(first, last)}`,
+    description:
+      (n === 1
+        ? `${a.name} played Newport Folk Festival in ${first}.`
+        : n <= 5
+          ? `${a.name} has played Newport Folk Festival ${n} times: ${a.years.join(", ")}.`
+          : `${a.name} has played Newport Folk Festival ${n} times, from ${first} to ${last}.`) +
+      `${mates} From the fan-kept archive.`,
+    path,
+    ownImage: true
+  });
+}
 
 type Appearance = {
   role: string;

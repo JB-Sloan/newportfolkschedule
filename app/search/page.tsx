@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { PressShell } from "@/components/PressShell";
@@ -9,6 +10,7 @@ import { escapeLike, rankByName } from "@/lib/artist-search";
  * so exact and prefix matches lead. Covers the 1,000+ artists in the graph.
  */
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Search artists", robots: { index: false, follow: true } };
 
 type Artist = { slug: string; name: string; artist_type: string; is_newport_alum: boolean };
 

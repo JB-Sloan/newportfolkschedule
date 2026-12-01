@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     "Newport Rhode Island music festival",
     "festival planner"
   ],
-  alternates: {
-    canonical: "/"
-  },
+  // No site-wide canonical: a child page that doesn't set its own would
+  // otherwise tell search engines it's a copy of the home page. Pages declare
+  // their own (see pageMeta in lib/archive-meta.ts).
   appleWebApp: {
     capable: true,
     title: "Folk Planner"
@@ -41,7 +41,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    url: "/",
     locale: "en_US",
     title: `${SITE_TITLE} | Folk Planner`,
     description: SITE_DESCRIPTION

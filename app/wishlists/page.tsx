@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/archive-meta";
 import Link from "next/link";
 import { PressShell } from "@/components/PressShell";
 import { createClient } from "@/lib/supabase/server";
@@ -8,6 +10,12 @@ import { createClient } from "@/lib/supabase/server";
  * v_artist_demand. Each row links to that artist's page.
  */
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = pageMeta({
+  title: "Who fans want at Newport Folk Festival",
+  description:
+    "The artists Newport Folk fans have asked for most on the Inforoo boards, ranked by requests.",
+  path: "/wishlists"
+});
 
 type DemandRow = {
   artist_id: string;

@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { decadeOf, PressShell } from "@/components/PressShell";
+import { formatDate, getSetMeta, nameList, pageMeta, stagePhrase } from "@/lib/archive-meta";
 import { createClient } from "@/lib/supabase/server";
 import { AddSongForm } from "./AddSongForm";
 import { AddSitInForm } from "./AddSitInForm";
@@ -78,6 +80,21 @@ type SetRow = {
   performances: Performer[];
   setlist_entries: SetlistEntry[];
 };
+
+export async function generateMetadata({ params }: { params: { year: string; slug: string } }): Promise<Metadata> {
+  const s = await getSetMeta(Number(params.year), params.slug);
+  if (!s) return { title: "Set not found", robots: { index: false } };
+  const where = s.stage ? ` on ${stagePhrase(s.stage)}` : "";
+  const when = s.date ? `, ${formatDate(s.date)}` : "";
+  const songs = s.songs ? ` Setlist: ${s.songs} ${s.songs === 1 ? "song" : "songs"}.` : "";
+  const guests = s.guests.length ? ` Joined by ${nameList(s.guests, 4)}.` : "";
+  return pageMeta({
+    title: `${s.name} at Newport Folk ${s.year}`,
+    description: `${s.name} ${s.isSurprise ? "turned up at" : "played"} Newport Folk Festival ${s.year}${where}${when}.${songs}${guests} From the fan-kept archive.`,
+    path: `/archive/${s.year}/${params.slug}`,
+    ownImage: true
+  });
+}
 
 export default async function SetPage({ params }: { params: { year: string; slug: string } }) {
   const year = Number(params.year);

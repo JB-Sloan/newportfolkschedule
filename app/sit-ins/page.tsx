@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/archive-meta";
 import Link from "next/link";
 import { PressShell } from "@/components/PressShell";
 import { createClient } from "@/lib/supabase/server";
@@ -9,6 +11,12 @@ import { createClient } from "@/lib/supabase/server";
  * "Shared a stage with" list lives.
  */
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = pageMeta({
+  title: "Newport Folk sit-ins: who joins whom on stage",
+  description:
+    "Which artists have joined each other on stage at Newport Folk Festival, ranked by how many different stage-mates each has. From the fan-kept archive.",
+  path: "/sit-ins"
+});
 
 type Edge = {
   guest_artist_id: string;

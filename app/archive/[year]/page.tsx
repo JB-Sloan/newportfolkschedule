@@ -1,13 +1,38 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EditionSleeve } from "@/components/EditionSleeve";
 import { decadeOf, PressShell } from "@/components/PressShell";
+import { getEditionMeta, nameList, pageMeta } from "@/lib/archive-meta";
 import { createClient } from "@/lib/supabase/server";
 
 /** A single edition's lineup. Years with stages/times (2026+) render as a
  *  schedule timeline like the planner; historical years fall back to a flat
  *  list of billings. */
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: { year: string } }): Promise<Metadata> {
+  const e = await getEditionMeta(Number(params.year));
+  if (!e) return { title: "Edition not found", robots: { index: false } };
+  const path = `/archive/${e.year}`;
+  if (e.isUpcoming) {
+    return pageMeta({
+      title: `Newport Folk Festival ${e.year}: lineup TBA`,
+      description: `The Newport Folk Festival ${e.year} lineup hasn't been announced yet. Follow The Oracle's fan-made predictions and every past lineup since 1959.`,
+      path,
+      ownImage: true
+    });
+  }
+  const who = e.names.length ? ` including ${nameList(e.names, 4)}` : "";
+  return pageMeta({
+    title: e.isCancelled ? `Newport Folk Festival ${e.year} (cancelled)` : `Newport Folk Festival ${e.year} lineup`,
+    description: e.isCancelled
+      ? `Newport Folk Festival ${e.year} was cancelled.${e.setCount ? ` ${e.setCount} acts had been billed${who}.` : ""}`
+      : `Who played Newport Folk Festival ${e.year}: ${e.setCount} ${e.setCount === 1 ? "act" : "acts"}${who}. Sit-ins, guests and setlists from the fan-kept archive.`,
+    path,
+    ownImage: true
+  });
+}
 
 const TIME = new Intl.DateTimeFormat("en-US", {
   hour: "numeric",
