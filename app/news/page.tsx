@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PressShell } from "@/components/PressShell";
+import { pageMeta } from "@/lib/archive-meta";
 import { createPublicClient, formatDay, getNews, NEWS_KIND_LABEL, type NewsRow } from "@/lib/oracle";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "News for Newport 2027",
+export const metadata: Metadata = pageMeta({
+  title: "News for Newport Folk 2027",
   description:
-    "Curated news that bears on who plays Newport Folk 2027: tour dates, new records, festival bookings and announcements."
-};
+    "Curated news that bears on who plays Newport Folk 2027: tour dates, new records, festival bookings and announcements.",
+  path: "/news"
+});
 
 function hostOf(url: string | null): string | null {
   if (!url) return null;

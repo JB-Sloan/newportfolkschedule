@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PressShell } from "@/components/PressShell";
+import { pageMeta } from "@/lib/archive-meta";
 import { OracleWhy } from "@/components/OracleWhy";
 import {
   createPublicClient,
@@ -18,11 +19,12 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "The Oracle: who plays Newport Folk 2027?",
   description:
-    "A transparent, sourced model ranking who is likely to play Newport Folk 2027, who is confirmed, and who has been ruled out."
-};
+    "A transparent, sourced model ranking who is likely to play Newport Folk 2027, which first-timers to watch, who is confirmed, and who has been ruled out.",
+  path: "/oracle"
+});
 
 function Ranked({ rows, why }: { rows: BoardRow[]; why: boolean }) {
   return (

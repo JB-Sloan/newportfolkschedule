@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PressShell } from "@/components/PressShell";
+import { pageMeta } from "@/lib/archive-meta";
 import { OracleWhy } from "@/components/OracleWhy";
 import { createPublicClient, formatDay, getArtistOracle, TIER_LABEL } from "@/lib/oracle";
 
@@ -11,10 +12,11 @@ type Props = { params: { slug: string } };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const row = await getArtistOracle(createPublicClient(), params.slug).catch(() => null);
-  return {
-    title: row ? `${row.artist_name}: Newport 2027 odds explained` : "The Oracle",
-    description: row?.summary ?? undefined
-  };
+  return pageMeta({
+    title: row ? `${row.artist_name}: Newport Folk 2027 odds explained` : "The Oracle: Newport Folk 2027",
+    description: row?.summary ?? "Why the Oracle ranks this artist where it does for Newport Folk 2027.",
+    path: `/oracle/${params.slug}`
+  });
 }
 
 export default async function OracleArtistPage({ params }: Props) {
