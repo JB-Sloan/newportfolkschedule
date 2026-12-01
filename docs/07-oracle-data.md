@@ -102,6 +102,18 @@ share of the last ten editions' billed acts, e.g. 0.608), `likely_slots`
 `newcomers_tracked`. Use it to say "Newport books about 60% first-timers:
 36 slots, 0 projected so far".
 
+### `v_oracle_festivals` — measured festival crossover (`0030`)
+
+One row per festival measured against Newport's archive: `festival`,
+`name`, `timing` (relative to Newport weekend), `years`, `sample_n` (act-
+years with Newport history), `base_rate` (those acts' Newport rate in a
+typical year), `p_same` and `p_next` (rate in the festival's year and the
+next), `lift_same` and `lift_next`, `strength_same` and `strength_next` (the
+F13 strength the model uses), `examples`, `source_urls`, `method`. As of
+2026-12-01: FloydFest ×3.9 (same weekend, n=23), Hinterland ×2.1, Pickathon
+×2.0, Green River ×1.6. All positive, and stronger the closer the festival
+is to Newport weekend.
+
 ### `v_oracle_features` — the weights panel
 
 All 25 features: `feature_key`, `name`, `description`, `weight`, `direction`,

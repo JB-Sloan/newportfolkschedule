@@ -1527,6 +1527,64 @@ export type Database = {
           },
         ]
       }
+      oracle_festival_crossover: {
+        Row: {
+          base_rate: number
+          computed_on: string
+          examples: string | null
+          festival: string
+          lift_next: number | null
+          lift_same: number | null
+          method: string
+          name: string
+          p_next: number | null
+          p_same: number
+          sample_n: number
+          source_urls: string[]
+          strength_next: number | null
+          strength_same: number
+          timing: string
+          years: string
+        }
+        ComputedFields: never
+        Insert: {
+          base_rate: number
+          computed_on: string
+          examples?: string | null
+          festival: string
+          lift_next?: never
+          lift_same?: never
+          method: string
+          name: string
+          p_next?: number | null
+          p_same: number
+          sample_n: number
+          source_urls: string[]
+          strength_next?: number | null
+          strength_same: number
+          timing: string
+          years: string
+        }
+        Update: {
+          base_rate?: number
+          computed_on?: string
+          examples?: string | null
+          festival?: string
+          lift_next?: never
+          lift_same?: never
+          method?: string
+          name?: string
+          p_next?: number | null
+          p_same?: number
+          sample_n?: number
+          source_urls?: string[]
+          strength_next?: number | null
+          strength_same?: number
+          timing?: string
+          years?: string
+        }
+        Relationships: []
+      }
       oracle_ruled_out: {
         Row: {
           artist_id: string
@@ -3471,6 +3529,64 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      v_oracle_festivals: {
+        Row: {
+          base_rate: number | null
+          computed_on: string | null
+          examples: string | null
+          festival: string | null
+          lift_next: number | null
+          lift_same: number | null
+          method: string | null
+          name: string | null
+          p_next: number | null
+          p_same: number | null
+          sample_n: number | null
+          source_urls: string[] | null
+          strength_next: number | null
+          strength_same: number | null
+          timing: string | null
+          years: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          base_rate?: number | null
+          computed_on?: string | null
+          examples?: string | null
+          festival?: string | null
+          lift_next?: number | null
+          lift_same?: number | null
+          method?: string | null
+          name?: string | null
+          p_next?: number | null
+          p_same?: number | null
+          sample_n?: number | null
+          source_urls?: string[] | null
+          strength_next?: number | null
+          strength_same?: number | null
+          timing?: string | null
+          years?: string | null
+        }
+        Update: {
+          base_rate?: number | null
+          computed_on?: string | null
+          examples?: string | null
+          festival?: string | null
+          lift_next?: number | null
+          lift_same?: number | null
+          method?: string | null
+          name?: string | null
+          p_next?: number | null
+          p_same?: number | null
+          sample_n?: number | null
+          source_urls?: string[] | null
+          strength_next?: number | null
+          strength_same?: number | null
+          timing?: string | null
+          years?: string | null
+        }
+        Relationships: []
+      }
       v_oracle_meta: {
         Row: {
           as_of: string | null
@@ -3641,6 +3757,10 @@ export type Database = {
           source_title: string
           source_url: string
         }[]
+      }
+      oracle_crossover_strength: {
+        Args: { p_lift: number; p_n: number }
+        Returns: number
       }
       oracle_newcomer_share: { Args: { p_year: number }; Returns: number }
       oracle_ruled_out_label: {

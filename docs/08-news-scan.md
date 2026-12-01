@@ -102,12 +102,17 @@ to 2027):
 | Album or double album out 0–9 months before Jul 23, 2027, or due by Oct 23, 2027 | `F04_album_cycle` | 1.0 |
 | Album released 9–12 months before | `F04_album_cycle` | 0.5 |
 | Live album: half of the above. EP: 0.6 of the above | `F04_album_cycle` | — |
-| Booked at a related festival in summer 2027 | `F13_festival_circuit` | 1.0 |
+| Booked at a related festival in summer 2027 | `F13_festival_circuit` | that festival's `strength_same` in `v_oracle_festivals` (measured crossover); 0.5 for a related festival not yet measured |
 | **Free night nearby:** a show within ±3 days of Jul 23–25, 2027 and ≤ 200 miles of Newport, with at least one of Jul 23/24/25 open on the published tour | `F02_tour_adjacency` | 1.0 |
 | Within ±10 days and ≤ 500 miles, with a festival day open | `F02_tour_adjacency` | 0.6 |
 | Nearby but every festival day already booked elsewhere | none: flag `REVIEW: proposed ruling` | — |
 | Booked for Newport and then cancelled or withdrew | `F24_unfinished_business` | 1.0 |
 | Newport's official channels featured the artist (not just a lineup repost) | `F25_programmer_signal` | 0.5–1.0 |
+
+A booking at a festival the SAME weekend is not a conflict by itself:
+FloydFest (Wed–Sun, Virginia) shares more acts with Newport than any
+festival measured, because acts route through both. Flag a ruling only when
+every Newport day is booked elsewhere.
 
 **Never** write to `oracle_ruled_out` or `oracle_confirmations`, and never
 record announcement waves. Those are moderator decisions. When a story implies

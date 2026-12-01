@@ -159,6 +159,39 @@ export async function getMeta(supabase: Client): Promise<OracleMeta | null> {
   return data ? { ...data, newcomer_share: Number(data.newcomer_share) } : null;
 }
 
+export type Festival = {
+  festival: string;
+  name: string;
+  timing: string;
+  years: string;
+  sample_n: number;
+  base_rate: number;
+  p_same: number;
+  p_next: number | null;
+  lift_same: number;
+  lift_next: number | null;
+  strength_same: number;
+  strength_next: number | null;
+  examples: string | null;
+  source_urls: string[];
+};
+
+/** Measured festival crossover with Newport (v_oracle_festivals, 0030). */
+export async function getFestivals(supabase: Client): Promise<Festival[]> {
+  const { data, error } = await supabase.from("v_oracle_festivals").select("*").returns<Festival[]>();
+  if (error) throw new Error(error.message);
+  return (data ?? []).map((f) => ({
+    ...f,
+    base_rate: Number(f.base_rate),
+    p_same: Number(f.p_same),
+    p_next: f.p_next == null ? null : Number(f.p_next),
+    lift_same: Number(f.lift_same),
+    lift_next: f.lift_next == null ? null : Number(f.lift_next),
+    strength_same: Number(f.strength_same),
+    strength_next: f.strength_next == null ? null : Number(f.strength_next)
+  }));
+}
+
 export async function getRuledOut(supabase: Client): Promise<RuledOut[]> {
   const { data, error } = await supabase
     .from("v_oracle_ruled_out")

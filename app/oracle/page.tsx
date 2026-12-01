@@ -8,9 +8,11 @@ import {
   getBoard,
   getConfirmed,
   getFeatures,
+  getFestivals,
   getMeta,
   getRuledOut,
   type BoardRow,
+  type Festival,
   type OracleMeta
 } from "@/lib/oracle";
 
@@ -56,14 +58,16 @@ export default async function OraclePage() {
   let confirmed: Awaited<ReturnType<typeof getConfirmed>> = [];
   let features: Awaited<ReturnType<typeof getFeatures>> = [];
   let meta: OracleMeta | null = null;
+  let festivals: Festival[] = [];
   try {
-    [top, rest, ruled, confirmed, features, meta] = await Promise.all([
+    [top, rest, ruled, confirmed, features, meta, festivals] = await Promise.all([
       getBoard(supabase, { tiers: ["lock", "likely"], withBreakdown: true }),
       getBoard(supabase, { tiers: ["longshot", "dark_horse"], withBreakdown: true }),
       getRuledOut(supabase),
       getConfirmed(supabase),
       getFeatures(supabase),
-      getMeta(supabase)
+      getMeta(supabase),
+      getFestivals(supabase)
     ]);
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
@@ -263,6 +267,35 @@ export default async function OraclePage() {
             </li>
             <li>There are no percentages until the model has two festivals of results to check itself against.</li>
           </ul>
+
+          {festivals.length ? (
+            <>
+              <h3 className="mt-8">Which festivals predict Newport</h3>
+              <p className="mt-2 text-sm">
+                We matched past lineups against Newport&apos;s. Among acts that have played Newport, this is how much
+                more often they played it in a summer they also played the festival. Every festival we&apos;ve
+                measured points the same way, and the closer to Newport weekend, the stronger: FloydFest is often
+                the same weekend, and acts route through both. A festival booking&apos;s weight on the board comes
+                from these numbers.
+              </p>
+              <ul className="credits mt-3">
+                {festivals.map((f) => (
+                  <li key={f.festival}>
+                    <span className="liner">×{f.lift_same.toFixed(1)}</span>
+                    <span>
+                      <strong>{f.name}</strong>
+                      <span className="liner text-sm">
+                        {" "}
+                        · {f.timing} · {f.sample_n} acts, {f.years}
+                        {f.lift_next ? ` · next summer ×${f.lift_next.toFixed(1)}` : ""}
+                      </span>
+                      {f.examples ? <span className="block text-sm note">Both: {f.examples}</span> : null}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
 
           <h3 className="mt-8">Signals and weights</h3>
           <ul className="credits mt-3">

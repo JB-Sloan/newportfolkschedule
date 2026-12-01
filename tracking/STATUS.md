@@ -4,14 +4,14 @@
 
 ## Overall
 
-`█████████████░░░░░░░░░░░░░░░░░` **43%** (59/136 tasks)
+`█████████████░░░░░░░░░░░░░░░░░` **44%** (60/136 tasks)
 
 | Status | Count |
 |---|---|
-| ✅ done | 59 |
+| ✅ done | 60 |
 | 🔨 wip | 10 |
 | ⛔ blocked | 0 |
-| ⬜ todo | 67 |
+| ⬜ todo | 66 |
 | 🚫 cut | 3 |
 
 ## By epic
@@ -24,7 +24,7 @@
 | **E3** Media Embeds | Phase 0 | `██░░░░░░░░░░` 20% | 1 | 4 | 0 |
 | **E4** Message Board | Phase 1 | `███░░░░░░░░░` 29% | 2 | 5 | 0 |
 | **E5** The Wire | Phase 1 | `█░░░░░░░░░░░` 11% | 1 | 8 | 0 |
-| **E6** The Oracle | Phase 2 | `████████░░░░` 67% | 10 | 5 | 0 |
+| **E6** The Oracle | Phase 2 | `█████████░░░` 73% | 11 | 4 | 0 |
 | **E7** Bingo | Phase 2 | `███░░░░░░░░░` 25% | 2 | 6 | 0 |
 | **E8** The Wishlist | Phase 2 | `██░░░░░░░░░░` 20% | 1 | 4 | 0 |
 | **E9** Profiles, Attendance & Badges | Phase 1 | `███░░░░░░░░░` 29% | 2 | 5 | 0 |
