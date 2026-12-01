@@ -1,0 +1,44 @@
+{
+  "edition": 2027,
+  "festival": {
+    "start": "2027-07-23",
+    "end": "2027-07-25",
+    "source": "https://www.yahoo.com/entertainment/music/articles/2027-newport-folk-festival-dates-195923432.html",
+    "sourceTitle": "When is the 2027 Newport Folk Festival? Here are the dates (Jul 28, 2026)"
+  },
+  "announced": {
+    "onsaleAnnounced": null,
+    "onsale": null,
+    "firstAct": null
+  },
+  "history": [
+    {
+      "year": 2023,
+      "onsaleAnnounced": { "date": "2023-01-20", "source": "https://jambands.com/news/2023/01/20/newport-folk-festival-reveals-on-sale-date-for-2023-tickets/", "sourceTitle": "Jambands, Jan 20, 2023" },
+      "onsale": { "date": "2023-02-01", "source": "https://jambands.com/news/2023/01/20/newport-folk-festival-reveals-on-sale-date-for-2023-tickets/", "sourceTitle": "Jambands, Jan 20, 2023" },
+      "soldOut": null,
+      "firstAct": null
+    },
+    {
+      "year": 2024,
+      "onsaleAnnounced": { "date": "2024-01-22", "source": "https://www.broadwayworld.com/bwwmusic/article/Newport-Folk-Festival-Announces-2024-Ticket-On-Sale-Information-20240122", "sourceTitle": "BroadwayWorld, Jan 22, 2024" },
+      "onsale": { "date": "2024-02-01", "source": "https://www.thenewportbuzz.com/tickets-for-the-65th-annual-newport-folk-festival-go-on-sale-february-1st/46855", "sourceTitle": "Newport Buzz, Feb 1, 2024" },
+      "soldOut": null,
+      "firstAct": { "date": "2024-02-02", "act": "Gillian Welch & David Rawlings", "source": "https://relix.com/news/detail/gillian-welch-and-david-rawlings-to-close-newport-folk-festivals-main-stage-on-july-27/", "sourceTitle": "Relix, Feb 2, 2024" }
+    },
+    {
+      "year": 2025,
+      "onsaleAnnounced": { "date": "2025-01-30", "source": "https://relix.com/news/detail/newport-folk-festival-announces-on-sale-date-for-66th-annual-event", "sourceTitle": "Relix, Jan 30, 2025" },
+      "onsale": { "date": "2025-02-05", "source": "https://relix.com/news/detail/newport-folk-festival-announces-on-sale-date-for-66th-annual-event", "sourceTitle": "Relix, Jan 30, 2025" },
+      "soldOut": { "note": "in under an hour", "source": "https://country1025.com/2025/02/07/2025-newport-folk-festival-sells-out-in-less-than-60-minutes-without-announcing-its-lineup/", "sourceTitle": "Country 102.5, Feb 7, 2025" },
+      "firstAct": { "date": "2025-02-06", "act": "Jeff Tweedy", "source": "https://whatsupnewp.com/2025/02/newport-folk-festival-unveils-first-acts-for-2025-lineup/", "sourceTitle": "What's Up Newp, Feb 11, 2025" }
+    },
+    {
+      "year": 2026,
+      "onsaleAnnounced": { "date": "2026-01-22", "source": "https://newenglandrockreview.com/2026/01/22/newport-folk-festival-2026-ticket-on-sale-feb-4th/", "sourceTitle": "New England Rock Review, Jan 22, 2026" },
+      "onsale": { "date": "2026-02-04", "source": "https://whatsupnewp.com/2026/01/newport-folk-festival-tickets-go-on-sale-feb-4/", "sourceTitle": "What's Up Newp, Jan 2026" },
+      "soldOut": { "note": "in under a second", "source": "https://www.thenewportbuzz.com/newport-folk-festival-tickets-sell-out-in-under-a-second/59441", "sourceTitle": "Newport Buzz, Feb 2026" },
+      "firstAct": { "date": "2026-02-05", "act": "Hayley Williams & Friends", "source": "https://www.wpri.com/news/local-news/east-bay/hayley-williams-is-first-artist-announced-of-newport-folk-festivals-2026-lineup/", "sourceTitle": "WPRI, Feb 5, 2026" }
+    }
+  ]
+}

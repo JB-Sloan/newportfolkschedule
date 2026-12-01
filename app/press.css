@@ -215,3 +215,19 @@
 .press .teaser :is(a, button):focus-visible { outline-color: var(--on-ink); }
 .press .news { display: grid; gap: 1.6rem; }
 .press .news h3 { font-size: 1.3rem; }
+
+/* The 2027 calendar (components/FestivalCalendar) */
+.press .calendar { margin-top: 2.5rem; }
+.press .milestones { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: 0.625rem; }
+.press .milestones > li { display: grid; align-content: start; gap: 0.35rem; padding: 1rem; background: var(--stock-lit); box-shadow: inset 0 0 0 2px var(--black); }
+.press .milestones > li[data-confirmed="true"] { background: var(--black); color: var(--on-ink); box-shadow: none; }
+.press .milestones > li[data-confirmed="true"] .note { color: #c9cbc3; }
+.press .milestones > li[data-passed="true"] { opacity: 0.7; }
+.press .milestones .when { font-weight: 900; font-stretch: 78%; font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1; }
+.press .milestones > li[data-confirmed="false"] .when { color: var(--ink); }
+.press .calendar summary { display: inline-block; cursor: pointer; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.press .past { margin-top: 1rem; border-collapse: collapse; min-width: 40rem; font-size: 0.9rem; }
+.press .past :is(th, td) { padding: 0.45rem 0.9rem 0.45rem 0; text-align: left; vertical-align: top; }
+.press .past thead th { font-family: var(--font-liner), "Courier New", monospace; font-weight: 400; color: var(--note); }
+.press .past tbody th { font-weight: 850; }
+.press .past a { text-decoration: underline; white-space: nowrap; }

@@ -1,5 +1,6 @@
 import { PressShell } from "@/components/PressShell";
 import { FolkPlannerApp } from "@/components/FolkPlannerApp";
+import { FestivalCalendar } from "@/components/FestivalCalendar";
 import { OracleTeaser } from "@/components/OracleTeaser";
 import { getScheduleHydrationData } from "@/lib/data";
 import { createPublicClient, getBoard, getRuledOut, type BoardRow, type RuledOut } from "@/lib/oracle";
@@ -32,7 +33,12 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PressShell current="/" auth={false}>
-        <FolkPlannerApp {...getScheduleHydrationData()} lead={<OracleTeaser top={oracle.top} ruled={oracle.ruled} />} />
+        <FolkPlannerApp {...getScheduleHydrationData()} lead={
+            <>
+              <FestivalCalendar />
+              <OracleTeaser top={oracle.top} ruled={oracle.ruled} />
+            </>
+          } />
       </PressShell>
     </>
   );

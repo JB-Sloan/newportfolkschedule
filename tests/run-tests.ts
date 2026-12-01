@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { countPicks, emptySlots, FREE_POSITION, isBingoOpen, nextEmpty, sanitizeSlots, shuffleSlots } from "@/lib/bingo";
+import { estimateCalendar, firstWeekday, untilText, type CalendarData } from "@/lib/calendar";
+import calendarData from "@/data/festival-calendar.json";
 import { findConflicts } from "@/lib/conflicts";
 import { indexArtists, parseLineup, suggestArtists } from "@/lib/lineup";
 import { generateIcs } from "@/lib/ics";
@@ -589,7 +591,35 @@ function testLineup() {
   assert.deepEqual(suggestArtists("Brandi Carlile", archive), []);
 }
 
+function testCalendar() {
+  assert.equal(firstWeekday(2027, 2, 3), "2027-02-03", "first Wednesday of Feb 2027");
+  assert.equal(firstWeekday(2026, 2, 3), "2026-02-04");
+  const base = calendarData as CalendarData;
+  const [notice, sale, first, fest] = estimateCalendar(base);
+  assert.equal(sale.date, "2027-02-03");
+  assert.equal(sale.from, "2027-02-01");
+  assert.equal(sale.to, "2027-02-05");
+  assert.equal(sale.confirmed, false);
+  assert.equal(notice.from, "2027-01-21", "13 days ahead at most");
+  assert.equal(notice.to, "2027-01-28", "6 days ahead at least");
+  assert.equal(first.date, "2027-02-04", "the day after the sale");
+  assert.deepEqual([fest.date, fest.to, fest.confirmed], ["2027-07-23", "2027-07-25", true]);
+
+  // A real announcement replaces the estimate, and the first act follows the real sale date.
+  const src = { source: "https://example.org", sourceTitle: "Example" };
+  const real = estimateCalendar({ ...base, announced: { onsaleAnnounced: null, onsale: { date: "2027-02-10", ...src }, firstAct: null } });
+  assert.equal(real[1].confirmed, true);
+  assert.equal(real[0].confirmed, true, "once the sale date is out, its announcement has happened");
+  assert.equal(real[2].date, "2027-02-11");
+
+  assert.equal(untilText("2027-02-03", "2026-12-01"), "in 9 weeks");
+  assert.equal(untilText("2026-12-05", "2026-12-01"), "in 4 days");
+  assert.equal(untilText("2026-12-01", "2026-12-01"), "today");
+  assert.equal(untilText("2026-11-30", "2026-12-01"), null);
+}
+
 testBingo();
+testCalendar();
 testLineup();
 testSurpriseScoring();
 testWeather();
