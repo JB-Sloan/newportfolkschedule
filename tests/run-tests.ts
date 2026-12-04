@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { duplicateKey, findDuplicates } from "@/lib/artist-merge";
 import { countPicks, emptySlots, FREE_POSITION, isBingoOpen, nextEmpty, sanitizeSlots, shuffleSlots } from "@/lib/bingo";
 import { estimateCalendar, firstWeekday, untilText, type CalendarData } from "@/lib/calendar";
 import calendarData from "@/data/festival-calendar.json";
@@ -618,6 +619,23 @@ function testCalendar() {
   assert.equal(untilText("2026-11-30", "2026-12-01"), null);
 }
 
+function testArtistMerge() {
+  assert.equal(duplicateKey("The Avett Brothers"), duplicateKey("Avett Brothers"));
+  assert.equal(duplicateKey("Mumford & Sons"), duplicateKey("Mumford and Sons"));
+  assert.equal(duplicateKey("Bela Fleck"), duplicateKey("Béla Fleck"));
+  assert.equal(duplicateKey("Gillian Welch"), duplicateKey("Gillian Welch."));
+  assert.notEqual(duplicateKey("Jason Isbell"), duplicateKey("Jason Isbell & The 400 Unit"));
+  const groups = findDuplicates([
+    { id: "1", name: "Avett Brothers" },
+    { id: "2", name: "The Avett Brothers" },
+    { id: "3", name: "Jonny Fritz" },
+    { id: "4", name: "Jonny Corndawg" },
+    { id: "5", name: "The Band" }
+  ]);
+  assert.deepEqual(groups.map((g) => g.map((a) => a.id)), [["1", "2"]]);
+}
+
+testArtistMerge();
 testBingo();
 testCalendar();
 testLineup();

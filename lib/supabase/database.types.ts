@@ -271,6 +271,72 @@ export type Database = {
           },
         ]
       }
+      artist_merges: {
+        Row: {
+          alias_type: string
+          from_id: string
+          from_name: string
+          from_slug: string
+          id: string
+          into_id: string
+          merged_at: string
+          merged_by: string | null
+          note: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alias_type: string
+          from_id: string
+          from_name: string
+          from_slug: string
+          id?: string
+          into_id: string
+          merged_at?: string
+          merged_by?: string | null
+          note?: string | null
+        }
+        Update: {
+          alias_type?: string
+          from_id?: string
+          from_name?: string
+          from_slug?: string
+          id?: string
+          into_id?: string
+          merged_at?: string
+          merged_by?: string | null
+          note?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "artist_merges_into_id_fkey"
+            columns: ["into_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "artist_merges_into_id_fkey"
+            columns: ["into_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_board"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "artist_merges_into_id_fkey"
+            columns: ["into_id"]
+            isOneToOne: false
+            referencedRelation: "v_oracle_contributions"
+            referencedColumns: ["artist_id"]
+          },
+          {
+            foreignKeyName: "artist_merges_merged_by_fkey"
+            columns: ["merged_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       artist_org_links: {
         Row: {
           artist_id: string
@@ -2938,6 +3004,7 @@ export type Database = {
           status: Database["public"]["Enums"]["content_status"]
           title: string
           vote_score: number
+          wish_type: string | null
           wishlist_status: string | null
         }
         ComputedFields: never
@@ -2958,6 +3025,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["content_status"]
           title: string
           vote_score?: number
+          wish_type?: string | null
           wishlist_status?: string | null
         }
         Update: {
@@ -2977,6 +3045,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["content_status"]
           title?: string
           vote_score?: number
+          wish_type?: string | null
           wishlist_status?: string | null
         }
         Relationships: [
@@ -3441,6 +3510,17 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      v_oracle_appearances: {
+        Row: {
+          artist_id: string | null
+          basis: string | null
+          edition_year: number | null
+          event_kind: string | null
+          role: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       v_oracle_board: {
         Row: {
           artist_id: string | null
@@ -3747,6 +3827,19 @@ export type Database = {
         }
         Returns: string
       }
+      merge_artists: {
+        Args: {
+          p_alias_type?: string
+          p_from: string
+          p_into: string
+          p_note?: string
+        }
+        Returns: string
+      }
+      merge_artists_preview: {
+        Args: { p_from: string; p_into: string }
+        Returns: Json
+      }
       oracle_confirmed_as_of: {
         Args: { p_as_of: string; p_edition: string }
         Returns: {
@@ -3763,6 +3856,7 @@ export type Database = {
         Returns: number
       }
       oracle_newcomer_share: { Args: { p_year: number }; Returns: number }
+      oracle_norm_name: { Args: { t: string }; Returns: string }
       oracle_ruled_out_label: {
         Args: {
           p_reason: Database["public"]["Enums"]["oracle_ruled_out_reason"]

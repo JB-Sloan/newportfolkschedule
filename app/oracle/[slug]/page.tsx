@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { PressShell } from "@/components/PressShell";
 import { pageMeta } from "@/lib/archive-meta";
 import { OracleWhy } from "@/components/OracleWhy";
+import { mergedSlug } from "@/lib/supabase/merges";
 import { createPublicClient, formatDay, getArtistOracle, TIER_LABEL } from "@/lib/oracle";
 
 export const dynamic = "force-dynamic";
@@ -25,7 +26,11 @@ export default async function OracleArtistPage({ params }: Props) {
 
   if (!row) {
     const { data: artist } = await supabase.from("artists").select("name, slug").eq("slug", params.slug).maybeSingle();
-    if (!artist) notFound();
+    if (!artist) {
+      const moved = await mergedSlug(supabase, params.slug);
+      if (moved) permanentRedirect(`/oracle/${moved}`);
+      notFound();
+    }
     return (
       <PressShell current="/oracle" decade={2020} narrow>
         <Link href="/oracle" className="back">
@@ -82,7 +87,7 @@ export default async function OracleArtistPage({ params }: Props) {
       <OracleWhy breakdown={row.breakdown ?? []} score={row.score} />
 
       <p className="mt-10 text-sm note">
-        Signals nobody has researched for this artist count as zero, not as a no.{" "}
+        Signals nobody has researched yet count as zero.{" "}
         <Link href="/oracle#how" className="underline">
           How the Oracle works
         </Link>{" "}

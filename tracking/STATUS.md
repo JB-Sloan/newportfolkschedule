@@ -1,17 +1,17 @@
 # Status
 
-*Generated 2026-12-01 by `scripts/status.py`. Do not edit by hand — edit `BACKLOG.md`.*
+*Generated 2026-12-04 by `scripts/status.py`. Do not edit by hand — edit `BACKLOG.md`.*
 
 ## Overall
 
-`█████████████░░░░░░░░░░░░░░░░░` **45%** (61/137 tasks)
+`██████████████░░░░░░░░░░░░░░░░` **46%** (63/137 tasks)
 
 | Status | Count |
 |---|---|
-| ✅ done | 61 |
-| 🔨 wip | 10 |
+| ✅ done | 63 |
+| 🔨 wip | 11 |
 | ⛔ blocked | 0 |
-| ⬜ todo | 66 |
+| ⬜ todo | 63 |
 | 🚫 cut | 3 |
 
 ## By epic
@@ -25,8 +25,8 @@
 | **E4** Message Board | Phase 1 | `███░░░░░░░░░` 29% | 2 | 5 | 0 |
 | **E5** The Wire | Phase 1 | `█░░░░░░░░░░░` 11% | 1 | 8 | 0 |
 | **E6** The Oracle | Phase 2 | `█████████░░░` 75% | 12 | 4 | 0 |
-| **E7** Bingo | Phase 2 | `███░░░░░░░░░` 25% | 2 | 6 | 0 |
-| **E8** The Wishlist | Phase 2 | `██░░░░░░░░░░` 20% | 1 | 4 | 0 |
+| **E7** Bingo | Phase 2 | `████░░░░░░░░` 38% | 3 | 5 | 0 |
+| **E8** The Wishlist | Phase 2 | `█████░░░░░░░` 40% | 2 | 3 | 0 |
 | **E9** Profiles, Attendance & Badges | Phase 1 | `███░░░░░░░░░` 29% | 2 | 5 | 0 |
 | **E10** Announcement Tracker | Phase 3 | `███░░░░░░░░░` 25% | 1 | 3 | 0 |
 | **E11** Schedule Builder | Phase 3 | `█░░░░░░░░░░░` 11% | 1 | 8 | 0 |
@@ -38,19 +38,20 @@
 ## In progress
 
 - 🔨 **E1-04** MusicBrainz lookup + import service
+- 🔨 **E1-05** Artist merge/dedupe tool for moderators
 - 🔨 **E1-07** Artist search with trigram + alias matching
 - 🔨 **E2-11** Sit-in submission with instrument + song tagging
 - 🔨 **E5-06** Ingestion: RSS (No Depression, NPR, Aquarium Drunkard, Paste)
 - 🔨 **E5-07** Editorial layer: feature / suppress / annotate
 - 🔨 **E5-08** Feed UI + follow-an-artist
 - 🔨 **E6-05** Feature computers F01–F25
-- 🔨 **E7-02** Card builder UI with artist autocomplete
+- 🔨 **E8-02** Wishlist UI with voting
 - 🔨 **E10-02** Wave entry tool for moderators
 - 🔨 **E12-08** Moderator review queue for mined claims
 
 ## Critical path / warnings
 
-- 🔨 **E1-04** MusicBrainz lookup + import service — Resolver pipeline built (`scripts/musicbrainz/`): rate-limited client + auto/review/none classifier + apply.ts migration generator. Full pass over 1,092 artists: **758 auto / 333 review / 1 none**. `0022_link_musicbrainz.sql` (758 auto-links) generated, not yet applied. Remaining: apply links, work `out/review.tsv` (333), build enrich.ts (memberships/releases + type fixes)
+- 🔨 **E1-04** MusicBrainz lookup + import service — Resolver pipeline built (`scripts/musicbrainz/`). Full pass over 1,092 artists: 758 auto / 333 review / 1 none. **757 links applied 2026-12-04** (`0022`; Jonny Corndawg skipped, he shares Jonny Fritz's MBID and gets merged instead). Remaining: work `out/review.tsv` (333), build enrich.ts (memberships/releases + type fixes)
 - ⬜ **E2-16** **Google Form fallback for submissions** — **Day 1. Insurance against build slip**
 - ⬜ **E12-04** **Post in the Inforoo community explaining the project** — **Do this before any scraping.** Highest-leverage 5 min in the epic
 
@@ -60,9 +61,6 @@
 - ⬜ E0-10 Handle reservation + profanity/impersonation blocklist
 - ⬜ E0-13 Sentry + basic analytics (Plausible/Umami self-host)
 - ⬜ E0-14 Moderation queue UI
-
-**E1 Music Graph**
-- ⬜ E1-05 Artist merge/dedupe tool for moderators
 
 **E2 Set Pages & Core UGC**
 - ⬜ E2-15 Song fuzzy-match on setlist entry
@@ -94,7 +92,6 @@
 - ⬜ E7-06 Leaderboards: overall, boldest, most contrarian
 
 **E8 The Wishlist**
-- ⬜ E8-02 Wishlist UI with voting
 - ⬜ E8-03 Annual "did it happen?" resolution pass
 - ⬜ E8-04 Feed wishlist votes into F20
 

@@ -41,8 +41,8 @@ Valid statuses: `todo` · `wip` · `blocked` · `done` · `cut`
 | E1-01 | Migration: `artists`, aliases, memberships, instruments | done | `0002_music_graph.sql` |
 | E1-02 | Migration: `organizations`, `artist_org_links` | done | `0002_music_graph.sql` |
 | E1-03 | Migration: `releases`, `release_credits` | done | `0002_music_graph.sql` |
-| E1-04 | MusicBrainz lookup + import service | wip | Resolver pipeline built (`scripts/musicbrainz/`): rate-limited client + auto/review/none classifier + apply.ts migration generator. Full pass over 1,092 artists: **758 auto / 333 review / 1 none**. `0022_link_musicbrainz.sql` (758 auto-links) generated, not yet applied. Remaining: apply links, work `out/review.tsv` (333), build enrich.ts (memberships/releases + type fixes) |
-| E1-05 | Artist merge/dedupe tool for moderators | todo | You will need this sooner than you think |
+| E1-04 | MusicBrainz lookup + import service | wip | Resolver pipeline built (`scripts/musicbrainz/`). Full pass over 1,092 artists: 758 auto / 333 review / 1 none. **757 links applied 2026-12-04** (`0022`; Jonny Corndawg skipped, he shares Jonny Fritz's MBID and gets merged instead). Remaining: work `out/review.tsv` (333), build enrich.ts (memberships/releases + type fixes) |
+| E1-05 | Artist merge/dedupe tool for moderators | wip | Built: `merge_artists()` + preview RPC (`0032`, applied 2026-12-04; moves every reference, keeps the old name as an alias, logs to `artist_merges`), `/moderate/artists` (search, counts, likely duplicates), old slugs redirect on `/artist` and `/oracle`. Rehearsed in a rolled-back transaction. Not deployed yet |
 | E1-06 | Artist page: appearances, memberships, releases | done | `/artist/[slug]` ships appearance history from `v_artist_appearances`. Memberships/releases await that data |
 | E1-07 | Artist search with trigram + alias matching | wip | `/search` + SearchBox on archive; substring ILIKE with JS relevance re-rank. Trigram/alias matching still todo |
 | E1-08 | Seed instruments + reference data | done | Applied. 22 instruments, 5 stages, 20 transits |
@@ -132,7 +132,7 @@ Valid statuses: `todo` · `wip` · `blocked` · `done` · `cut`
 | ID | Task | Status | Notes |
 |---|---|---|---|
 | E7-01 | Migration: cards, squares, lock trigger, pick-rate view | done | `0005_...sql` |
-| E7-02 | Card builder UI with artist autocomplete | wip | Built: `/bingo` builder (autocomplete, write-ins, drafts) + `/bingo/card/[id]` locked card. `0023` applied, deployed 2026-11-25; needs a real sign-in check |
+| E7-02 | Card builder UI with artist autocomplete | done | `/bingo` builder + `/bingo/card/[id]` locked card. Verified with a real sign-in (card built and locked) |
 | E7-03 | Lock enforcement + deadline before wave 1 | done | `0023_bingo_card_builder.sql`: all writes via `save_bingo_draft()` / `lock_bingo_card()`; closes at the first `announcement_waves` row (moderator-only). Closed the 0005 hole where owners could unlock or self-score. Applied to production 2026-11-25 |
 | E7-04 | Public card gallery | todo | |
 | E7-05 | Wave-based incremental scoring | todo | Score only cards with `locked_at` before the first wave's `announced_at`; a wave may be recorded after it was announced |
@@ -145,10 +145,10 @@ Valid statuses: `todo` · `wip` · `blocked` · `done` · `cut`
 | ID | Task | Status | Notes |
 |---|---|---|---|
 | E8-01 | Wishlist topic kind + status labels | done | `0005_...sql` |
-| E8-02 | Wishlist UI with voting | todo | |
+| E8-02 | Wishlist UI with voting | wip | Built: wishes on `/wishlists` (come back / first time / sit-in / tribute), upvote-only votes, moderator status + hide, authors can remove until others vote. `0033` applied 2026-12-04 (score sync, field guard, 10-a-day limit). Not deployed yet |
 | E8-03 | Annual "did it happen?" resolution pass | todo | |
 | E8-04 | Feed wishlist votes into F20 | todo | |
-| E8-05 | Unaffiliated-site disclaimer, prominent | todo | |
+| E8-05 | Unaffiliated-site disclaimer, prominent | done | Footer on every page and `/about`; a boxed notice at the top of `/wishlists` |
 
 ## E9 — Profiles, Attendance & Badges · Phase 1
 

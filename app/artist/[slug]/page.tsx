@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { decadeOf, PressShell } from "@/components/PressShell";
 import { getArtistMeta, pageMeta, yearSpan } from "@/lib/archive-meta";
+import { mergedSlug } from "@/lib/supabase/merges";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -63,7 +64,11 @@ export default async function ArtistPage({ params }: { params: { slug: string } 
     .eq("slug", params.slug)
     .maybeSingle();
 
-  if (!artist) notFound();
+  if (!artist) {
+    const moved = await mergedSlug(supabase, params.slug);
+    if (moved) permanentRedirect(`/artist/${moved}`);
+    notFound();
+  }
 
   const { data: rows } = await supabase
     .from("v_artist_appearances")

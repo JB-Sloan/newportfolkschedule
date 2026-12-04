@@ -136,6 +136,9 @@ export default async function ModeratePage() {
         <Link href="/moderate/oracle" className="btn">
           Oracle research
         </Link>
+        <Link href="/moderate/artists" className="btn">
+          Merge artists
+        </Link>
       </div>
 
       {rows.length === 0 ? (
