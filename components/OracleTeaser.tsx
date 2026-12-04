@@ -56,7 +56,7 @@ export function OracleTeaser({
           ))}
         </p>
       ) : (
-        <p className="mt-3">No one is confirmed yet. The returning artists the model likes most, in order:</p>
+        <p className="mt-3">No one is confirmed yet. Our top returning picks:</p>
       )}
       <ol className="bill bill-small">
         {predicted.map((r) => (
@@ -69,12 +69,8 @@ export function OracleTeaser({
         <div className="mt-5">
           <h3 className="text-lg">First-timers</h3>
           <p className="mt-1 text-sm">
-            About {share}% of Newport&apos;s lineup is usually first-timers, so the Oracle holds {meta.newcomer_slots} of its{" "}
-            {meta.likely_slots} projected slots for them.{" "}
-            {meta.newcomers_likely
-              ? `${meta.newcomers_likely} already rate as likely.`
-              : "None has strong enough evidence to rate as likely yet."}{" "}
-            The {watch.length} we&apos;re watching{allTied ? "" : ", in order"}:
+            Newport usually books about {share}% first-timers, so we project {meta.newcomer_slots} of them. The ones
+            we&apos;re watching:
           </p>
           <ul className="bill bill-small">
             {shown.map((r) => (
@@ -107,7 +103,7 @@ export function OracleTeaser({
         </div>
       ) : null}
       <p className="liner mt-2 text-sm">
-        Ranks, not odds, and every point is explained. Updated {formatDay(top[0].as_of)}.
+        Updated {formatDay(top[0].as_of)}.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href="/oracle" className="btn">

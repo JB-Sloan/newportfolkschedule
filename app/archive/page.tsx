@@ -63,7 +63,7 @@ export default async function ArchiveIndexPage() {
       <h1>Newport Folk, year by year</h1>
       <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:items-end">
         <p className="lede">
-          {held.length} festivals{first ? ` since ${first}` : ""}, kept by the people who were there. Each groove on a
+          {held.length} festivals{first ? ` since ${first}` : ""}, added to by fans. Each groove on a
           sleeve is a set. The heavy ones have a setlist or a guest on record: {totalDocumented.toLocaleString()} of{" "}
           {totalSets.toLocaleString()} so far.
         </p>

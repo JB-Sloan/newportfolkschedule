@@ -71,7 +71,10 @@ Publish an item only if **all** of these hold.
 
 6. **Written well.** Title ≤ 110 characters and summary ≤ 280, in our own
    words. No quotes over 10 words, no lyrics, no hype. Say plainly what
-   happened and why it matters for Newport 2027.
+   happened, as a news wire would. Don't add a sentence explaining why it
+   matters for Newport or the model (no "puts them squarely in an album
+   cycle", "right in the window", "fresh record to tour"): readers can see
+   that, and `editor_note` is the place for model notes.
 
 Anything that is relevant but fails 3 or 4 (single weak source, unclear
 date, rumor) is inserted with `is_suppressed = true` and an `editor_note`

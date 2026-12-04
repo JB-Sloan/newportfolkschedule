@@ -65,7 +65,7 @@ export function OracleWhy({ breakdown, score }: { breakdown: Contribution[]; sco
         })}
       </ul>
       <p className="liner mt-3 text-sm">
-        Score {score.toFixed(1)} = the sum of the lines above. Points are weight × a 0–1 strength.
+        Total: {score.toFixed(1)}
       </p>
     </div>
   );

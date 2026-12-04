@@ -241,7 +241,7 @@ export default async function EditionPage({ params }: { params: { year: string }
           ) : null}
           {!edition.is_cancelled && comp ? (
             <p className="lede mt-4">
-              Were you there? Open a set and add the songs or guests you remember, and its groove gets inked.
+              Were you there? Open a set to add the songs or guests you remember.
             </p>
           ) : null}
         </div>

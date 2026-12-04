@@ -455,7 +455,7 @@ export function FolkPlannerApp({
         <header>
           <h1>Newport Folk, kept by its fans</h1>
           <p className="lede mt-5">
-            Sixty-seven years of lineups, the sit-ins that made them legendary, and your own July 24–26 plan.
+            Every lineup since 1959, who sat in with whom, and a guess at who plays in 2027.
           </p>
           {lead}
           <HomeCovers />

@@ -27,7 +27,6 @@ export type Milestone = {
   from?: string;
   to?: string;
   confirmed: boolean;
-  basis: string;
   source?: { url: string; title: string };
 };
 
@@ -50,14 +49,11 @@ const median = (xs: number[]) => {
 
 export function estimateCalendar(data: CalendarData): Milestone[] {
   const y = data.edition;
-  const years = data.history.map((h) => h.year);
-  const span = `${Math.min(...years)}–${Math.max(...years)}`;
   const sales = data.history.flatMap((h) => (h.onsale ? [h.onsale.date] : []));
   const saleDays = sales.map((d) => Number(d.slice(8, 10)));
-  const wednesdays = sales.filter((d) => new Date(utc(d)).getUTCDay() === 3).length;
 
   const sale: Milestone = data.announced.onsale
-    ? { key: "onsale", label: "Tickets on sale", date: data.announced.onsale.date, confirmed: true, basis: "Announced by the festival.", source: { url: data.announced.onsale.source, title: data.announced.onsale.sourceTitle } }
+    ? { key: "onsale", label: "Tickets on sale", date: data.announced.onsale.date, confirmed: true, source: { url: data.announced.onsale.source, title: data.announced.onsale.sourceTitle } }
     : {
         key: "onsale",
         label: "Tickets on sale",
@@ -65,14 +61,13 @@ export function estimateCalendar(data: CalendarData): Milestone[] {
         from: `${y}-02-${String(Math.min(...saleDays)).padStart(2, "0")}`,
         to: `${y}-02-${String(Math.max(...saleDays)).padStart(2, "0")}`,
         confirmed: false,
-        basis: `Every year ${span} went on sale between Feb ${Math.min(...saleDays)} and Feb ${Math.max(...saleDays)}, ${wednesdays} of ${sales.length} on the first Wednesday, at 1 PM ET on DICE.`
       };
 
   const leads = data.history.flatMap((h) => (h.onsaleAnnounced && h.onsale ? [daysBetween(h.onsaleAnnounced.date, h.onsale.date)] : []));
   const notice: Milestone = data.announced.onsaleAnnounced
-    ? { key: "onsaleAnnounced", label: "Sale date announced", date: data.announced.onsaleAnnounced.date, confirmed: true, basis: "Announced by the festival.", source: { url: data.announced.onsaleAnnounced.source, title: data.announced.onsaleAnnounced.sourceTitle } }
+    ? { key: "onsaleAnnounced", label: "Sale date announced", date: data.announced.onsaleAnnounced.date, confirmed: true, source: { url: data.announced.onsaleAnnounced.source, title: data.announced.onsaleAnnounced.sourceTitle } }
     : sale.confirmed
-      ? { key: "onsaleAnnounced", label: "Sale date announced", date: sale.date, confirmed: true, basis: "The sale date is out." }
+      ? { key: "onsaleAnnounced", label: "Sale date announced", date: sale.date, confirmed: true }
       : {
           key: "onsaleAnnounced",
           label: "Sale date announced",
@@ -80,18 +75,16 @@ export function estimateCalendar(data: CalendarData): Milestone[] {
           from: addDays(sale.date, -Math.max(...leads)),
           to: addDays(sale.date, -Math.min(...leads)),
           confirmed: false,
-          basis: `The festival has named the sale date ${Math.min(...leads)}–${Math.max(...leads)} days ahead.`
         };
 
   const gaps = data.history.flatMap((h) => (h.firstAct && h.onsale ? [daysBetween(h.onsale.date, h.firstAct.date)] : []));
   const first: Milestone = data.announced.firstAct
-    ? { key: "firstAct", label: "First act revealed", date: data.announced.firstAct.date, confirmed: true, basis: "Announced by the festival.", source: { url: data.announced.firstAct.source, title: data.announced.firstAct.sourceTitle } }
+    ? { key: "firstAct", label: "First act revealed", date: data.announced.firstAct.date, confirmed: true, source: { url: data.announced.firstAct.source, title: data.announced.firstAct.sourceTitle } }
     : {
         key: "firstAct",
         label: "First act revealed",
         date: addDays(sale.date, median(gaps)),
         confirmed: false,
-        basis: `In every year with a known date (${gaps.length} of ${years.length}), the first act came ${median(gaps) === 1 ? "the day after the sale" : `${median(gaps)} days after the sale`}. The rest follow one at a time for months.`
       };
 
   const fest: Milestone = {
@@ -100,7 +93,6 @@ export function estimateCalendar(data: CalendarData): Milestone[] {
     date: data.festival.start,
     to: data.festival.end,
     confirmed: true,
-    basis: "Dates set by the festival.",
     source: { url: data.festival.source, title: data.festival.sourceTitle }
   };
 

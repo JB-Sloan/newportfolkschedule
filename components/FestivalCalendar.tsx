@@ -7,7 +7,7 @@ const NY_TODAY = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New
 /**
  * The 2027 calendar: when the sale date gets announced, when tickets go on
  * sale, when the first act lands, and the festival itself. Estimates are
- * labeled as such and show their basis; every past date links to a source.
+ * labeled as such; every past date links to a source.
  */
 export function FestivalCalendar() {
   const data = calendar as CalendarData;
@@ -40,17 +40,11 @@ export function FestivalCalendar() {
                 {!m.confirmed && m.from && m.to && m.key !== "onsaleAnnounced" ? `, likely ${showRange(m.from, m.to)}` : ""}
                 {until ? `. ${until[0].toUpperCase()}${until.slice(1)}.` : passed ? ". Passed." : "."}
               </span>
-              <span className="text-sm note">
-                {m.basis}
-                {m.source ? (
-                  <>
-                    {" "}
-                    <a href={m.source.url} className="underline" target="_blank" rel="noreferrer">
-                      Source
-                    </a>
-                  </>
-                ) : null}
-              </span>
+              {m.source ? (
+                <a href={m.source.url} className="text-sm underline" target="_blank" rel="noreferrer">
+                  Source
+                </a>
+              ) : null}
             </li>
           );
         })}
@@ -65,7 +59,7 @@ export function FestivalCalendar() {
         </p>
       ) : null}
       <details className="mt-5">
-        <summary>How we estimate this</summary>
+        <summary>Past years</summary>
         <div className="overflow-x-auto">
           <table className="past">
             <caption className="sr-only">Past ticket sales and first announcements</caption>
@@ -99,10 +93,7 @@ export function FestivalCalendar() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm">
-          Every date links to the report it came from. These are patterns, not promises: the festival sets its own
-          calendar, and an estimate here turns into a confirmed date as soon as it&apos;s announced.
-        </p>
+        <p className="mt-3 text-sm">Each date links to its source.</p>
       </details>
     </section>
   );

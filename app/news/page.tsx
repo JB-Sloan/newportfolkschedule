@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMeta({
   title: "News for Newport Folk 2027",
   description:
-    "Curated news that bears on who plays Newport Folk 2027: tour dates, new records, festival bookings and announcements.",
+    "Tour dates, new records and festival bookings that could affect who plays Newport Folk 2027.",
   path: "/news"
 });
 
@@ -35,13 +35,12 @@ export default async function NewsPage() {
     <PressShell current="/news" decade={2020} narrow>
       <h1>News for 2027</h1>
       <p className="lede mt-5">
-        Only news that bears on who plays Newport 2027: tour dates around festival weekend, new records, bookings
-        at related festivals, and anything Newport says itself. Each item is checked against its source before it
-        goes up, and anything that moves{" "}
+        Tour dates, new records and festival bookings that could affect who plays Newport in 2027. Each story
+        links to its source, and the ones that change{" "}
         <Link href="/oracle" className="text-link">
           the Oracle
         </Link>{" "}
-        says so.
+        say so.
       </p>
 
       {error ? <p className="flag flag-error mt-6">{error}</p> : null}

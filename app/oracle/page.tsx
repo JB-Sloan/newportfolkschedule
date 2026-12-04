@@ -96,9 +96,8 @@ export default async function OraclePage() {
       <div style={{ maxWidth: "52rem" }}>
         <h1>Who plays Newport 2027?</h1>
         <p className="lede mt-5">
-          The Oracle ranks every artist with a reason to be on the 2027 bill, from Newport history, new records,
-          nearby festivals and fan demand, and it saves most of the bill for first-timers, because that&apos;s what
-          Newport does. Every point has a reason you can check. These are ranks, not odds.
+          Our guess at the 2027 lineup. Artists earn points for Newport history, new records, other festival
+          bookings and fan requests, and every score shows where its points came from.
         </p>
         <p className="liner mt-3 text-sm">
           {asOf ? <>Updated {formatDay(asOf)} · </> : null}
@@ -144,8 +143,8 @@ export default async function OraclePage() {
             </ul>
           ) : (
             <p className="flag mt-4">
-              No locks yet. An artist becomes a lock only when Newport announces them, or when they say publicly that
-              they&apos;ll be there. Everything below is a prediction.
+              No one is confirmed yet. Artists move here when Newport announces them or they say they&apos;re
+              playing.
             </p>
           )}
         </section>
@@ -153,9 +152,8 @@ export default async function OraclePage() {
         <section className="mt-14" aria-labelledby="likely">
           <h2 id="likely">The projected lineup</h2>
           <p className="mt-2 text-sm note">
-            A typical Newport bill is about 60 acts, and {sharePct}% of them are first-timers. So the projection
-            holds {retSlots} slots for returning artists and {newSlots} for newcomers, less anyone already
-            confirmed. Open any name to see its score line by line.
+            A typical bill has about 60 acts and {sharePct}% are first-timers, so we project {retSlots} returning
+            artists and {newSlots} first-timers.
           </p>
 
           <h3 className="mt-8 text-xl">Returning ({likelyReturning.length} of {retSlots} slots)</h3>
@@ -168,10 +166,8 @@ export default async function OraclePage() {
             <Ranked rows={likelyNew} why />
           ) : (
             <p className="flag mt-3">
-              None yet. A first-timer is projected only with real 2027 evidence: tour dates that put them near
-              Newport with a festival day free, a nod from Newport&apos;s own programmers, or two signals including a
-              new record or a related-festival booking. Most of these slots fill from news that hasn&apos;t broken
-              yet. Here&apos;s who we&apos;re watching.
+              None yet. First-timers make the projection once there&apos;s 2027 news about them, such as tour dates
+              near Newport or a new record.
             </p>
           )}
         </section>
@@ -179,21 +175,20 @@ export default async function OraclePage() {
         <section className="mt-14" aria-labelledby="watch">
           <h2 id="watch">First-timers to watch</h2>
           <p className="mt-2 text-sm note">
-            Never played Newport, with at least one 2027 signal. The daily news scan adds more as tours and
-            lineups are announced.
+            Artists who have never played Newport but have some 2027 news.
           </p>
           <Ranked rows={watchNew} why />
         </section>
 
         <section className="mt-14" aria-labelledby="longshots">
           <h2 id="longshots">Longshots</h2>
-          <p className="mt-2 text-sm note">Returning artists just outside the projection. Plausible, with less behind them.</p>
+          <p className="mt-2 text-sm note">Returning artists just outside the projection.</p>
           <Ranked rows={longshots} why={false} />
         </section>
 
         <section className="mt-14" aria-labelledby="dark">
           <h2 id="dark">Dark horses</h2>
-          <p className="mt-2 text-sm note">A reason or two, no more.</p>
+          <p className="mt-2 text-sm note">Artists with a point or two in their favor.</p>
           <ul className="cols">
             {darkHorses.map((r) => (
               <li key={r.artist_slug}>
@@ -209,8 +204,7 @@ export default async function OraclePage() {
         <section className="mt-14" aria-labelledby="ruled">
           <h2 id="ruled">Ruled out</h2>
           <p className="mt-2 text-sm note">
-            Checked by a moderator, with a source. An artist is ruled out for touring only when the booking makes the
-            whole weekend impractical.
+            Each one has a source. A tour only rules someone out if it covers the whole weekend.
           </p>
           <ul className="oracle-list">
             {[...tourConflicts, ...otherRulings].map((r) => (
@@ -264,8 +258,8 @@ export default async function OraclePage() {
               the time, against 9–11% after a two-to-five-year gap.
             </li>
             <li>
-              Researched signals (new albums, festival bookings, tour dates) appear only where someone found a source. A
-              missing signal means &ldquo;not researched yet&rdquo;, not &ldquo;no&rdquo;.
+              Researched signals (new albums, festival bookings, tour dates) appear only where someone found a source.
+              A missing one usually means nobody has looked yet.
             </li>
             <li>There are no percentages until the model has two festivals of results to check itself against.</li>
           </ul>
